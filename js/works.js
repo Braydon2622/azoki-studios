@@ -4,6 +4,7 @@ window.AZOKI = {
   signupTo: 'hello@azokistudios.com',   // where email sign-ups are sent (through formsubmit.co)
   links: {
     wintervilleBuy: 'https://braydon262.itch.io/winterville',   // free download
+    hyalineGet: 'https://braydon262.itch.io/hyaline',   // free download
     codeseaBuy: 'https://braydon262.itch.io/code-sea',
     coderealmBuy: 'https://braydon262.itch.io/code-realm',
     reefBuy: 'https://braydon262.itch.io/desktop-reef',
@@ -338,6 +339,67 @@ window.AZOKI = {
         'Stills are from a test build, taken over a plain backdrop.'
       ],
       cta: { label: 'Download Winterville free on itch.io', link: 'wintervilleBuy', soon: 'Tell me when it is out' }
+    },
+    {
+      id: 'hyaline',
+      no: '08',
+      title: 'Hyaline',
+      kind: 'Browser extension',
+      tagline: 'A glass creature that crawls across your web pages and eats words.',
+      status: 'Released', version: '4.0.0',
+      platform: 'Chrome and Edge on Windows, Mac and Linux',
+      price: 'Free',
+      accent: '#ff3fa4',
+      cover: 'assets/hyaline-spider.jpg',
+      lead: 'Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them with a frame, a line or a ring. Now and then it lifts a word off the page letter by letter and eats it. Switch tabs and it follows you, still carrying its words.',
+      stats: [
+        ['6', 'glass bodies, from a centipede to a koi'],
+        ['0', 'network requests: nothing leaves your computer'],
+        ['1', 'click to heal the page and put every word back'],
+        ['Free', 'on itch.io']
+      ],
+      groups: [
+        { h: 'Six bodies', items: [
+          ['Crystal', 'A centipede of clear glass beads that bend the page behind them like lenses.'],
+          ['Lattice', 'The same animal with a wireframe solid turning inside each bead.'],
+          ['Spider', 'A small glass head and a big glass abdomen on eight long legs.'],
+          ['Walker', 'A four legged robot of glass panes.'],
+          ['Maglev', 'A train of glass capsules that lays its own rail as it goes.'],
+          ['Koi', 'A glass fish with ribbed fins that leaves rings on the page.']
+        ]},
+        { h: 'What it does', items: [
+          ['Reads', 'Every word a foot lands on gets a thin frame, an underline, a strike or a ring, joined by fine lines to the last one.'],
+          ['Eats', 'The head lifts a word off the page letter by letter. A centipede grows a segment every few words.'],
+          ['Replants', 'Words it is carrying get set back into other text, even on another tab.'],
+          ['Follows you', 'Change tabs and it leaves through a ring at the edge of the window and walks into the new one.'],
+          ['Auto read', 'Turn it on and the page scrolls by itself while it reads, getting faster as it goes.']
+        ]},
+        { h: 'Play with it', items: [
+          ['Pet it', 'Hold the mouse still on it and it purrs.'],
+          ['Throw it', 'Pick it up and let go while moving.'],
+          ['Feed it', 'Drag highlighted text onto it.'],
+          ['Music', 'It steps in time to whatever is playing in the tab.'],
+          ['A found poem', 'Save a picture of a short poem made from the last words it ate.']
+        ]}
+      ],
+      how: 'The body is a chain of glass beads, each one a small window that bends the page behind it through a refraction map, so the text really does warp under the glass. The marks on the words use the browser\'s own highlight layer, so nothing in the page is rewritten and one click on Heal page puts every word back.',
+      motion: [
+        ['assets/hyaline-crawl.gif', 'Crystal reading a page', 640, 360],
+        ['assets/hyaline-spider.gif', 'The spider, at night', 640, 360]
+      ],
+      gallery: [
+        ['assets/hyaline-crystal.jpg', 'Crystal'],
+        ['assets/hyaline-spider.jpg', 'Spider'],
+        ['assets/hyaline-koi.jpg', 'Koi'],
+        ['assets/hyaline-lattice.jpg', 'Lattice'],
+        ['assets/hyaline-maglev.jpg', 'Maglev'],
+        ['assets/hyaline-walker.jpg', 'Walker']
+      ],
+      notes: [
+        'Free on itch.io. Unzip it, open chrome://extensions (or edge://extensions), turn on Developer mode, click Load unpacked and choose the Hyaline folder.',
+        'Nothing it does is permanent: switching it off or reloading restores the page. It never touches anything you can type in, and it makes no network requests.'
+      ],
+      cta: { label: 'Download Hyaline free on itch.io', link: 'hyalineGet' }
     }
   ]
 };
