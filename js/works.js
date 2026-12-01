@@ -346,7 +346,7 @@ window.AZOKI = {
       title: 'Hyaline',
       kind: 'Browser extension',
       tagline: 'A glass creature that crawls across your web pages and eats words.',
-      status: 'Released', version: '4.0.0',
+      status: 'Released', version: '4.2.0',
       platform: 'Chrome and Edge on Windows, Mac and Linux',
       price: 'Free',
       accent: '#ff3fa4',
@@ -364,8 +364,8 @@ window.AZOKI = {
           ['Lattice', 'The same animal with a wireframe solid turning inside each bead.'],
           ['Spider', 'A small glass head and a big glass abdomen on eight long legs.'],
           ['Walker', 'A four legged robot of glass panes.'],
-          ['Maglev', 'A train of glass capsules that lays its own rail as it goes.'],
-          ['Koi', 'A glass fish with ribbed fins that leaves rings on the page.']
+          ['Maglev', 'A glass bullet train floating over a guideway it lays as it goes. The magnet coils light up under it, you can see the passengers through the roof, and the headlights light up the page ahead.'],
+          ['Koi', 'One smooth body of glass with its markings set in like stained glass, veil fins and a long butterfly tail that flows behind it. Every koi is one of six real varieties.']
         ]},
         { h: 'What it does', items: [
           ['Reads', 'Every word a foot lands on gets a thin frame, an underline, a strike or a ring, joined by fine lines to the last one.'],
@@ -385,7 +385,9 @@ window.AZOKI = {
       how: 'The body is a chain of glass beads, each one a small window that bends the page behind it through a refraction map, so the text really does warp under the glass. The marks on the words use the browser\'s own highlight layer, so nothing in the page is rewritten and one click on Heal page puts every word back.',
       motion: [
         ['assets/hyaline-crawl.gif', 'Crystal reading a page', 640, 360],
-        ['assets/hyaline-spider.gif', 'The spider, at night', 640, 360]
+        ['assets/hyaline-koi.gif', 'The koi, at night', 640, 360],
+        ['assets/hyaline-spider.gif', 'The spider, at night', 640, 360],
+        ['assets/hyaline-maglev.gif', 'The maglev, laying its guideway', 640, 360]
       ],
       gallery: [
         ['assets/hyaline-crystal.jpg', 'Crystal'],
