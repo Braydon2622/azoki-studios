@@ -346,7 +346,7 @@ window.AZOKI = {
       title: 'Hyaline',
       kind: 'Browser extension',
       tagline: 'A glass creature that crawls across your web pages and eats words.',
-      status: 'Released', version: '4.2.0',
+      status: 'Released', version: '4.3.0',
       platform: 'Chrome and Edge on Windows, Mac and Linux',
       price: 'Free',
       accent: '#ff3fa4',
@@ -364,7 +364,7 @@ window.AZOKI = {
           ['Lattice', 'The same animal with a wireframe solid turning inside each bead.'],
           ['Spider', 'A small glass head and a big glass abdomen on eight long legs.'],
           ['Walker', 'A four legged robot of glass panes.'],
-          ['Maglev', 'A glass bullet train floating over a guideway it lays as it goes. The magnet coils light up under it, you can see the passengers through the roof, and the headlights light up the page ahead.'],
+          ['Maglev', 'A glass bullet train floating over a guideway it lays as it goes. The magnet coils light up under it, you can see the passengers through the roof, a long duckbill nose with a glass cockpit scans the page ahead, and the doors glow open when it stops.'],
           ['Koi', 'One smooth body of glass with its markings set in like stained glass, veil fins and a long butterfly tail that flows behind it. Every koi is one of six real varieties.']
         ]},
         { h: 'What it does', items: [
