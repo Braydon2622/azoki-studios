@@ -55,8 +55,11 @@ for (const w of A.works) {
     .replace('<main id="workRoot"></main>', body);
   if (html === tpl || !html.includes(body)) throw new Error('work.html no longer matches what build.js expects');
   html = html.replace('<!doctype html>', '<!doctype html>\n<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->');
-  fs.mkdirSync(path.join(root, w.id), { recursive: true });
-  fs.writeFileSync(path.join(root, w.id, 'index.html'), html);
+  /* a project with landing: true has its own hand-made page in its folder (winterville/index.html); keep it */
+  if (!w.landing) {
+    fs.mkdirSync(path.join(root, w.id), { recursive: true });
+    fs.writeFileSync(path.join(root, w.id, 'index.html'), html);
+  }
   urls.push(url);
 }
 

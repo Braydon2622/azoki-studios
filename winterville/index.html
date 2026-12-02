@@ -1,66 +1,467 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="winterville">
+<!-- Winterville landing page. Hand-made: tools/build.js leaves this file alone (landing: true in js/works.js). -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Winterville | Azoki Studios</title>
-<meta name="description" content="A pixel village that spends the winter on your desktop. A snowy little town settles along the bottom of your screen while you work. Snow falls on your real windows and piles up; move a window and it...">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winterville: a Christmas town on your Mac desktop | Azoki Studios</title>
+<meta name="description" content="Winterville is a free pixel Christmas town that lives along the bottom of your Mac screen. Snow piles up on your windows, villagers move in, and the town grows one advent door at a time.">
 <link rel="canonical" href="https://azokistudios.com/winterville/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/winterville/">
-<meta property="og:title" content="Winterville: A pixel village that spends the winter on your desktop.">
-<meta property="og:description" content="A snowy little town settles along the bottom of your screen while you work. Snow falls on your real windows and piles up; move a window and it tumbles off. Snow folk parachute in, walk along your...">
+<meta property="og:title" content="Winterville: a Christmas town on your Mac desktop">
+<meta property="og:description" content="A free pixel village that lives along the bottom of your screen and grows every day until Christmas.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-winterville.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Winterville","description":"A snowy little town settles along the bottom of your screen while you work. Snow falls on your real windows and piles up; move a window and it tumbles off. Snow folk parachute in, walk along your title bars, ride your cursor and throw snowballs back. Open one door on the calendar each day and the town grows all the way to Christmas.","url":"https://azokistudios.com/winterville/","image":"https://azokistudios.com/assets/share-winterville.jpg","applicationCategory":"GameApplication","operatingSystem":"macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://braydon262.itch.io/winterville"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Winterville","description":"A free pixel Christmas town that lives along the bottom of your Mac screen.","url":"https://azokistudios.com/winterville/","image":"https://azokistudios.com/assets/share-winterville.jpg","applicationCategory":"GameApplication","operatingSystem":"macOS 12 or newer","softwareVersion":"1.2","fileSize":"42MB","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://braydon262.itch.io/winterville"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
+<meta name="theme-color" content="#141d36">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/village-strip.jpg">
+<style>
+:root {
+  --night: #141d36;
+  --dusk: #2a3a60;
+  --sky: #6c95b5;
+  --snow: #eef2f8;
+  --frost: #dfe6f1;
+  --ink: #172036;
+  --soft: #4b5672;
+  --berry: #c8363d;
+  --berry-deep: #a3262d;
+  --board: #1f3a2b;
+  --bulb: #f3d36b;
+  --pad: clamp(20px, 5vw, 56px);
+  --max: 1120px;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pixel: "Silkscreen", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--snow); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.55; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--bulb); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; margin: 0; }
+h2 { font-size: clamp(34px, 5.2vw, 56px); }
+h3 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.015em; }
+p { margin: 0; }
+
+/* buttons: one primary action, named the same everywhere */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 14px; font: 700 17px/1 var(--font); text-decoration: none; cursor: pointer; border: 0; transition: background .18s, transform .18s; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-go { background: var(--berry); color: #fff; box-shadow: 0 2px 0 var(--berry-deep), 0 10px 30px -10px rgba(200, 54, 61, .65); }
+.btn-go:hover { background: #d63f46; transform: translateY(-1px); }
+.btn-quiet { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.btn-quiet:hover { background: rgba(255,255,255,.18); }
+
+/* ---------- top bar ---------- */
+.bar { position: absolute; inset: 0 0 auto; z-index: 5; }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.studio { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.studio b { color: #fff; font-weight: 800; }
+.studio:hover { color: #fff; }
+.bar .btn { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 11px; }
+
+/* ---------- hero: the sky above the town ---------- */
+.hero { position: relative; overflow: hidden; color: #fff; text-align: center;
+  --townH: max(200px, 32.08vw);
+  background: linear-gradient(180deg, var(--night) 0%, #1c2848 34%, var(--dusk) 66%, var(--sky) 100%) top / 100% calc(100% - var(--townH) + 2px) no-repeat, var(--sky); }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-copy { position: relative; z-index: 2; padding-top: clamp(112px, 16vh, 150px); padding-bottom: clamp(36px, 6vh, 56px); }
+.sign { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px; padding: 9px 14px 8px; background: var(--board); border: 3px solid #6b4a2b; border-radius: 4px; box-shadow: 0 4px 0 #3d2a19, 0 0 40px -8px rgba(243, 211, 107, .35); font-family: var(--pixel); font-size: 13px; line-height: 1; color: var(--bulb); text-shadow: 0 0 8px rgba(243, 211, 107, .6); }
+.sign span { color: #9fd6a8; text-shadow: none; }
+.hero h1 { font-size: clamp(52px, 10.5vw, 128px); font-weight: 800; letter-spacing: -0.035em; line-height: .92; }
+.hero .lede { max-width: 34em; margin: 24px auto 0; font-size: clamp(17px, 2vw, 20px); color: rgba(255,255,255,.84); text-wrap: pretty; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
+.fine { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.62); }
+.on-phone { display: none; max-width: 420px; margin: 22px auto 0; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); text-align: left; font-size: 15px; color: rgba(255,255,255,.86); }
+.on-phone.show { display: block; }
+.on-phone strong { color: #fff; }
+.on-phone .row { display: flex; gap: 8px; margin-top: 12px; }
+.on-phone button, .on-phone a { flex: 1; min-height: 42px; border-radius: 10px; border: 0; background: #fff; color: var(--ink); font: 700 14px/1 var(--font); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.town { position: relative; z-index: 1; width: 100%; aspect-ratio: 1440 / 462; min-height: 200px; background: #6c95b5 url(media/village-strip.jpg) center bottom / cover; }
+.town::before { content: ""; position: absolute; inset: 0 0 auto; height: 22%; z-index: 1; background: linear-gradient(180deg, var(--sky), rgba(108, 149, 181, 0)); pointer-events: none; }
+.town video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; image-rendering: pixelated; }
+.ground { height: 56px; background: linear-gradient(180deg, #c4cbd8, var(--snow)); }
+
+/* ---------- demo reel ---------- */
+section { padding: clamp(72px, 10vw, 120px) 0; }
+.head { max-width: 640px; }
+.head p { margin-top: 16px; font-size: 19px; color: var(--soft); text-wrap: pretty; }
+.reel { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 23vw, 248px); gap: 18px; margin-top: 44px; padding: 6px var(--pad) 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: thin; }
+@media (min-width: 1240px) { .reel { padding-left: calc((100vw - var(--max)) / 2 + var(--pad)); } }
+.reel figure { margin: 0; scroll-snap-align: start; }
+.clip { position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #c9d2e1 center / cover no-repeat; box-shadow: 0 18px 40px -22px rgba(23, 32, 54, .55); }
+.clip video { width: 100%; height: 100%; object-fit: cover; }
+.reel figcaption { margin-top: 12px; font-weight: 600; font-size: 16px; line-height: 1.3; }
+
+/* ---------- what it does ---------- */
+.does { background: #fff; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(32px, 7vw, 96px); align-items: center; margin-top: clamp(56px, 8vw, 96px); }
+.feature:nth-of-type(even) { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+.feature:nth-of-type(even) .clip { order: -1; }
+.feature p.say { margin-top: 14px; font-size: 19px; color: var(--soft); max-width: 32em; }
+.feature ul { list-style: none; margin: 26px 0 0; padding: 0; max-width: 34em; }
+.feature li { position: relative; padding: 13px 0 13px 30px; border-top: 1px solid #e4e9f1; }
+.feature li:last-child { border-bottom: 1px solid #e4e9f1; }
+.feature li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; background: var(--berry); box-shadow: 4px 4px 0 #f0b7ba; }
+.feature li b { font-weight: 700; }
+
+/* ---------- install ---------- */
+.install { background: var(--snow); }
+.steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: s; }
+.steps li { counter-increment: s; background: #fff; border-radius: 20px; padding: 26px 24px 28px; box-shadow: inset 0 0 0 1px #e1e7f0; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--night); color: var(--bulb); font: 400 18px/1 var(--pixel); margin-bottom: 20px; }
+.steps h3 { font-size: 22px; }
+.steps p { margin-top: 10px; color: var(--soft); font-size: 16px; }
+.path { display: inline; padding: 2px 7px; border-radius: 6px; background: var(--frost); color: var(--ink); font-weight: 600; white-space: nowrap; }
+.after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; margin-top: 30px; padding: 26px 28px; border-radius: 20px; background: var(--night); color: #fff; }
+.after p { font-size: 18px; max-width: 30em; }
+.after small { display: block; margin-top: 6px; font-size: 14px; color: rgba(255,255,255,.65); }
+
+/* ---------- questions ---------- */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.faq details { border-top: 1px solid #dbe2ec; }
+.faq details:last-child { border-bottom: 1px solid #dbe2ec; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 20px 2px; font-weight: 700; font-size: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 22px/1 var(--pixel); color: var(--berry); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 2px 22px; color: var(--soft); max-width: 36em; }
+
+/* ---------- last call ---------- */
+.last { --townH: max(200px, 32.08vw); position: relative; overflow: hidden; text-align: center; color: #fff; padding: clamp(80px, 12vw, 140px) 0 0; background: linear-gradient(180deg, var(--night), var(--dusk) 66%, var(--sky)) top / 100% calc(100% - var(--townH) + 2px) no-repeat, var(--sky); }
+.last h2 { font-size: clamp(40px, 7vw, 84px); }
+.last p { margin: 18px auto 0; max-width: 30em; color: rgba(255,255,255,.8); font-size: 19px; }
+.last .ctas { margin-bottom: clamp(48px, 8vw, 72px); }
+.last .town { background-image: url(media/village-strip.jpg); }
+
+footer { background: var(--night); color: rgba(255,255,255,.66); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding-top: 28px; padding-bottom: 34px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+footer a { text-decoration: none; }
+footer a:hover { color: #fff; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translate(-50%, 140%); visibility: hidden; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; transition: transform .25s; }
+.toast.up { transform: translate(-50%, 0); visibility: visible; }
+
+@media (max-width: 860px) {
+  .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; }
+  .feature .clip, .feature:nth-of-type(even) .clip { order: -1; width: min(62vw, 260px); }
+  .steps { grid-template-columns: 1fr; }
+  .faq { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .bar .studio span { display: none; }
+  .ctas .btn { width: 100%; }
+  .after { padding: 22px; }
+  .after .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .toast, .faq summary::after { transition: none; }
+}
+</style>
 </head>
 <body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
-  </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="studio" href="../" aria-label="Azoki Studios home"><b>Azoki</b> <span>Studios</span></a>
+    <a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">Download free</a>
   </div>
 </header>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Winterville</h1><p>A pixel village that spends the winter on your desktop.</p><p>A snowy little town settles along the bottom of your screen while you work. Snow falls on your real windows and piles up; move a window and it tumbles off. Snow folk parachute in, walk along your title bars, ride your cursor and throw snowballs back. Open one door on the calendar each day and the town grows all the way to Christmas.</p></section></main>
+<main>
+  <div class="hero">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="hero-copy wrap">
+      <div class="sign" role="timer" aria-live="off"><span>Christmas in</span> <b id="count">24D 00:00:00</b></div>
+      <h1>Your Mac,<br>snowed in.</h1>
+      <p class="lede">Winterville is a free pixel Christmas town that lives along the bottom of your screen. Snow piles up on your windows, villagers move in, and the town grows one advent door at a time.</p>
+      <div class="ctas">
+        <a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+          Download free for Mac
+        </a>
+        <a class="btn btn-quiet" href="#demo">Watch it run</a>
+      </div>
+      <p class="fine">Version 1.2, 42 MB. Needs macOS 12 or newer, on Apple Silicon or Intel.</p>
+      <div class="on-phone" id="onPhone">
+        <strong>On your phone right now?</strong> Winterville runs on a Mac. Send yourself the link and open it there.
+        <div class="row">
+          <button type="button" id="copy">Copy link</button>
+          <a id="mail" href="mailto:?subject=Winterville%20for%20my%20Mac&amp;body=Download%20Winterville%20free%3A%20https%3A%2F%2Fazokistudios.com%2Fwinterville%2F">Email it to me</a>
+        </div>
+      </div>
+    </div>
+    <div class="town" role="img" aria-label="The Winterville town along the bottom of a Mac screen, under the northern lights">
+      <video data-src="media/village-strip.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
 
-<footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+  <section id="demo">
+    <div class="wrap head">
+      <h2>Filmed on a real MacBook</h2>
+      <p>No mockups. These are phone clips of Winterville running on an ordinary desktop, right behind a browser and Spotify.</p>
+    </div>
+    <div class="reel" tabindex="0" aria-label="Demo clips, scroll sideways for more">
+      <figure><div class="clip" style="background-image:url(media/snow-globe.jpg)"><video data-src="media/snow-globe.mp4" muted loop playsinline preload="none"></video></div><figcaption>Snow falls across your whole screen</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/tiny-people.jpg)"><video data-src="media/tiny-people.mp4" muted loop playsinline preload="none"></video></div><figcaption>Villagers move in above your Dock</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/the-train.jpg)"><video data-src="media/the-train.mp4" muted loop playsinline preload="none"></video></div><figcaption>The Winter Express pulls in</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/frost-notes.jpg)"><video data-src="media/frost-notes.mp4" muted loop playsinline preload="none"></video></div><figcaption>Step away and frost creeps in</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/northern-lights.jpg)"><video data-src="media/northern-lights.mp4" muted loop playsinline preload="none"></video></div><figcaption>Northern lights over the town</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/christmas-countdown.jpg)"><video data-src="media/christmas-countdown.mp4" muted loop playsinline preload="none"></video></div><figcaption>A live countdown to Christmas</figcaption></figure>
+      <figure><div class="clip" style="background-image:url(media/wild-visitors.jpg)"><video data-src="media/wild-visitors.mp4" muted loop playsinline preload="none"></video></div><figcaption>Visitors wander through</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="does" id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2>A town that keeps you company</h2>
+        <p>It starts as a hamlet with one home, two villagers and Mayor Hollis. By the last door of the calendar it can be a Christmas city.</p>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>It grows every day</h3>
+          <p class="say">Snow is the town's money. Spend it and watch the place fill in.</p>
+          <ul>
+            <li><b>30 advent doors.</b> Open one a day for a gift: a building, a carol, a hat, the northern lights.</li>
+            <li><b>Over 40 hand-pixeled buildings.</b> A church, a windmill that turns, a toy shop, a carousel, a skating pond.</li>
+            <li><b>Town projects.</b> Pay for a snow castle or a giant tree and the residents build it, ornament by ornament.</li>
+          </ul>
+        </div>
+        <div class="clip" style="background-image:url(media/advent-calendar.jpg)"><video data-src="media/advent-calendar.mp4" muted loop playsinline preload="none" aria-label="The advent calendar opening a door"></video></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>It plays with your real desktop</h3>
+          <p class="say">Your windows become part of the town, and your clicks still go straight through to your apps.</p>
+          <ul>
+            <li><b>Snow on your windows.</b> It piles up on window tops. Move a window and its pile falls off.</li>
+            <li><b>Digby the roof shoveler.</b> He clears your windows by ladder, zip line, rope and balloon.</li>
+            <li><b>Frosted glass.</b> Step away and a resident writes IS IT CHRISTMAS YET? in the frost. Wipe it off with your mouse.</li>
+          </ul>
+        </div>
+        <div class="clip" style="background-image:url(media/window-walker.jpg)"><video data-src="media/window-walker.mp4" muted loop playsinline preload="none" aria-label="A villager walking across open windows"></video></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>The villagers remember you</h3>
+          <p class="say">Every resident has a name and a mood. Some of them hold grudges.</p>
+          <ul>
+            <li><b>Real personalities.</b> Grumpy, brave, giggly or sleepy, and they remember how you treated them.</li>
+            <li><b>Nine animal visitors.</b> A penguin, a seal pup, a cardinal, and a rare yeti who only comes out at night.</li>
+            <li><b>Dress them up.</b> Hats, scarves and lights, bought with snow.</li>
+          </ul>
+        </div>
+        <div class="clip" style="background-image:url(media/grudges.jpg)"><video data-src="media/grudges.mp4" muted loop playsinline preload="none" aria-label="The residents list showing who holds a grudge"></video></div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Good company while you work</h3>
+          <p class="say">It is built to sit there all day without getting in your way.</p>
+          <ul>
+            <li><b>A cozy focus clock.</b> The residents build a big snowman while you work, then take a snowball fight break.</li>
+            <li><b>Music box carols.</b> A new one every week of the calendar, and every sound can be muted.</li>
+            <li><b>A snowflake in your menu bar.</b> Pause it, change settings or quit from there.</li>
+          </ul>
+        </div>
+        <div class="clip" style="background-image:url(media/focus-timer.jpg)"><video data-src="media/focus-timer.mp4" muted loop playsinline preload="none" aria-label="The focus clock running in town"></video></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <div class="head">
+        <h2>Install it in a minute</h2>
+        <p>Winterville is free on itch.io. No account, no payment.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Download it</h3>
+          <p>Click Download on the Winterville page. You get one file, <span class="path">winterville-mac.zip</span>. Double-click it to unzip.</p>
+        </li>
+        <li>
+          <h3>Move it to Applications</h3>
+          <p>Drag <span class="path">Winterville.app</span> into your Applications folder.</p>
+        </li>
+        <li>
+          <h3>Open it the first time</h3>
+          <p>Winterville is not signed by Apple yet, so macOS asks once. Try to open it, then go to <span class="path">System Settings</span> › <span class="path">Privacy &amp; Security</span>, scroll down and click Open Anyway. On older macOS, right-click the app and choose Open.</p>
+        </li>
+      </ol>
+      <div class="after">
+        <p>That's it. Look for the snowflake in your menu bar, and the town at the bottom of your screen.
+          <small>macOS 12 Monterey or newer, Apple Silicon or Intel. Windows version coming soon.</small></p>
+        <a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">Download free for Mac</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="faq" style="background:#fff">
+    <div class="wrap faq">
+      <div class="head">
+        <h2>Questions</h2>
+        <p>Anything else? Write to <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. Download it and play, no payment needed.</p>
+        </details>
+        <details>
+          <summary>Will it get in the way of my work?</summary>
+          <p>No. Winterville is a clear layer over your screen and your clicks pass straight through to your apps. You only interact with it when you click a villager, a visitor, the town or the mayor's help button.</p>
+        </details>
+        <details>
+          <summary>Does it read my screen?</summary>
+          <p>No. It never reads what is inside your windows and never records sound or the screen. It looks at where your windows are so snow can land on them, how long you have been idle so the frost can come in, whether music or a call is on (yes or no only) and your battery level, so the town can react. Nothing is sent anywhere unless you switch on Real weather in Settings.</p>
+        </details>
+        <details>
+          <summary>Does it slow my Mac down?</summary>
+          <p>It is built to be light and uses very little CPU, so you can leave it running all day. You can pause it from the menu bar snowflake any time.</p>
+        </details>
+        <details>
+          <summary>Why does macOS warn me when I open it?</summary>
+          <p>The app is not signed by Apple yet. Open it once, then click Open Anyway in System Settings › Privacy &amp; Security. You only do this the first time.</p>
+        </details>
+        <details>
+          <summary>Will I lose my town if I quit?</summary>
+          <p>No. It saves on its own, and your town is waiting the next time you open it.</p>
+        </details>
+        <details>
+          <summary>Is there a Windows version?</summary>
+          <p>It is coming soon. For now Winterville runs on Macs with macOS 12 or newer, on your main screen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="last">
+    <div class="wrap">
+      <h2>Let it snow on your Mac</h2>
+      <p>The calendar is already counting down. Start your town today and open your first door.</p>
+      <div class="ctas"><a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">Download free for Mac</a></div>
+    </div>
+    <div class="town" role="img" aria-label="The Winterville town at night">
+      <video data-src="media/village-strip.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Winterville is made by Braydon at Azoki Studios.</p>
     <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
+      <a href="https://www.instagram.com/wintervilleapp/">Instagram</a>
+      <a href="../#work">More from Azoki Studios</a>
       <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* live countdown, same as the billboard in town */
+  var count = document.getElementById('count');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var now = new Date(), y = now.getFullYear();
+    var xmas = new Date(y, 11, 25);
+    if (now >= new Date(y, 11, 26)) xmas = new Date(y + 1, 11, 25);
+    var s = Math.max(0, Math.floor((xmas - now) / 1000));
+    if (s === 0 || (now.getMonth() === 11 && now.getDate() === 25)) { count.textContent = 'IT IS CHRISTMAS'; return; }
+    var d = Math.floor(s / 86400); s %= 86400;
+    count.textContent = d + 'D ' + pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* videos load and play only while on screen */
+  var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
+  function start(v) {
+    if (!v.src) { v.src = v.getAttribute('data-src'); }
+    if (!reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) start(e.target); else if (!e.target.paused) e.target.pause(); });
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(function (v) { io.observe(v); });
+  } else { vids.forEach(start); }
+  if (reduce) {
+    vids.forEach(function (v) {
+      v.controls = true;
+    });
+  }
+
+  /* phone visitors: offer to send the link to their Mac */
+  var isMac = /Macintosh|Mac OS X/.test(navigator.userAgent) && !('ontouchend' in document);
+  var mobile = /iPhone|iPad|iPod|Android|Instagram|FBAN|FBAV/i.test(navigator.userAgent) || (window.matchMedia('(pointer: coarse)').matches && !isMac);
+  if (mobile) document.getElementById('onPhone').classList.add('show');
+  var toast = document.getElementById('toast'), tt;
+  function say(t) { toast.textContent = t; toast.classList.add('up'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('up'); }, 2400); }
+  document.getElementById('copy').addEventListener('click', function () {
+    var url = 'https://azokistudios.com/winterville/';
+    function fallback() { var i = document.createElement('input'); i.value = url; document.body.appendChild(i); i.select(); try { document.execCommand('copy'); say('Link copied. Open it on your Mac.'); } catch (e) { say(url); } i.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { say('Link copied. Open it on your Mac.'); }, fallback); else fallback();
+  });
+
+  /* pixel snow in the sky */
+  var c = document.getElementById('snow');
+  if (!c || reduce) return;
+  var ctx = c.getContext('2d'), flakes = [], W, H, dpr, running = true;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W * H / 9000);
+    while (flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function make(any) {
+    var s = Math.random() < .25 ? 3 : 2;
+    return { x: Math.random() * W, y: any ? Math.random() * H : -4, s: s, v: .25 + Math.random() * .55 + (s - 2) * .2, w: Math.random() * 6.28, a: .45 + Math.random() * .5 };
+  }
+  function frame() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v; f.w += .012; f.x += Math.sin(f.w) * .25;
+      if (f.y > H) flakes[i] = f = make(false);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
+    }
+    requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size);
+  new IntersectionObserver(function (es) {
+    var was = running; running = es[0].isIntersecting;
+    if (running && !was) requestAnimationFrame(frame);
+  }).observe(c);
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

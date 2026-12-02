@@ -279,12 +279,12 @@ window.AZOKI = {
       cta2: { label: 'Source on GitHub', link: 'gremletsRepo' }
     },
     {
-      id: 'winterville',
+      id: 'winterville', landing: true,   // winterville/index.html is a hand-made landing page; build.js leaves it alone
       no: '07',
       title: 'Winterville',
       kind: 'Desktop game',
       tagline: 'A pixel village that spends the winter on your desktop.',
-      status: 'Released', version: '1.1',
+      status: 'Released', version: '1.2',
       platform: 'macOS 12 or newer · Windows coming soon',
       price: 'Free',
       accent: '#ff8a70',
