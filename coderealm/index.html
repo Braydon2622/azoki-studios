@@ -1,66 +1,355 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="coderealm">
+<!-- Code Realm landing page. Hand-made: tools/build.js leaves this file alone (landing: true in js/works.js).
+     The live scene at the top is an original preview written for this page (realm.js); it shares no
+     code with the app. The pictures in "Ten realms" are screenshots of the app itself. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Code Realm | Azoki Studios</title>
-<meta name="description" content="A live wallpaper of cinematic paintings, drawn entirely in code. Code Realm turns your desktop into a living painting made of code. Ten cinematic scenes, each one a real painting redrawn in thousands...">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Realm: cinematic paintings drawn in code, alive on your desktop | Azoki Studios</title>
+<meta name="description" content="Code Realm is a live wallpaper of ten cinematic paintings, each one redrawn in thousands of coloured letters and brought to life behind your desktop icons. Knights, a dragon, a white stag, a pirate broadside. $1 for Windows.">
 <link rel="canonical" href="https://azokistudios.com/coderealm/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/coderealm/">
-<meta property="og:title" content="Code Realm: A live wallpaper of cinematic paintings, drawn entirely in code.">
-<meta property="og:description" content="Code Realm turns your desktop into a living painting made of code. Ten cinematic scenes, each one a real painting redrawn in thousands of coloured letters and brought to life behind your desktop...">
+<meta property="og:title" content="Code Realm: cinematic paintings drawn in code, alive on your desktop">
+<meta property="og:description" content="Ten scenes, each a painting redrawn in thousands of coloured letters. Banners ripple, fires flicker, storms roll in, and the light follows your clock.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-coderealm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Realm","description":"Code Realm turns your desktop into a living painting made of code. Ten cinematic scenes, each one a real painting redrawn in thousands of coloured letters and brought to life behind your desktop icons.","url":"https://azokistudios.com/coderealm/","image":"https://azokistudios.com/assets/share-coderealm.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-realm"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Realm","description":"A live wallpaper of ten cinematic paintings, each redrawn in thousands of coloured letters and brought to life behind your desktop icons.","url":"https://azokistudios.com/coderealm/","image":"https://azokistudios.com/assets/share-coderealm.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-realm"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0a08;
+  --soot: #16120d;
+  --vellum: #efe3c8;
+  --gold: #f0b25a;
+  --ember: #e0603a;
+  --mute: rgba(239, 227, 200, .64);
+  --line: rgba(240, 178, 90, .22);
+  --pad: clamp(18px, 4.5vw, 72px);
+  --fell: "IM Fell English", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ink); color: var(--vellum); font-family: var(--mono); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--gold); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- top ---------- */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 22px; padding: 14px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.top.stuck { background: rgba(12, 10, 8, .84); backdrop-filter: blur(10px); border-color: var(--line); }
+.logo { font-family: system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--gold); margin: 0 .06em; box-shadow: 0 0 14px rgba(240, 178, 90, .6); }
+.logo em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: var(--mute); margin-left: 10px; }
+.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 12.5px; }
+.top nav a { text-decoration: none; color: var(--mute); }
+.top nav a:hover { color: var(--vellum); }
+.get { display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 3px; background: var(--gold); color: var(--ink); white-space: nowrap; }
+.get:hover { background: #ffc677; }
+
+/* ---------- the live realm ---------- */
+.hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: var(--ink); display: flex; flex-direction: column; justify-content: flex-end; }
+#realm, .hero .fallback { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.hero .fallback { object-fit: cover; }
+#realm { cursor: none; touch-action: pan-y; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 60% at 18% 88%, rgba(12, 10, 8, .82), rgba(12, 10, 8, 0) 70%), linear-gradient(0deg, rgba(12, 10, 8, .9) 0%, rgba(12, 10, 8, .35) 26%, rgba(12, 10, 8, 0) 50%), linear-gradient(180deg, rgba(12, 10, 8, .7) 0%, rgba(12, 10, 8, 0) 16%); }
+.title { padding: 0 var(--pad) clamp(22px, 4vh, 40px); pointer-events: none; }
+.title h1 { font-family: var(--fell); font-weight: 400; font-size: clamp(64px, 11vw, 176px); line-height: .82; letter-spacing: -.02em; text-shadow: 0 6px 40px rgba(0, 0, 0, .6); }
+.title h1 i { color: var(--gold); }
+.title p { margin-top: 16px; max-width: 54ch; font-size: 14.5px; color: rgba(239, 227, 200, .92); text-shadow: 0 1px 2px #000, 0 2px 14px rgba(0, 0, 0, .9); }
+input[type=range] { accent-color: var(--gold); }
+.deck { padding: 16px var(--pad) 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; border-top: 1px solid var(--line); background: rgba(12, 10, 8, .55); backdrop-filter: blur(10px); }
+.ctas { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+.buy { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 22px; border-radius: 3px; background: var(--gold); color: var(--ink); box-shadow: 0 10px 34px -12px rgba(240, 178, 90, .9); transition: transform .2s; }
+.buy:hover { transform: translateY(-2px); background: #ffc677; }
+.watch { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 0; cursor: pointer; font-size: 13.5px; }
+.watch .seal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(240, 178, 90, .6); background: rgba(12, 10, 8, .4); transition: background .2s; }
+.watch .seal::after { content: ""; border-left: 11px solid var(--gold); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; margin-left: 3px; }
+.watch:hover .seal { background: rgba(240, 178, 90, .18); }
+.controls { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 12px; color: var(--mute); }
+.ctl { display: flex; align-items: center; gap: 10px; }
+.realm-pick { display: flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 3px; }
+.realm-pick button { background: none; border: 0; cursor: pointer; padding: 8px 10px; color: var(--vellum); }
+.realm-pick button:hover { color: var(--gold); }
+.realm-pick output { min-width: 15ch; text-align: center; font-family: var(--fell); font-size: 17px; color: var(--vellum); }
+.hours { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.hours button, .toggle { background: none; border: 0; cursor: pointer; padding: 8px 11px; color: var(--mute); font-size: 12px; }
+.hours button + button { border-left: 1px solid var(--line); }
+.hours button[aria-pressed="true"] { background: rgba(240, 178, 90, .18); color: var(--vellum); }
+.toggle { border: 1px solid var(--line); border-radius: 3px; }
+.toggle[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.tip { position: absolute; top: 80px; right: var(--pad); font-size: 12px; color: var(--mute); background: rgba(12, 10, 8, .5); border: 1px solid var(--line); padding: 7px 13px; border-radius: 3px; backdrop-filter: blur(6px); transition: opacity .6s; max-width: calc(100% - 2 * var(--pad)); }
+.tip.gone { opacity: 0; }
+
+/* ---------- ten realms ---------- */
+.realms { padding: clamp(90px, 12vw, 170px) 0 clamp(60px, 8vw, 110px); }
+.head { padding: 0 var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
+.head h2, .moves h2, .how h2, .claim h2 { font-family: var(--fell); font-weight: 400; font-size: clamp(46px, 6.4vw, 104px); line-height: .9; letter-spacing: -.015em; }
+.head h2 i, .moves h2 i, .claim h2 i { color: var(--gold); }
+.head p { max-width: 46ch; color: var(--mute); }
+.strip { scroll-padding-inline: var(--pad); margin-top: clamp(30px, 4vw, 54px); display: flex; gap: 18px; overflow-x: auto; padding: 0 var(--pad) 20px; scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; }
+.card { flex: 0 0 min(78vw, 560px); scroll-snap-align: start; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.card figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--soot); }
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.card:hover img { transform: scale(1.04); }
+.card .go { position: absolute; right: 12px; bottom: 12px; font-size: 11.5px; padding: 6px 10px; border-radius: 3px; background: rgba(12, 10, 8, .72); color: var(--gold); opacity: 0; transition: opacity .25s; }
+.card:hover .go, .card:focus-visible .go { opacity: 1; }
+.card h3 { margin-top: 14px; font-family: var(--fell); font-weight: 400; font-size: 28px; line-height: 1.1; }
+.card p { color: var(--mute); font-size: 13.5px; margin-top: 4px; }
+
+/* ---------- everything moves ---------- */
+.moves { padding: clamp(80px, 11vw, 150px) var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 100px); }
+.moves dl { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.moves dl div { display: grid; grid-template-columns: 15ch minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.moves dt { font-family: var(--fell); font-size: 22px; line-height: 1.2; color: var(--gold); }
+.moves dd { color: rgba(239, 227, 200, .84); }
+
+/* ---------- how it becomes letters ---------- */
+.how { padding: clamp(80px, 11vw, 150px) var(--pad); background: var(--soot); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+.lens { position: relative; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; aspect-ratio: 16 / 9; background: var(--ink); }
+.lens img { width: 100%; height: 100%; object-fit: cover; }
+.lens .glass { position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(12, 10, 8, .5), 0 20px 50px rgba(0, 0, 0, .6); background-repeat: no-repeat; pointer-events: none; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
+.lens:hover .glass, .lens.on .glass { opacity: 1; }
+.how p { color: rgba(239, 227, 200, .84); margin-top: 18px; max-width: 52ch; }
+.how p.small { font-size: 13px; color: var(--mute); }
+
+/* ---------- claim ---------- */
+.claim { position: relative; text-align: center; padding: clamp(110px, 15vw, 210px) var(--pad) clamp(80px, 10vw, 130px); overflow: hidden; isolation: isolate; }
+.claim::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../assets/coderealm-vigil.jpg) center / cover; opacity: .28; }
+.claim::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 70% at 50% 50%, rgba(12, 10, 8, .2), var(--ink) 92%); }
+.claim .price { font-family: var(--mono); font-weight: 700; letter-spacing: -.06em; font-size: clamp(90px, 13vw, 190px); line-height: .9; color: var(--gold); margin: 26px 0 12px; text-shadow: 0 0 60px rgba(240, 178, 90, .35); }
+.claim p.lead { max-width: 48ch; margin: 0 auto 30px; color: rgba(239, 227, 200, .86); }
+.claim .ctas { justify-content: center; }
+.notes { margin: 44px auto 0; max-width: 64ch; font-size: 12.5px; color: var(--mute); text-align: left; display: grid; gap: 10px; }
+.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 12.5px; color: var(--mute); border-top: 1px solid var(--line); }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--vellum); }
+
+dialog.reel { width: min(1200px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--ink); color: var(--vellum); overflow: hidden; }
+dialog.reel::backdrop { background: rgba(12, 10, 8, .9); backdrop-filter: blur(6px); }
+dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.reel-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12.5px; color: var(--mute); }
+.reel-bar button { background: none; border: 1px solid var(--line); border-radius: 3px; padding: 6px 14px; cursor: pointer; color: var(--vellum); }
+
+@media (max-width: 1100px) { .controls { margin-left: 0; width: 100%; } }
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .get { margin-left: auto; }
+  .hero::after { background: linear-gradient(0deg, rgba(12, 10, 8, .96) 0%, rgba(12, 10, 8, .8) 45%, rgba(12, 10, 8, 0) 72%), linear-gradient(180deg, rgba(12, 10, 8, .6) 0%, rgba(12, 10, 8, 0) 14%); }
+  .title p { font-size: 13.5px; }
+  .deck { gap: 14px; }
+  .ctas { width: 100%; }
+  .buy { flex: 1 1 auto; justify-content: center; }
+  .controls { gap: 10px; }
+  .size-ctl { display: none; }
+  .moves, .how { grid-template-columns: minmax(0, 1fr); }
+  .moves dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tip { top: 72px; left: var(--pad); right: var(--pad); text-align: center; }
+}
+@media (max-width: 420px) { .realm-pick output { min-width: 12ch; font-size: 15px; } .hours button { padding: 8px 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card img { transition: none; } }
+</style>
 </head>
 <body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
+  <nav aria-label="Code Realm">
+    <a href="#realms">Ten realms</a>
+    <a href="#moves">Everything moves</a>
+    <a href="#how">How it is drawn</a>
+    <a href="../#work">All work</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
+  <a class="get" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get it · $1</a>
 </header>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Code Realm</h1><p>A live wallpaper of cinematic paintings, drawn entirely in code.</p><p>Code Realm turns your desktop into a living painting made of code. Ten cinematic scenes, each one a real painting redrawn in thousands of coloured letters and brought to life behind your desktop icons.</p></section></main>
+<main id="main">
+<section class="hero" aria-labelledby="t">
+  <img class="fallback" id="fallback" src="../assets/coderealm-vigil.jpg" alt="" aria-hidden="true">
+  <canvas id="realm" aria-label="A live preview of Code Realm. The current scene is drawn in coloured letters." role="img"></canvas>
+  <p class="tip" id="tip">Move your cursor to carry a lantern. Click for a gust of wind.</p>
+  <div class="title">
+    <h1 id="t">Code <i>Realm</i></h1>
+    <p>Ten cinematic paintings, each redrawn in thousands of coloured letters and brought to life behind your desktop icons.</p>
+  </div>
+  <div class="deck">
+    <div class="ctas">
+      <a class="buy" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get Code Realm · $1</a>
+      <button class="watch" data-reel><span class="seal" aria-hidden="true"></span>Watch the trailer</button>
+    </div>
+    <div class="controls" aria-label="Try the scene">
+      <div class="realm-pick">
+        <button id="prev" aria-label="Previous realm">&lsaquo;</button>
+        <output id="name" aria-live="polite">The Vigil</output>
+        <button id="next" aria-label="Next realm">&rsaquo;</button>
+      </div>
+      <div class="hours" role="group" aria-label="Time of day">
+        <button data-h="6.2">dawn</button><button data-h="12" aria-pressed="true">noon</button><button data-h="18">dusk</button><button data-h="23">night</button>
+      </div>
+      <button class="toggle" id="storm" aria-pressed="false">storm</button>
+      <div class="ctl size-ctl"><label for="size">letters</label><input id="size" type="range" min="7" max="16" step="1" value="10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="realms" id="realms" aria-labelledby="r">
+  <div class="head">
+    <h2 id="r">Ten <i>realms.</i></h2>
+    <p>These are screenshots of the app on a desktop. Pick one to bring it to life at the top of the page.</p>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section class="moves" id="moves" aria-labelledby="mv">
+  <div>
+    <h2 id="mv">Everything <i>moves.</i></h2>
+  </div>
+  <dl>
+    <div><dt>The scene</dt><dd>Figures breathe, turn and shift their weight. Banners, cloaks and sails ripple. Fires flicker, cannons fire, lightning strikes, waterfalls run, clouds drift and ships ride the swell.</dd></div>
+    <div><dt>Your day</dt><dd>The light changes with the real clock, from dawn to noon to dusk to night, or you pick the hour yourself. Now and then a storm rolls in.</dd></div>
+    <div><dt>Your desktop</dt><dd>It sits behind your icons and never takes your clicks, and it pauses whenever a maximised or full screen window covers the desktop.</dd></div>
+    <div><dt>Your say</dt><dd>A small button on the desktop, or the tray icon: scene, time of day, weather, how much everything moves, letter size, mirror, pause, start with Windows.</dd></div>
+  </dl>
+</section>
+
+<section class="how" id="how" aria-labelledby="hw">
+  <div class="lens" id="lens">
+    <img src="../assets/coderealm-high-pass.jpg" alt="Code Realm, The High Pass: a mounted knight in a blizzard facing a dragon, drawn in coloured letters" loading="lazy">
+    <span class="glass" aria-hidden="true"></span>
+  </div>
+  <div>
+    <h2 id="hw">Look closer.</h2>
+    <p>Each scene starts as a painting, made with AI assistance for this project. It is drawn into a small picture with six points for every letter on screen, bent on the way by the scene's tracing so skies slide, grass leans and cloth ripples.</p>
+    <p>Then each letter cell looks at its six points and picks the character whose own shape matches them best, so an edge through a cell becomes a slash, an underscore or a bar rather than a grey blob.</p>
+    <p class="small">Hold the cursor over the picture to see the letters. On a phone, touch and drag.</p>
+  </div>
+</section>
+
+<section class="claim" id="claim" aria-labelledby="c">
+  <h2 id="c">Claim your <i>realm.</i></h2>
+  <p class="price">$1</p>
+  <p class="lead">Ten scenes for Windows 10 and 11. One download, no installer: unzip and double click.</p>
+  <div class="ctas">
+    <a class="buy" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get Code Realm · $1</a>
+    <button class="watch" data-reel><span class="seal" aria-hidden="true"></span>Watch the trailer</button>
+  </div>
+  <div class="notes">
+    <p>Code Realm is an independent app without a paid code signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.</p>
+  </div>
+</section>
+</main>
 
 <footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
-    <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
-    </nav>
-  </div>
+  <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+  <nav aria-label="Footer" style="display:flex;gap:22px;flex-wrap:wrap">
+    <a href="../#work">All work</a>
+    <a href="../codesea/">Code Sea</a>
+    <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
+  </nav>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
+<dialog class="reel" id="reel" aria-label="Code Realm trailer">
+  <video src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none"></video>
+  <div class="reel-bar"><span>The ten scenes of Code Realm</span><button class="reel-x">close</button></div>
 </dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
+
+<script src="../js/works.js"></script>
+<script src="scenes.js"></script>
+<script src="realm.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const L = (window.AZOKI && AZOKI.links) || {};
+  $$('[data-link]').forEach((a) => { if (L[a.dataset.link]) a.href = L[a.dataset.link]; });
+  const top = $('#top');
+  addEventListener('scroll', () => top.classList.toggle('stuck', scrollY > 40), { passive: true });
+
+  /* the trailer */
+  const reel = $('#reel'), rv = $('video', reel);
+  $$('[data-reel]').forEach((b) => b.addEventListener('click', () => { reel.showModal(); rv.currentTime = 0; rv.muted = false; rv.play().catch(() => {}); }));
+  reel.addEventListener('close', () => rv.pause());
+  reel.addEventListener('click', (e) => { if (e.target === reel) reel.close(); });
+  $('.reel-x', reel).addEventListener('click', () => reel.close());
+
+  /* the ten realms strip */
+  const ids = Object.keys(REALMS), strip = $('#strip');
+  ids.forEach((id) => {
+    const s = REALMS[id], b = document.createElement('button');
+    b.className = 'card'; b.dataset.id = id;
+    b.innerHTML = `<figure><img src="${s.shot}" alt="" loading="lazy"><span class="go">bring it to life</span></figure><h3>${s.title}</h3><p>${s.line}</p>`;
+    b.setAttribute('aria-label', `${s.title}: ${s.line} Show it live at the top of the page.`);
+    strip.appendChild(b);
+  });
+
+  /* the loupe over a real screenshot */
+  const lens = $('#lens'), glass = $('.glass', lens), limg = $('img', lens);
+  const move = (x, y) => { const r = lens.getBoundingClientRect(), k = 4.5, px = x - r.left, py = y - r.top;
+    glass.style.left = px + 'px'; glass.style.top = py + 'px';
+    glass.style.backgroundImage = `url(${limg.currentSrc || limg.src})`; glass.style.backgroundSize = `${r.width * k}px ${r.height * k}px`;
+    glass.style.backgroundPosition = `${-(px * k - 115)}px ${-(py * k - 115)}px`; };
+  lens.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
+  lens.addEventListener('pointerdown', (e) => { lens.classList.add('on'); move(e.clientX, e.clientY); });
+  addEventListener('pointerup', () => lens.classList.remove('on'));
+
+  /* ---------- the live scene ---------- */
+  const cv = $('#realm');
+  let R = null, current = 'vigil', running = true, last = performance.now();
+  try {
+    const small = innerWidth < 700;
+    R = new Realm(cv, { scenes: REALMS, cell: small ? 8 : 10 });
+    $('#size').value = small ? 8 : 10;
+  } catch (e) { cv.remove(); return; }       // no WebGL: the screenshot stays
+  const show = (id, instant) => {
+    current = id; $('#name').value = REALMS[id].title; $('#name').textContent = REALMS[id].title;
+    R.scene(id, instant).then(() => { $('#fallback').style.visibility = 'hidden'; });
+  };
+  show(current, true);
+  const step = (d) => show(ids[(ids.indexOf(current) + d + ids.length) % ids.length]);
+  $('#prev').addEventListener('click', () => step(-1));
+  $('#next').addEventListener('click', () => step(1));
+  strip.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (!c) return; show(c.dataset.id); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  $$('.hours button').forEach((b) => b.addEventListener('click', () => {
+    $$('.hours button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    hourTarget = +b.dataset.h;
+  }));
+  $('#storm').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); R.storm(on); });
+  $('#size').addEventListener('input', (e) => R.size(+e.target.value));
+  // the hour glides rather than jumps
+  let hour = 12, hourTarget = 12;
+  const tip = $('#tip');
+  if (matchMedia('(hover: none)').matches) tip.textContent = 'Touch to carry a lantern. Tap for a gust of wind.';
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  cv.addEventListener('pointermove', (e) => { const [x, y] = pos(e); R.pointer(x, y, true); });
+  cv.addEventListener('pointerleave', () => R.pointer(.5, .5, false));
+  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); R.pointer(x, y, true); R.gust(x, y); tip.classList.add('gone'); });
+  cv.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') R.pointer(.5, .5, false); });
+  setTimeout(() => tip.classList.add('gone'), 9000);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => R.resize(), 150); });
+  function tick(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    hour += (hourTarget - hour) * Math.min(1, dt * 2.2); R.hour(hour);
+    R.frame(dt);
+    if (running && !reduce) requestAnimationFrame(tick);
+  }
+  if (reduce) { R.tFixed = 4; const draw = () => R.frame(0); setInterval(draw, 400); }
+  else requestAnimationFrame(tick);
+  new IntersectionObserver(([e]) => { if (reduce) return; if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } else if (!e.isIntersecting) running = false; }).observe($('.hero'));
+})();
+</script>
 </body>
 </html>

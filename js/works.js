@@ -17,7 +17,7 @@ window.AZOKI = {
   },
   works: [
     {
-      id: 'codesea',
+      id: 'codesea', landing: true,   // codesea/index.html is a hand-made landing page
       no: '01',
       title: 'Code Sea',
       kind: 'Live wallpaper',
@@ -80,7 +80,7 @@ window.AZOKI = {
       cta: { label: 'Get Code Sea for $1', link: 'codeseaBuy' }
     },
     {
-      id: 'coderealm',
+      id: 'coderealm', landing: true,   // coderealm/index.html is a hand-made landing page
       no: '02',
       title: 'Code Realm',
       kind: 'Live wallpaper',

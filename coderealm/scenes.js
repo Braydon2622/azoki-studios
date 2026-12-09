@@ -1,0 +1,13 @@
+/* The ten realms: the painting each preview is drawn from, and how its world moves. */
+window.REALMS = {
+  'vigil':        { title: 'The Vigil',        line: 'A knight kneeling at his sword in a meadow of wildflowers.', src: 'media/p-vigil.jpg', shot: '../assets/coderealm-vigil.jpg', sky: .5, wind: .9, fx: 'petals', fxColor: [1, .86, .5], fxAmt: .6, hour: 17.5 },
+  'wanderer':     { title: 'The Wanderer',     line: 'A samurai in golden rice under a red maple.', src: 'media/p-wanderer.jpg', shot: '../assets/coderealm-wanderer.jpg', sky: .5, wind: 1.1, fx: 'petals', fxColor: [.95, .32, .2], fxAmt: .75, hour: 17 },
+  'landfall':     { title: 'The Landfall',     line: 'A Viking chieftain on a headland as longships come up the fjord.', src: 'media/p-landfall.jpg', shot: '../assets/coderealm-landfall.jpg', sky: .38, wind: 1, fx: 'rain', fxColor: [.75, .82, .9], fxAmt: .45, hour: 12, storm: true },
+  'lantern-road': { title: 'The Lantern Road', line: 'A hooded traveller on a wet medieval street at dusk.', src: 'media/p-lantern-road.jpg', shot: '../assets/coderealm-lantern-road.jpg', sky: .2, wind: .4, fx: 'rain', fxColor: [.7, .8, .95], fxAmt: .55, hour: 19 },
+  'high-pass':    { title: 'The High Pass',    line: 'A mounted knight in a blizzard facing a fire-breathing dragon.', src: 'media/p-high-pass.jpg', shot: '../assets/coderealm-high-pass.jpg', sky: .45, wind: 1, fx: 'snow', fxColor: [1, 1, 1], fxAmt: .9, hour: 12, storm: true },
+  'last-watch':   { title: 'The Last Watch',   line: 'An archer on the battlements at dawn.', src: 'media/p-last-watch.jpg', shot: '../assets/coderealm-last-watch.jpg', sky: .38, wind: .8, fx: 'embers', fxColor: [1, .55, .2], fxAmt: .9, hour: 6.5 },
+  'white-stag':   { title: 'The White Stag',   line: 'A glowing stag by a waterfall in a night forest.', src: 'media/p-white-stag.jpg', shot: '../assets/coderealm-white-stag.jpg', sky: .3, wind: .5, fx: 'fireflies', fxColor: [.55, 1, .9], fxAmt: .9, hour: 12 },
+  'caravan-road': { title: 'The Caravan Road', line: 'A desert rider above a caravan at sunset.', src: 'media/p-caravan-road.jpg', shot: '../assets/coderealm-caravan-road.jpg', sky: .45, wind: .7, fx: 'dust', fxColor: [1, .8, .55], fxAmt: .45, hour: 12 },
+  'last-stand':   { title: 'The Last Stand',   line: 'A wounded knight with a torn banner after the battle.', src: 'media/p-last-stand.jpg', shot: '../assets/coderealm-last-stand.jpg', sky: .42, wind: .9, fx: 'embers', fxColor: [1, .6, .25], fxAmt: .8, hour: 12 },
+  'broadside':    { title: 'The Broadside',    line: 'A pirate captain as his cannons fire on a burning warship.', src: 'media/p-broadside.jpg', shot: '../assets/coderealm-broadside.jpg', sky: .45, wind: 1.1, fx: 'embers', fxColor: [1, .5, .18], fxAmt: .9, hour: 12, storm: true }
+};

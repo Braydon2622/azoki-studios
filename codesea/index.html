@@ -1,66 +1,489 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="codesea">
+<!-- Code Sea landing page. Hand-made: tools/build.js leaves this file alone (landing: true in js/works.js).
+     Every clip on this page is recorded from the real app. The fish that spell the title are an
+     original sketch for this page and share no code with the app. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Code Sea | Azoki Studios</title>
-<meta name="description" content="A living ocean behind your desktop icons, drawn entirely in text. Code Sea is a live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters. It...">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Sea: a living ocean behind your desktop icons | Azoki Studios</title>
+<meta name="description" content="Code Sea is a live wallpaper of an underwater world drawn entirely in text. Reef fish, a great white, a jelly bloom, the deep and a humpback whale live behind your desktop icons and react to your mouse. $1 for Windows.">
 <link rel="canonical" href="https://azokistudios.com/codesea/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/codesea/">
-<meta property="og:title" content="Code Sea: A living ocean behind your desktop icons, drawn entirely in text.">
-<meta property="og:description" content="Code Sea is a live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters. It lives behind your desktop icons, swims around them, and watches...">
+<meta property="og:title" content="Code Sea: a living ocean behind your desktop icons, drawn entirely in text">
+<meta property="og:description" content="Every creature is a 3D model drawn in real time out of text characters. It lives behind your icons, swims around them, and watches your mouse.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-codesea.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Sea","description":"Code Sea is a live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters. It lives behind your desktop icons, swims around them, and watches your mouse.","url":"https://azokistudios.com/codesea/","image":"https://azokistudios.com/assets/share-codesea.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11 · macOS coming soon","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-sea"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Sea","description":"A live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters.","url":"https://azokistudios.com/codesea/","image":"https://azokistudios.com/assets/share-codesea.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-sea"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
+<meta name="theme-color" content="#02060c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --abyss: #02060c;
+  --deep: #061325;
+  --sea: #0b2a40;
+  --foam: #e6f6ff;
+  --cyan: #6fe7ff;
+  --violet: #b48cff;
+  --coral: #ff5fa2;
+  --amber: #ffc857;
+  --mute: rgba(230, 246, 255, .62);
+  --line: rgba(111, 231, 255, .18);
+  --pad: clamp(18px, 4.5vw, 72px);
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --water: #061325;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--water); color: var(--foam); font-family: var(--mono); font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .6s linear; }
+img, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--cyan); color: var(--abyss); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- top ---------- */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 20px; padding: 14px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+.top.stuck { background: rgba(2, 6, 12, .78); backdrop-filter: blur(12px); border-color: var(--line); }
+.logo { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--cyan); margin: 0 .06em; box-shadow: 0 0 14px rgba(111, 231, 255, .7); }
+.logo em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: var(--mute); margin-left: 10px; }
+.top nav { margin-left: auto; margin-right: -2px; display: flex; gap: 22px; font-size: 12.5px; }
+.top nav a { text-decoration: none; color: var(--mute); }
+.top nav a:hover { color: var(--foam); }
+.get { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; background: var(--cyan); color: var(--abyss); white-space: nowrap; transition: transform .2s, box-shadow .2s; }
+.get:hover { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(111, 231, 255, .2); }
+
+/* ---------- the depth gauge ---------- */
+.gauge { position: fixed; right: clamp(10px, 2vw, 28px); top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+.gauge .rule { width: 1px; height: 34vh; background: linear-gradient(var(--line), rgba(111, 231, 255, .5), var(--line)); position: relative; margin-right: 4px; }
+.gauge .rule i { position: absolute; right: -4px; width: 9px; height: 1px; background: var(--cyan); top: var(--g, 0%); transition: top .25s linear; box-shadow: 0 0 8px var(--cyan); }
+.gauge b { font-weight: 500; font-size: 12px; color: var(--cyan); font-variant-numeric: tabular-nums; writing-mode: horizontal-tb; }
+.gauge small { font-size: 10.5px; color: var(--mute); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; background: var(--abyss); }
+.hero video, .hero .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(90% 70% at 50% 42%, rgba(2, 6, 12, .25), rgba(2, 6, 12, .78) 100%), linear-gradient(0deg, var(--water) 0%, rgba(6, 19, 37, 0) 26%); }
+#school { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; cursor: crosshair; touch-action: pan-y; }
+.hero-copy { position: absolute; left: 0; right: 0; bottom: clamp(26px, 7vh, 72px); padding: 0 var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; pointer-events: none; }
+.hero-copy > * { pointer-events: auto; }
+.hero-line { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; max-width: 24ch; text-wrap: balance; }
+.hero-line span { color: var(--cyan); }
+.hero-meta { margin-top: 12px; font-size: 12.5px; color: var(--mute); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: flex-end; }
+.big { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 15px; padding: 16px 24px; border-radius: 999px; background: var(--cyan); color: var(--abyss); box-shadow: 0 10px 40px -10px rgba(111, 231, 255, .8); transition: transform .2s, box-shadow .2s; }
+.big:hover { transform: translateY(-2px); box-shadow: 0 14px 50px -8px rgba(111, 231, 255, 1); }
+.big s { text-decoration: none; opacity: .55; font-weight: 500; }
+.watch { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; cursor: pointer; padding: 6px 2px; font-weight: 500; font-size: 14px; text-align: left; }
+.watch .ring { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(111, 231, 255, .55); display: grid; place-items: center; background: rgba(2, 6, 12, .4); backdrop-filter: blur(6px); position: relative; transition: background .2s; }
+.watch .ring::after { content: ""; border-left: 12px solid var(--cyan); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 4px; }
+.watch .ring::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(111, 231, 255, .3); animation: sonar 2.6s ease-out infinite; }
+@keyframes sonar { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
+.watch:hover .ring { background: rgba(111, 231, 255, .16); }
+.watch small { display: block; color: var(--mute); font-size: 11.5px; }
+.hint { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--mute); background: rgba(2, 6, 12, .5); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; transition: opacity .6s; }
+.hint.gone { opacity: 0; }
+
+/* ---------- the dive ---------- */
+.zone { position: relative; min-height: 112svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+.zone video, .zone img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -2; }
+.zone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 16%, rgba(6, 19, 37, 0) 70%, var(--water) 100%), linear-gradient(90deg, rgba(2, 6, 12, .55) 0%, rgba(2, 6, 12, 0) 45%); }
+.zone video { filter: brightness(1.25) saturate(1.1); }
+.zone.right::before { background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 16%, rgba(6, 19, 37, 0) 70%, var(--water) 100%), linear-gradient(270deg, rgba(2, 6, 12, .55) 0%, rgba(2, 6, 12, 0) 45%); }
+.log { padding: 0 var(--pad) clamp(70px, 14vh, 140px); max-width: 620px; }
+.zone.right .log { justify-self: end; text-align: left; }
+.at { font-size: 12.5px; color: var(--c, var(--cyan)); display: flex; gap: 12px; align-items: baseline; }
+.at b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.at span { color: var(--mute); }
+.zone h2 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7vw, 108px); line-height: .9; letter-spacing: -.04em; margin: 14px 0 20px; text-wrap: balance; }
+.zone p { max-width: 52ch; color: rgba(230, 246, 255, .84); }
+.zone p + p { margin-top: 12px; }
+
+/* ---------- it watches your mouse ---------- */
+.mouse { padding: clamp(90px, 13vw, 180px) var(--pad); }
+.kicker { font-size: 12.5px; color: var(--cyan); margin-bottom: 16px; }
+.mouse h2, .desk h2, .surface h2 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.4vw, 80px); line-height: .95; letter-spacing: -.035em; max-width: 15ch; text-wrap: balance; }
+.tank { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
+.tank figure { margin: 0; position: relative; border-radius: 10px; overflow: hidden; background: var(--abyss); border: 1px solid var(--line); }
+.tank figure:first-child { grid-column: span 2; }
+.tank video, .tank img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.tank figure:first-child video { aspect-ratio: 21 / 9; object-position: 30% 60%; }
+.tank figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; background: linear-gradient(0deg, rgba(2, 6, 12, .9), rgba(2, 6, 12, 0)); font-size: 13px; }
+.tank figcaption b { color: var(--cyan); font-weight: 700; display: block; font-size: 14px; }
+.more { margin-top: clamp(34px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 40px; }
+.more p { color: var(--mute); font-size: 14px; }
+.more b { color: var(--foam); font-weight: 700; }
+
+/* ---------- on your desktop ---------- */
+.desk { padding: clamp(80px, 11vw, 160px) var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 100px); }
+.readout { font-size: 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(2, 6, 12, .5); overflow: hidden; }
+.readout div { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 18px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.readout div:first-child { border-top: 0; }
+.readout dt { color: var(--cyan); }
+.readout dd { color: rgba(230, 246, 255, .84); }
+.how { margin-top: 26px; color: var(--mute); font-size: 14px; max-width: 54ch; }
+.nums { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 26px 44px; }
+.nums div b { display: block; font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -.03em; color: var(--foam); line-height: 1; }
+.nums div span { font-size: 12px; color: var(--mute); }
+
+/* ---------- surface ---------- */
+.surface { position: relative; padding: clamp(110px, 16vw, 220px) var(--pad) clamp(80px, 10vw, 140px); text-align: center; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, var(--water) 0%, #0d3550 55%, #1b5d7a 100%); }
+.surface::before { content: ""; position: absolute; inset: -20% -10% auto; height: 70%; z-index: -1; background: repeating-linear-gradient(100deg, rgba(230, 246, 255, 0) 0 70px, rgba(230, 246, 255, .06) 70px 110px); filter: blur(8px); animation: shafts 14s linear infinite alternate; }
+@keyframes shafts { to { transform: translateX(80px); } }
+.surface h2 { margin: 0 auto; }
+.surface p.lead { margin: 22px auto 34px; max-width: 46ch; color: rgba(230, 246, 255, .86); }
+.price { font-family: var(--display); font-weight: 800; font-size: clamp(90px, 14vw, 200px); line-height: .85; letter-spacing: -.05em; color: var(--foam); text-shadow: 0 0 60px rgba(111, 231, 255, .5); margin: 26px 0 6px; }
+.surface .actions { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; align-items: center; }
+.notes { margin: 46px auto 0; max-width: 64ch; font-size: 12.5px; color: rgba(230, 246, 255, .7); text-align: left; display: grid; gap: 10px; }
+.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 12.5px; color: var(--mute); background: #1b5d7a; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--foam); }
+
+/* ---------- the trailer ---------- */
+dialog.reel { width: min(1200px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--abyss); color: var(--foam); overflow: hidden; }
+dialog.reel::backdrop { background: rgba(2, 6, 12, .88); backdrop-filter: blur(6px); }
+dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.reel-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12.5px; color: var(--mute); }
+.reel-bar button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--foam); }
+
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .get { margin-left: auto; }
+  .gauge { right: 8px; }
+  .gauge .rule { height: 22vh; }
+  .hero-copy { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions { justify-content: flex-start; }
+  .zone { min-height: 96svh; }
+  .zone::before, .zone.right::before { background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 18%, rgba(6, 19, 37, .2) 45%, rgba(2, 6, 12, .9) 82%, var(--water) 100%); }
+  .zone.right .log { justify-self: start; }
+  .tank { grid-template-columns: minmax(0, 1fr); }
+  .tank figure:first-child { grid-column: auto; }
+  .tank figure:first-child video { aspect-ratio: 16 / 9; }
+  .more { grid-template-columns: minmax(0, 1fr); }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .readout div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (max-width: 520px) {
+  .logo em { display: none; }
+  .hint { top: 74px; font-size: 11px; }
+  .big { padding: 15px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .watch .ring::before, .surface::before { animation: none; }
+}
+</style>
 </head>
 <body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
+  <nav aria-label="Code Sea">
+    <a href="#dive">The waves</a>
+    <a href="#mouse">Your mouse</a>
+    <a href="#desk">Your desktop</a>
+    <a href="../#work">All work</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
+  <a class="get" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get it · $1</a>
 </header>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Code Sea</h1><p>A living ocean behind your desktop icons, drawn entirely in text.</p><p>Code Sea is a live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters. It lives behind your desktop icons, swims around them, and watches your mouse.</p></section></main>
+<div class="gauge" aria-hidden="true">
+  <small>depth</small>
+  <div class="rule"><i></i></div>
+  <b id="depth">0 m</b>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="t">
+  <img class="still" src="media/hero-wide.jpg" alt="" aria-hidden="true">
+  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="media/hero-wide.jpg" data-wide="media/hero-wide.mp4" data-tall="media/hero-tall.mp4" data-tall-poster="media/hero-tall.jpg" aria-hidden="true"></video>
+  <canvas id="school" aria-hidden="true"></canvas>
+  <h1 class="sr" id="t">Code Sea</h1>
+  <p class="hint" id="hint">Swim your cursor through the fish. Click to feed them.</p>
+  <div class="hero-copy">
+    <div>
+      <p class="hero-line">A living ocean behind your desktop icons, <span>drawn entirely in text.</span></p>
+      <p class="hero-meta">Live wallpaper for Windows 10 &amp; 11. Mac coming soon.</p>
+    </div>
+    <div class="hero-actions">
+      <button class="watch" data-reel><span class="ring" aria-hidden="true"></span><span>Watch the trailer<small>0:42 · sound on</small></span></button>
+      <a class="big" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get Code Sea <s>·</s> $1</a>
+    </div>
+  </div>
+</section>
+
+<div id="dive">
+<section class="zone" data-depth="12" style="--pos: 62% 50%" aria-labelledby="z1">
+  <video data-src="media/school.mp4" poster="media/school.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="log">
+    <p class="at"><b>12 m</b><span>open water</span></p>
+    <h2 id="z1">Every creature is made of letters.</h2>
+    <p>Reef fish, a sea turtle, a manta ray gliding past, a hammerhead cruising by. Each one is a 3D model sampled into thousands of points and drawn, every frame, as text.</p>
+    <p>Then hundreds of fish pour in and flow in figure eights, flashing silver as they turn, while a great white two thirds of the screen long hunts through them.</p>
+  </div>
+</section>
+
+<section class="zone right" data-depth="140" style="--pos: 40% 60%; --c: var(--violet)" aria-labelledby="z2">
+  <video data-src="media/bloom.mp4" poster="media/bloom.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="log">
+    <p class="at"><b>140 m</b><span>jelly bloom</span></p>
+    <h2 id="z2">Then the jellies rise.</h2>
+    <p>Jellyfish of every size drift up out of the deep and swim slowly away. Brush one with the cursor and it sparks.</p>
+  </div>
+</section>
+
+<section class="zone" data-depth="700" style="--pos: 30% 60%; --c: var(--coral)" aria-labelledby="z3">
+  <video data-src="media/deep.mp4" poster="media/deep.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="log">
+    <p class="at"><b>700 m</b><span>the deep</span></p>
+    <h2 id="z3">The light goes out.</h2>
+    <p>The plankton starts to glow, a giant squid rises mantle first and hangs there on rippling fins, and an anglerfish dangles its lure.</p>
+  </div>
+</section>
+
+<section class="zone right" data-depth="30" style="--pos: 55% 50%; --c: var(--foam)" aria-labelledby="z4">
+  <video data-src="media/whale.mp4" poster="media/whale.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="log">
+    <p class="at"><b>rising</b><span>the whale</span></p>
+    <h2 id="z4">At the top of every hour, the whale.</h2>
+    <p>The school packs into a bait ball. A ring of bubbles rises round it. Then a humpback comes up from below, opens its jaw, gulps through the ball and surges up and away past the glass, so close it fills your screen.</p>
+  </div>
+</section>
+</div>
+
+<section class="mouse" id="mouse" data-depth="20" aria-labelledby="m">
+  <p class="kicker">it watches your mouse</p>
+  <h2 id="m">Your cursor is part of the sea.</h2>
+  <div class="tank">
+    <figure>
+      <video data-src="media/feed.mp4" poster="media/feed.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <figcaption><b>Feed them</b>Rest the cursor over open water and food drifts down. The fish come over to eat.</figcaption>
+    </figure>
+    <figure>
+      <video data-src="media/scatter.mp4" poster="media/scatter.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <figcaption><b>Scatter them</b>Move through a school and they bolt, then re-form.</figcaption>
+    </figure>
+    <figure>
+      <video data-src="media/lunge.mp4" poster="media/lunge.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <figcaption><b>Meet the regulars</b>An ocean sunfish drifts by while the whale comes up from below.</figcaption>
+    </figure>
+  </div>
+  <div class="more">
+    <p><b>Get hunted.</b> Hold still near the great white and it stalks the cursor and lunges, jaws open.</p>
+    <p><b>Get scanned.</b> The hammerhead sweeps over a resting cursor, sensing it with little sparks.</p>
+    <p><b>Hear a song.</b> Rest it by the whale's eye and it sings, the song spreading through the water in rings.</p>
+  </div>
+</section>
+
+<section class="desk" id="desk" data-depth="8" aria-labelledby="d">
+  <div>
+    <p class="kicker">made to live on your desktop</p>
+    <h2 id="d">It stays out of your way.</h2>
+    <p class="how">Nothing is drawn with lines or shapes. Each frame is a grid of characters, uploaded as one small texture and drawn in a single pass through a font atlas.</p>
+    <div class="nums">
+      <div><b>240 × 77</b><span>characters on a 1080p screen</span></div>
+      <div><b>6 min</b><span>to turn through all five waves</span></div>
+      <div><b>$1</b><span>once, on itch.io</span></div>
+    </div>
+  </div>
+  <dl class="readout">
+    <div><dt>every monitor</dt><dd>Each screen gets its own sea, started from a different seed, so no two are twins.</dd></div>
+    <div><dt>while you work</dt><dd>It pauses itself when a window covers the desktop, and slows down on battery.</dd></div>
+    <div><dt>your icons</dt><dd>They sit in a gentle current, and nothing ever swims brighter than their labels.</dd></div>
+    <div><dt>the clock</dt><dd>The light follows the real time of day, warm at sunrise and moonlit at night.</dd></div>
+    <div><dt>you direct</dt><dd>A small button on the desktop switches any animal on or off, skips ahead, feeds the fish or jumps to any scene.</dd></div>
+  </dl>
+</section>
+
+<section class="surface" id="surface" data-depth="0" aria-labelledby="s">
+  <p class="kicker">back to the surface</p>
+  <h2 id="s">Put the sea behind your icons.</h2>
+  <p class="price">$1</p>
+  <p class="lead">One download for Windows 10 and 11. Pay once on itch.io and it is yours.</p>
+  <div class="actions">
+    <a class="big" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get Code Sea <s>·</s> $1</a>
+    <button class="watch" data-reel><span class="ring" aria-hidden="true"></span><span>Watch the trailer<small>0:42 · sound on</small></span></button>
+  </div>
+  <div class="notes">
+    <p>Windows 10 or 11. A Mac version is coming soon.</p>
+    <p>Code Sea is an independent app without a paid code signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.</p>
+  </div>
+</section>
+</main>
 
 <footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
-    <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
-    </nav>
-  </div>
+  <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+  <nav aria-label="Footer" style="display:flex;gap:22px;flex-wrap:wrap">
+    <a href="../#work">All work</a>
+    <a href="../coderealm/">Code Realm</a>
+    <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
+  </nav>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
+<dialog class="reel" id="reel" aria-label="Code Sea trailer">
+  <video src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none"></video>
+  <div class="reel-bar"><span>Code Sea, recorded from the real app</span><button class="reel-x">close</button></div>
 </dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
+
+<script src="../js/works.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* buy links come from js/works.js, like the rest of the site */
+  const L = (window.AZOKI && AZOKI.links) || {};
+  $$('[data-link]').forEach((a) => { if (L[a.dataset.link]) a.href = L[a.dataset.link]; });
+
+  /* the header darkens once you leave the hero */
+  const top = $('#top');
+  addEventListener('scroll', () => top.classList.toggle('stuck', scrollY > 40), { passive: true });
+
+  /* the hero loop: wide on a wide screen, tall on a phone */
+  const hv = $('#heroVid'), tall = matchMedia('(max-aspect-ratio: 4/5)');
+  const pickHero = () => {
+    const src = tall.matches ? hv.dataset.tall : hv.dataset.wide;
+    if (tall.matches) { hv.poster = hv.dataset.tallPoster; $('.hero .still').src = hv.dataset.tallPoster; }
+    if (hv.getAttribute('src') !== src) { hv.src = src; if (!reduce) hv.play().catch(() => {}); }
+  };
+  pickHero(); tall.addEventListener('change', pickHero);
+  if (matchMedia('(hover: none)').matches) $('#hint').textContent = 'Drag through the fish. Tap to feed them.';
+  if (reduce) hv.removeAttribute('autoplay');
+
+  /* clips load when they come near and only play while on screen */
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+    else v.pause();
+  }), { rootMargin: '200px 0px' });
+  $$('video[data-src]').forEach((v) => io.observe(v));
+
+  /* the depth gauge and the water colour follow how deep you have scrolled */
+  const stops = [[$('.hero'), 0], ...$$('[data-depth]').map((s) => [s, +s.dataset.depth])];
+  const water = (d) => { const k = Math.min(1, Math.log10(1 + d) / Math.log10(701)); const mix = (a, b) => Math.round(a + (b - a) * k);
+    return `rgb(${mix(9, 2)}, ${mix(34, 6)}, ${mix(56, 12)})`; };
+  const out = $('#depth'), mark = $('.gauge .rule i');
+  let shown = -1;
+  const depthNow = () => {
+    const mid = scrollY + innerHeight * 0.5; let d = 0;
+    for (let i = 0; i < stops.length; i++) {
+      const [el, dep] = stops[i], next = stops[i + 1];
+      const y0 = el.offsetTop + el.offsetHeight * 0.5;
+      if (!next) { if (mid >= y0) d = dep; break; }
+      const y1 = next[0].offsetTop + next[0].offsetHeight * 0.5;
+      if (mid < y0) { d = i === 0 ? 0 : dep; break; }
+      if (mid < y1) { const k = (mid - y0) / (y1 - y0); d = dep + (next[1] - dep) * (k * k * (3 - 2 * k)); break; }
+    }
+    const r = Math.round(d);
+    if (r !== shown) { shown = r; out.textContent = r + ' m'; mark.style.setProperty('--g', Math.min(100, Math.log10(1 + d) / Math.log10(701) * 100) + '%'); document.body.style.backgroundColor = water(d); document.documentElement.style.setProperty('--water', water(d)); }
+  };
+  addEventListener('scroll', depthNow, { passive: true }); addEventListener('resize', depthNow); depthNow();
+
+  /* the trailer */
+  const reel = $('#reel'), rv = $('video', reel);
+  $$('[data-reel]').forEach((b) => b.addEventListener('click', () => { reel.showModal(); rv.currentTime = 0; rv.muted = false; rv.play().catch(() => {}); }));
+  reel.addEventListener('close', () => rv.pause());
+  reel.addEventListener('click', (e) => { if (e.target === reel) reel.close(); });
+  $('.reel-x', reel).addEventListener('click', () => reel.close());
+
+  /* ---------- the title, spelled by a school of fish ----------
+     Each fish is one character. They swim to the cells of the words CODE SEA, bolt from the
+     cursor, and break away to eat when you drop food. */
+  const cv = $('#school'), cx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, fish = [], food = [], bubbles = [], cell = 12, fs = 16;
+  const ptr = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0, on: false };
+  const COLS = ['#6fe7ff', '#6fe7ff', '#9ff1ff', '#9ff1ff', '#cfe6ff', '#6fe7ff', '#ffc857'];
+  const FILL = '@#80B@#&';
+  function layout() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const narrow = W < 700;
+    cell = narrow ? Math.max(6, Math.round(W / 52)) : Math.max(8, Math.round(W / 175));
+    fs = Math.round(cell * 1.5);
+    /* the words, drawn once into a mask */
+    const m = document.createElement('canvas'), mx = m.getContext('2d'); m.width = W; m.height = H;
+    const lines = narrow ? ['CODE', 'SEA'] : ['CODE SEA'];
+    let size = narrow ? W * 0.36 : Math.min(W * 0.155, H * 0.3);
+    mx.font = `800 ${size}px "JetBrains Mono", monospace`;
+    const widest = Math.max(...lines.map((l) => mx.measureText(l).width)); const maxW = W * (narrow ? 0.84 : 0.86);
+    if (widest > maxW) { size *= maxW / widest; mx.font = `800 ${size}px "JetBrains Mono", monospace`; }
+    mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.fillStyle = '#fff';
+    const lh = size * 0.98, cy = H * (narrow ? 0.36 : 0.4);
+    lines.forEach((l, i) => mx.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+    const px = mx.getImageData(0, 0, W, H).data, ch = Math.round(cell * 1.6), slots = [];
+    for (let y = ch / 2; y < H; y += ch) for (let x = cell / 2; x < W; x += cell) { if (px[(Math.round(y) * W + Math.round(x)) * 4 + 3] > 128) slots.push([x, y]); }
+    /* keep the fish we have, add or drop to match */
+    while (fish.length < slots.length) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      fish.push({ x: side < 0 ? -40 - Math.random() * W * 0.4 : W + 40 + Math.random() * W * 0.4, y: H * (0.15 + Math.random() * 0.6), vx: -side * (2 + Math.random() * 2), vy: 0, c: COLS[(Math.random() * COLS.length) | 0], g: FILL[(Math.random() * FILL.length) | 0], ph: Math.random() * 6.28, hungry: 0, eat: null });
+    }
+    fish.length = slots.length;
+    // shuffle so the school arrives from both sides into the whole word
+    slots.sort(() => Math.random() - 0.5);
+    fish.forEach((f, i) => { f.tx = slots[i][0]; f.ty = slots[i][1]; });
+    if (reduce) fish.forEach((f) => { f.x = f.tx; f.y = f.ty; f.vx = f.vy = 0; });
+  }
+  function drop(x, y) { for (let i = 0; i < 7; i++) food.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 16, vy: 12 + Math.random() * 18, life: 9 }); }
+  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; ptr.vx = x - ptr.x; ptr.vy = y - ptr.y; ptr.x = x; ptr.y = y; ptr.on = true; ptr.t = performance.now(); if (Math.random() < 0.12) bubbles.push({ x, y, vy: -30 - Math.random() * 30, life: 2.2 }); $('#hint').classList.add('gone'); });
+  cv.addEventListener('pointerleave', () => { ptr.on = false; ptr.x = ptr.y = -1e4; });
+  cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); $('#hint').classList.add('gone'); });
+  let last = performance.now(), running = true;
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    cx.clearRect(0, 0, W, H);
+    const t = now / 1000, R = Math.max(90, W * 0.07), idle = now - ptr.t > 1600;
+    // food sinks, fish nearby go for it
+    for (const p of food) { p.y += p.vy * dt; p.x += Math.sin(t * 2 + p.y * 0.05) * 8 * dt; p.life -= dt; }
+    food = food.filter((p) => p.life > 0 && p.y < H);
+    for (const f of fish) {
+      let ax = (f.tx - f.x) * 3.2 - f.vx * 2.6, ay = (f.ty - f.y) * 3.2 - f.vy * 2.6;
+      // a fish that has spotted food breaks formation
+      if (!f.eat && food.length && Math.random() < 0.02) { let best = null, bd = 260 * 260; for (const p of food) { const d = (p.x - f.x) ** 2 + (p.y - f.y) ** 2; if (d < bd) { bd = d; best = p; } } if (best) f.eat = best; }
+      if (f.eat) {
+        if (f.eat.life <= 0) f.eat = null;
+        else { ax = (f.eat.x - f.x) * 5 - f.vx * 1.6; ay = (f.eat.y - f.y) * 5 - f.vy * 1.6; if (Math.hypot(f.eat.x - f.x, f.eat.y - f.y) < 8) { f.eat.life = 0; f.eat = null; } }
+      }
+      // the cursor scares them
+      const dx = f.x - ptr.x, dy = f.y - ptr.y, d2 = dx * dx + dy * dy;
+      if (d2 < R * R) { const d = Math.sqrt(d2) + 0.01, k = (1 - d / R) * (idle ? 900 : 5200); ax += dx / d * k; ay += dy / d * k; }
+      // a little life in the water
+      ax += Math.sin(t * 1.3 + f.ph) * 6; ay += Math.cos(t * 1.1 + f.ph * 1.7) * 5;
+      f.vx += ax * dt; f.vy += ay * dt; f.x += f.vx * dt; f.y += f.vy * dt;
+    }
+    cx.font = `700 ${fs}px "JetBrains Mono", monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.shadowColor = 'rgba(111, 231, 255, .55)'; cx.shadowBlur = 8;
+    for (const f of fish) {
+      const sp = Math.hypot(f.vx, f.vy), home = Math.hypot(f.tx - f.x, f.ty - f.y) < cell * 0.8;
+      // settled fish are the letters; moving ones turn into fish shapes pointing where they swim
+      const g = home && sp < 40 ? f.g : f.vx >= 0 ? (sp > 260 ? '>' : '}') : (sp > 260 ? '<' : '{');
+      cx.fillStyle = sp > 300 ? '#e6f6ff' : f.c;
+      cx.fillText(g, f.x, f.y);
+    }
+    cx.shadowBlur = 0;
+    cx.fillStyle = '#ffc857';
+    for (const p of food) cx.fillText('·', p.x, p.y);
+    cx.fillStyle = 'rgba(207, 230, 255, .8)';
+    for (const b of bubbles) { b.y += b.vy * dt; b.x += Math.sin(b.y * 0.04) * 10 * dt; b.life -= dt; cx.fillText(b.life > 1 ? 'o' : '°', b.x, b.y); }
+    bubbles = bubbles.filter((b) => b.life > 0);
+    if (running) requestAnimationFrame(tick);
+  }
+  const start = () => { layout(); if (reduce) { running = false; tick(performance.now()); } else requestAnimationFrame(tick); };
+  (document.fonts && document.fonts.load ? document.fonts.load('800 40px "JetBrains Mono"') : Promise.resolve()).then(start, start);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+  /* stop drawing the fish while the hero is off screen */
+  new IntersectionObserver(([e]) => { if (reduce) return; if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } else if (!e.isIntersecting) running = false; }).observe($('.hero'));
+})();
+</script>
 </body>
 </html>
