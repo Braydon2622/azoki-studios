@@ -24,7 +24,7 @@ window.AZOKI = {
       tagline: 'A living ocean behind your desktop icons, drawn entirely in text.',
       status: 'Released', version: '1.0.0',
       platform: 'Windows 10 & 11 · macOS coming soon',
-      price: '$1',
+      price: 'Free',
       accent: '#6fe7ff',
       cover: 'assets/codesea-whale-rise-day.jpg',
       lead: 'Code Sea is a live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters. It lives behind your desktop icons, swims around them, and watches your mouse.',
@@ -32,7 +32,7 @@ window.AZOKI = {
         ['240 × 77', 'characters on a 1080p screen, redrawn every frame'],
         ['6 min', 'for the sea to turn through all five waves'],
         ['25', 'automated tests the sea has to pass'],
-        ['$1', 'once, on itch.io']
+        ['Free', 'on itch.io, no payment']
       ],
       groups: [
         { h: 'The sea comes in waves', items: [
@@ -77,7 +77,7 @@ window.AZOKI = {
         'Windows 10 or 11. macOS 11 or later is coming soon.',
         'Code Sea is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
-      cta: { label: 'Get Code Sea for $1', link: 'codeseaBuy' }
+      cta: { label: 'Get Code Sea free', link: 'codeseaBuy' }
     },
     {
       id: 'coderealm', landing: true,   // coderealm/index.html is a hand-made landing page
@@ -87,7 +87,7 @@ window.AZOKI = {
       tagline: 'A live wallpaper of cinematic paintings, drawn entirely in code.',
       status: 'Released', version: '1.0.0',
       platform: 'Windows 10 & 11',
-      price: '$1',
+      price: 'Free',
       accent: '#f0b25a',
       cover: 'assets/coderealm-vigil.jpg',
       lead: 'Code Realm turns your desktop into a living painting made of code. Ten cinematic scenes, each one a real painting redrawn in thousands of coloured letters and brought to life behind your desktop icons.',
@@ -95,7 +95,7 @@ window.AZOKI = {
         ['10', 'scenes, from a knight\'s vigil to a pirate broadside'],
         ['6', 'points of paint each letter is matched against'],
         ['30', 'frames a second'],
-        ['$1', 'once, on itch.io']
+        ['Free', 'on itch.io, no payment']
       ],
       groups: [
         { h: 'Ten scenes', items: [
@@ -134,7 +134,7 @@ window.AZOKI = {
         'Windows 10 or 11. One download, no installer: unzip and double-click.',
         'Code Realm is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
-      cta: { label: 'Get Code Realm for $1', link: 'coderealmBuy' }
+      cta: { label: 'Get Code Realm free', link: 'coderealmBuy' }
     },
     {
       id: 'hearthside',
@@ -182,7 +182,7 @@ window.AZOKI = {
       tagline: 'A living tropical lagoon that grows around your desktop icons.',
       status: 'Released', version: '1.0.2',
       platform: 'Windows 10 & 11',
-      price: '$1',
+      price: 'Free',
       accent: '#3fe6cf',
       cover: 'assets/reef-wide.jpg',
       lead: 'The bright one. A shallow tropical lagoon seen from above: your icons sit on islands of sand ringed with palms, and coral gardens grow in the water between them while fish, sharks, turtles and people in boats go about their day.',
@@ -190,7 +190,7 @@ window.AZOKI = {
         ['1.0.2', 'the current build'],
         ['4%', 'of a mid-range CPU, about'],
         ['Live', 'weather where you are, from open-meteo.com'],
-        ['$1', 'once, on itch.io']
+        ['Free', 'on itch.io, no payment']
       ],
       groups: [
         { h: 'A lagoon built around your desktop', items: [
@@ -210,7 +210,7 @@ window.AZOKI = {
         'Windows 10 or 11.',
         'Desktop Reef is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
-      cta: { label: 'Get Desktop Reef for $1', link: 'reefBuy' }
+      cta: { label: 'Get Desktop Reef free', link: 'reefBuy' }
     },
     {
       id: 'codedlens',
