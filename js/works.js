@@ -60,8 +60,8 @@ window.AZOKI = {
       ],
       how: 'Nothing is drawn with lines or shapes. Each frame is a grid of characters, uploaded as one small texture and drawn in a single pass through a font atlas. Creatures are 3D models sampled into thousands of points and splatted into cells: outline cells follow the silhouette, inside cells take a letter from a density ramp keyed to the surface, so the letters ride along with the body.',
       motion: [   // [file, caption, width, height]
-        ['assets/codesea-whale.gif', 'The whale rises', 640, 360],
-        ['assets/codesea-bloom.gif', 'Jelly bloom', 800, 450]
+        ['assets/codesea-whale.mp4', 'The whale rises', 640, 360],
+        ['assets/codesea-bloom.mp4', 'Jelly bloom', 800, 450]
       ],
       gallery: [
         ['assets/codesea-cover-whale.jpg', 'The whale, close'],
@@ -384,9 +384,9 @@ window.AZOKI = {
       ],
       how: 'The body is a chain of glass beads, each one a small window that bends the page behind it through a refraction map, so the text really does warp under the glass. The marks on the words use the browser\'s own highlight layer, so nothing in the page is rewritten and one click on Heal page puts every word back.',
       motion: [
-        ['assets/hyaline-crawl.gif', 'Crystal reading a page', 640, 360],
-        ['assets/hyaline-koi.gif', 'The koi, at night', 640, 360],
-        ['assets/hyaline-spider.gif', 'The spider, at night', 640, 360]
+        ['assets/hyaline-crawl.mp4', 'Crystal reading a page', 640, 360],
+        ['assets/hyaline-koi.mp4', 'The koi, at night', 640, 360],
+        ['assets/hyaline-spider.mp4', 'The spider, at night', 640, 360]
       ],
       gallery: [
         ['assets/hyaline-crystal.jpg', 'Crystal'],

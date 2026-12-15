@@ -207,7 +207,9 @@
         g.items.map((it) => '<li><div><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div></li>').join('') + '</ul></section>').join('') +
       (w.how ? '<section class="wk-group reveal"><h2>How it is made</h2><p class="wk-how">' + esc(w.how) + '</p></section>' : '') +
       (w.motion ? '<section class="wk-group reveal" style="grid-template-columns:1fr"><h2 style="position:static">In motion</h2><div class="wk-motion">' +
-        w.motion.map((m) => '<figure><img src="' + m[0] + '" alt="' + esc(m[1]) + ', moving" loading="lazy" width="' + m[2] + '" height="' + m[3] + '"><figcaption>' + esc(m[1]) + '</figcaption></figure>').join('') + '</div></section>' : '') +
+        w.motion.map((m) => '<figure>' + (/\.(mp4|webm)$/.test(m[0])
+          ? '<video src="' + m[0] + '" aria-label="' + esc(m[1]) + ', moving" muted loop playsinline preload="metadata" ' + (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'controls' : 'autoplay') + ' width="' + m[2] + '" height="' + m[3] + '"></video>'
+          : '<img src="' + m[0] + '" alt="' + esc(m[1]) + ', moving" loading="lazy" width="' + m[2] + '" height="' + m[3] + '">') + '<figcaption>' + esc(m[1]) + '</figcaption></figure>').join('') + '</div></section>' : '') +
       '<section class="wk-group reveal" style="grid-template-columns:1fr"><h2 style="position:static">' + (w.gallery.length ? 'Stills' : 'Good to know') + '</h2><div class="wk-gallery"' + (w.gallery.length ? '' : ' hidden') + '>' +
       w.gallery.map((g) => '<button class="shot" data-full="' + g[0] + '"><img src="' + g[0] + '" alt="' + esc(g[1]) + '" loading="lazy"><span><b style="margin:0">' + esc(g[1]) + '</b></span></button>').join('') +
       '</div><div class="wk-notes">' + w.notes.map((n) => '<p>&gt; ' + esc(n) + '</p>').join('') + '</div></section>' +
