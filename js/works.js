@@ -335,7 +335,7 @@ window.AZOKI = {
         ['assets/winterville-frost.png', 'Frost creeps in while you are away']
       ],
       notes: [
-        'Free to download on itch.io. The app is not signed by Apple yet: the first time you open it, go to System Settings > Privacy & Security and click Open Anyway.',
+        'Free to download on itch.io. Signed and notarized by Apple, so it opens like any other Mac app.',
         'Stills are from a test build, taken over a plain backdrop.'
       ],
       cta: { label: 'Download Winterville free on itch.io', link: 'wintervilleBuy', soon: 'Tell me when it is out' }
