@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caprasimo&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/studios.css">
 <link rel="stylesheet" href="live/stage.css?v=234">
+<link rel="stylesheet" href="live/gallery.css?v=1">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -73,26 +74,59 @@
     <h2>Eight things that live on, in and behind your screen.</h2>
   </div>
 
-  <!-- Code Realm and Code Sea: the real wallpapers, running live (live/) -->
+  <!-- Code Realm and Code Sea: the wallpaper gallery, running the real wallpapers (live/gallery.js) -->
   <span id="coderealm"></span><span id="codesea"></span>
-  <article class="duo" id="duo" aria-label="Code Realm and Code Sea, running live">
-    <div class="duo-stage" data-azoki="realm sea" data-scene="high-pass" data-with="#duo"><img src="assets/coderealm-high-pass.jpg" alt="Code Realm: a mounted knight in a blizzard faces a dragon, drawn in coloured letters" width="1600" height="900"></div>
-    <div class="duo-say">
-      <div class="duo-switch" role="group" aria-label="Which wallpaper"><button type="button" data-kind="realm" data-first="high-pass" data-still="assets/coderealm-high-pass.jpg" aria-pressed="true">Code Realm</button><button type="button" data-kind="sea" data-first="whale" data-still="assets/codesea-whale-rise-day.jpg" aria-pressed="false">Code Sea</button></div>
-      <div class="duo-text" data-for="realm">
-        <h3>Ten paintings that move, drawn in letters.</h3>
-        <p>This is the real wallpaper, running on this page. Move over it to carry a lantern, click for a gust of wind.</p>
-        <div class="duo-cta"><a class="btn solid" href="coderealm/">Step inside</a><div data-get="Code-Realm" data-small><a class="go" href="coderealm/#get">Download</a></div><span>Free for Mac and Windows</span></div>
+  <article class="gal" id="duo" data-kind="realm" aria-label="Code Realm and Code Sea, live wallpapers">
+    <div class="gal-top">
+      <div class="gal-names" role="group" aria-label="Which wallpaper">
+        <button type="button" data-kind="realm" aria-pressed="true">Code Realm</button>
+        <button type="button" data-kind="sea" aria-pressed="false">Code Sea</button>
       </div>
-      <div class="duo-text" data-for="sea" hidden>
-        <h3>A living ocean, drawn entirely in text.</h3>
-        <p>This is the real wallpaper, running on this page. Sweep through the fish, click to feed them.</p>
-        <p class="whale-clock" id="whaleClock" aria-live="off"></p>
-        <div class="duo-cta"><a class="btn solid" href="codesea/">Dive in</a><div data-get="Code-Sea" data-small><a class="go" href="codesea/#get">Download</a></div><span>Free for Mac and Windows</span></div>
+      <div class="gal-get" data-for="realm">
+        <p>Ten paintings that move, drawn live in coloured letters behind your desktop icons.</p>
+        <div class="gal-dl" data-app="Code-Realm" data-page="coderealm/" data-mb="5"><a class="go" href="download/Code-Realm-Mac.zip" download>Download for Mac</a> <a class="go two" href="download/Code-Realm-Windows.zip" download>Download for Windows</a></div>
       </div>
-      <div class="duo-tabs" role="tablist" aria-label="Code Realm paintings" data-for="realm"><button type="button" role="tab" data-to="high-pass" data-still="assets/coderealm-high-pass.jpg" aria-selected="true">The High Pass</button><button type="button" role="tab" data-to="vigil" data-still="assets/coderealm-vigil.jpg" aria-selected="false">The Vigil</button><button type="button" role="tab" data-to="wanderer" data-still="assets/coderealm-wanderer.jpg" aria-selected="false">The Wanderer</button><button type="button" role="tab" data-to="white-stag" data-still="assets/coderealm-white-stag.jpg" aria-selected="false">The White Stag</button><button type="button" role="tab" data-to="caravan-road" data-still="assets/coderealm-caravan-road.jpg" aria-selected="false">The Caravan Road</button><button type="button" role="tab" data-to="landfall" data-still="assets/coderealm-landfall.jpg" aria-selected="false">The Landfall</button><button type="button" role="tab" data-to="lantern-road" data-still="assets/coderealm-lantern-road.jpg" aria-selected="false">The Lantern Road</button><button type="button" role="tab" data-to="last-watch" data-still="assets/coderealm-last-watch.jpg" aria-selected="false">The Last Watch</button><button type="button" role="tab" data-to="broadside" data-still="assets/coderealm-broadside.jpg" aria-selected="false">The Broadside</button><button type="button" role="tab" data-to="last-stand" data-still="assets/coderealm-last-stand.jpg" aria-selected="false">The Last Stand</button></div>
-      <div class="duo-tabs" role="tablist" aria-label="Code Sea waves" data-for="sea" hidden><button type="button" role="tab" data-to="whale" data-still="assets/codesea-whale-rise-day.jpg" aria-selected="false">The whale</button><button type="button" role="tab" data-to="school" data-still="assets/codesea-school-shark-day.jpg" aria-selected="false">The school</button><button type="button" role="tab" data-to="bloom" data-still="assets/codesea-bloom-day.jpg" aria-selected="false">Jelly bloom</button><button type="button" role="tab" data-to="deep" data-still="assets/codesea-deep-night.jpg" aria-selected="false">The deep</button><button type="button" role="tab" data-to="open" data-still="assets/codesea-open-day.jpg" aria-selected="false">Open water</button></div>
+      <div class="gal-get" data-for="sea" hidden>
+        <p>A living ocean drawn entirely in text. It swims behind your desktop icons and around them.</p>
+        <div class="gal-dl" data-app="Code-Sea" data-page="codesea/" data-mb="2"><a class="go" href="download/Code-Sea-Mac.zip" download>Download for Mac</a> <a class="go two" href="download/Code-Sea-Windows.zip" download>Download for Windows</a></div>
+      </div>
     </div>
+
+    <div class="gal-stage" id="galStage">
+      <img id="galStill" src="assets/coderealm-high-pass.jpg" alt="" width="1600" height="900">
+      <div class="gal-cap" aria-live="polite"><h3 id="galTitle">The High Pass</h3><p id="galLine">A dragon wakes above the snow. One rider keeps going.</p></div>
+      <p class="gal-tip" id="galTip" hidden></p>
+      <button type="button" class="gal-back" id="galBack" hidden>Back to the page</button>
+    </div>
+
+    <div class="gal-play" id="galPlay">
+      <label class="gal-hour"><span>Time of day</span><input type="range" id="galHour" min="0" max="24" step="0.1" value="23.6"><output id="galClock" for="galHour">23:36</output></label>
+      <div class="gal-acts" data-for="realm" role="group" aria-label="Weather"><button type="button" data-sky="clear" aria-pressed="true">Clear</button><button type="button" data-sky="rain" aria-pressed="false">Rain</button><button type="button" data-sky="storm" aria-pressed="false">Storm</button></div>
+      <div class="gal-acts" data-for="sea" role="group" aria-label="Call an animal" hidden><button type="button" data-call="feed">Feed the fish</button><button type="button" data-call="shark">Send in the shark</button><button type="button" data-call="dolphins">Call the dolphins</button></div>
+      <div class="gal-acts end"><button type="button" id="galDesk" aria-pressed="false">Show desktop icons</button><button type="button" id="galFull">Fill my screen</button></div>
+    </div>
+
+    <ul class="gal-strip" data-for="realm" aria-label="The ten paintings">
+        <li><button type="button" class="gal-pic" data-scene="high-pass" data-line="A dragon wakes above the snow. One rider keeps going." data-still="assets/coderealm-high-pass.jpg" data-hour="23.6" data-weather="clear" aria-pressed="true"><img src="assets/thumbs/coderealm-high-pass.jpg" alt="" loading="lazy" width="400" height="225"><span>The High Pass</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="white-stag" data-line="Something bright steps out of the dark forest." data-still="assets/coderealm-white-stag.jpg" data-hour="1.5" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-white-stag.jpg" alt="" loading="lazy" width="400" height="225"><span>The White Stag</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="broadside" data-line="Cannon smoke, torn sails and a captain who is winning." data-still="assets/coderealm-broadside.jpg" data-hour="17" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-broadside.jpg" alt="" loading="lazy" width="400" height="225"><span>The Broadside</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="vigil" data-line="A knight kneels in a field of flowers and waits." data-still="assets/coderealm-vigil.jpg" data-hour="16.9" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-vigil.jpg" alt="" loading="lazy" width="400" height="225"><span>The Vigil</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="wanderer" data-line="Wind in the long grass, a red tree, the road ahead." data-still="assets/coderealm-wanderer.jpg" data-hour="18.9" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-wanderer.jpg" alt="" loading="lazy" width="400" height="225"><span>The Wanderer</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="caravan-road" data-line="The sun goes down behind the river city." data-still="assets/coderealm-caravan-road.jpg" data-hour="18" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-caravan-road.jpg" alt="" loading="lazy" width="400" height="225"><span>The Caravan Road</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="lantern-road" data-line="Rain on the cobbles and a light in every window." data-still="assets/coderealm-lantern-road.jpg" data-hour="19.7" data-weather="rain" aria-pressed="false"><img src="assets/thumbs/coderealm-lantern-road.jpg" alt="" loading="lazy" width="400" height="225"><span>The Lantern Road</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="last-watch" data-line="An archer, a fire and a whole valley to guard." data-still="assets/coderealm-last-watch.jpg" data-hour="20.9" data-weather="cloudy" aria-pressed="false"><img src="assets/thumbs/coderealm-last-watch.jpg" alt="" loading="lazy" width="400" height="225"><span>The Last Watch</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="landfall" data-line="Red sails come up the fjord." data-still="assets/coderealm-landfall.jpg" data-hour="10" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-landfall.jpg" alt="" loading="lazy" width="400" height="225"><span>The Landfall</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="last-stand" data-line="Morning after the battle. One flag is still up." data-still="assets/coderealm-last-stand.jpg" data-hour="6.9" data-weather="cloudy" aria-pressed="false"><img src="assets/thumbs/coderealm-last-stand.jpg" alt="" loading="lazy" width="400" height="225"><span>The Last Stand</span></button></li>
+    </ul>
+    <ul class="gal-strip five" data-for="sea" aria-label="The five waves of the sea" hidden>
+        <li><button type="button" class="gal-pic" data-scene="school" data-line="A great white shark cuts through a whole school of fish." data-still="assets/sea-school.jpg" data-hour="12" data-weather="" aria-pressed="true"><img src="assets/thumbs/sea-school.jpg" alt="" loading="lazy" width="400" height="225"><span>The school</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="whale" data-line="A humpback rises past your icons." data-still="assets/sea-whale.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-whale.jpg" alt="" loading="lazy" width="400" height="225"><span>The whale</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="bloom" data-line="Jellyfish drift up and light the water." data-still="assets/sea-bloom.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-bloom.jpg" alt="" loading="lazy" width="400" height="225"><span>Jelly bloom</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="deep" data-line="No sunlight, a giant squid, small lights far off." data-still="assets/sea-deep.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-deep.jpg" alt="" loading="lazy" width="400" height="225"><span>The deep</span></button></li>
+        <li><button type="button" class="gal-pic" data-scene="open" data-line="Reef fish, a turtle, a manta ray going past." data-still="assets/sea-open.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-open.jpg" alt="" loading="lazy" width="400" height="225"><span>Open water</span></button></li>
+    </ul>
+
+    <p class="gal-need"><span>Free, no account. Unzip it and open it. Windows 10 or 11, or a Mac with Apple silicon (M1 or newer).</span> <a data-for="realm" href="coderealm/">More about Code Realm</a><a data-for="sea" href="codesea/" hidden>More about Code Sea</a></p>
   </article>
 
   <!-- Hearthside -->
@@ -375,5 +409,6 @@
 <script src="js/sea.js"></script>
 <script src="js/studios.js"></script>
 <script type="module">import { frames, downloads } from "./live/stage.js?v=234"; downloads(); frames();</script>
+<script type="module" src="live/gallery.js?v=234"></script>
 </body>
 </html>
