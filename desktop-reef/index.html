@@ -65,7 +65,7 @@ main, footer { position: relative; z-index: 1; pointer-events: none; } main a, m
 .sun { margin-top: 24px; } .sun input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 40px; background: none; cursor: grab; margin: 0; } .sun input:active { cursor: grabbing; }
 .sun input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: var(--day); } .sun input::-moz-range-track { height: 12px; border-radius: 6px; background: var(--day); }
 .sun input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 50%; border: 3px solid #fff; background: radial-gradient(circle at 36% 34%, #fff6c4, #fbc437 72%); box-shadow: 0 2px 8px rgba(0, 0, 0, .35); } .sun input::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #fff; background: radial-gradient(circle at 36% 34%, #fff6c4, #fbc437 72%); }
-.sun output { display: block; margin-top: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dark .sun output { text-shadow: 0 0 10px #1a2233, 0 0 4px #1a2233; } .sun output { display: block; margin-top: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sun { --day: linear-gradient(90deg, #14264a 0 23%, #f09a86 28%, #7fd9dc 37%, #7fd9dc 68%, #f5b75c 75%, #c9647e 79%, #14264a 83%); }
 .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; } .chip { cursor: pointer; font-size: 15px; font-weight: 500; line-height: 1.2; padding: 12px 17px; border-radius: 999px; background: #fffaf0; border: 1px solid var(--line); color: #12323c; } .chip:hover { background: #0c2f3a; color: #fff; }
 
