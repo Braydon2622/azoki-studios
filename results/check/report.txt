@@ -1,0 +1,20 @@
+Desktop Reef 2.0.0 on windows x86_64
+engine: 158.0.4370.61
+behind the icons: true
+icons read: 15
+pane0: monitor Rect { x: 0, y: 0, w: 1024, h: 768 }, free area Rect { x: 0, y: 0, w: 1024, h: 720 }, covered false
+on the desktop: {"app": 4, "archive": 1, "audio": 1, "bin": 1, "doc": 3, "folder": 3, "image": 1, "video": 1}
+mouse: (0, true)
+in the bin: 0
+disk used: Some(0.816)
+[pane0] canvas 1024x768, graphics: ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[pane0] Error: lagoon: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)
+
+    at zt.use (http://tauri.localhost/reef.js:3:220)
+    at Ne.render (http://tauri.localhost/reef.js:220:2277)
+    at ms (http://tauri.localhost/reef.js:266:8486)
+    at Ie (http://tauri.localhost/reef.js:266:9213)
+[pane0] weather found
+{"fps":0,"kind":"pace"}
+{"kind":"picture","state":"saving"}
+{"kind":"picture","message":"lagoon: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)\n","state":"failed"}
