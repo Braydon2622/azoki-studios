@@ -1,0 +1,23 @@
+﻿Microsoft Windows Server 2025 Datacenter
+Microsoft Hyper-V Video
+desktop: C:\Users\runneradmin\Desktop
+0-before 1024x768
+icons before : list window 65730, visible True, count 15
+1-check 1024x768
+check exit code 0
+icons after check : list window 65730, visible True, count 15
+2-after-check 1024x768
+alive: True
+icons while running : list window 65730, visible False, count 15
+3-running 1024x768
+CPU, percent of one core (no graphics card here): 399
+memory MB: 740
+4-closed 1024x768
+4b-timebar 1024x768
+4c-folder 1024x768
+5-dragging 1024x768
+6-dropped 1024x768
+7-download 1024x768
+CPU while covered: 0
+icons after a crash : list window 65730, visible True, count 15
+8-after-crash 1024x768
