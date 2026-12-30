@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="../live/stage.js?v=231">
-<link rel="stylesheet" href="../live/stage.css?v=231">
+<link rel="modulepreload" href="../live/stage.js?v=232">
+<link rel="stylesheet" href="../live/stage.css?v=232">
 <style>
 :root { --ink: #050d18; --soot: #0a1626; --text: #e4f2f8; --mute: rgba(228, 242, 248, .72); --hi: #6fe7ff; --hi2: #a5f1ff; --on: #04202a; --line: rgba(228, 242, 248, .16); --pad: clamp(20px, 5vw, 80px); --r: 999px;
   --display: "Bricolage Grotesque", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -114,7 +114,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
   <canvas id="school" aria-hidden="true"></canvas>
   <h1 class="sr">Code Sea</h1>
   <p class="lead" id="lead">A living ocean behind your desktop icons, drawn entirely in text.</p>
-  <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="https://braydon262.itch.io/code-sea">Download for Windows</a> <a class="quiet" href="../download/Code-Sea-Mac.zip">Download for Mac</a></div>
+  <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="../download/Code-Sea-Windows.zip">Download for Windows</a> <a class="quiet" href="../download/Code-Sea-Mac.zip">Download for Mac</a></div>
   <p class="tip" id="tip">This is the real wallpaper, running. Swim through the fish, click to feed them, scroll to dive.</p>
 </section>
 
@@ -171,7 +171,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
   <div>
     <h2>Put the sea behind your icons.</h2>
     <p class="lead">Free. No account and no payment: unzip it and open it.</p>
-    <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="https://braydon262.itch.io/code-sea">Download for Windows</a> <a class="quiet" href="../download/Code-Sea-Mac.zip">Download for Mac</a></div>
+    <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="../download/Code-Sea-Windows.zip">Download for Windows</a> <a class="quiet" href="../download/Code-Sea-Mac.zip">Download for Mac</a></div>
     <div class="notes">
       <p><b>Windows 10 or 11.</b> The first time, Windows may say it protected your PC, because the app has no paid Windows certificate. Click More info, then Run anyway.</p>
       <p data-mac><b>macOS 11 or later.</b> Apple silicon and Intel. Signed and notarized by Apple.</p>
@@ -183,7 +183,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 <footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../coderealm/">Code Realm</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
-import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=231';
+import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=232';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage'), small = innerWidth < 700;
 downloads(); if (TOUCH) $('#tip').textContent = 'This is the real wallpaper, running. Tap to feed the fish, scroll to dive.'; if (TOUCH) $('#how').textContent = 'Tap and food drifts down. Drag a finger through the school and it bolts. The buttons call in the big ones.';
 const free = (e) => !e.target.closest('a, button, select, input, label, .facts, .say, .foot');

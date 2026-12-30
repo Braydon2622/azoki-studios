@@ -19,7 +19,7 @@ export function follow(L, box) { // keeps a demo the right size and asleep when 
 
 /* ---------- downloads ---------- */
 // which of the new builds have passed their checks. Until then the button leads to the version that is out now
-const READY = { win: false, mac: true }, OUT = { 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
+const READY = { win: true, mac: true }, OUT = { 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
 const file = (app, os) => (READY[os] ? new URL(`../download/${app}-${os === 'mac' ? 'Mac' : 'Windows'}.zip`, here).href : os === 'win' ? OUT[app] : new URL('../#bench', here).href);
 const link = (app, os, cls, text) => `<a ${cls ? `class="${cls}"` : ''} href="${file(app, os)}"${READY[os] ? ' download' : os === 'win' ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 export function downloads(root = document) {
