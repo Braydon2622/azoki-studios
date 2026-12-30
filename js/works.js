@@ -175,39 +175,41 @@ window.AZOKI = {
       cta2: { label: 'Source on GitHub', link: 'hearthsideRepo' }
     },
     {
-      id: 'desktop-reef',
+      id: 'desktop-reef', landing: true,   // desktop-reef/index.html is a hand-made landing page
       no: '04',
       title: 'Desktop Reef',
       kind: 'Live wallpaper',
       tagline: 'A living tropical lagoon that grows around your desktop icons.',
-      status: 'Released', version: '1.0.2',
-      platform: 'Windows 10 & 11',
+      status: 'Released', version: '2.0.0',
+      platform: 'Windows 10 & 11 · macOS 11 or newer (Apple silicon)',
       price: 'Free',
       accent: '#3fe6cf',
       cover: 'assets/reef-wide.jpg',
       lead: 'The bright one. A shallow tropical lagoon seen from above: your icons sit on islands of sand ringed with palms, and coral gardens grow in the water between them while fish, sharks, turtles and people in boats go about their day.',
       stats: [
-        ['1.0.2', 'the current build'],
-        ['4%', 'of a mid-range CPU, about'],
+        ['30', 'frames a second'],
+        ['24 h', 'of light, following your clock'],
         ['Live', 'weather where you are, from open-meteo.com'],
-        ['Free', 'on itch.io, no payment']
+        ['Free', 'no account, no payment']
       ],
       groups: [
         { h: 'A lagoon built around your desktop', items: [
-          ['Islands under your icons', 'Every icon sits on its own island of sand, and the reef grows in the water around them.'],
-          ['Your files shape the scene', 'Jetties, a lighthouse and more appear from what is on your desktop.'],
+          ['Islands under your icons', 'Every icon sits on an island of sand, and the reef grows in the water around them. Move an icon and the beach moves with it.'],
+          ['Your files shape the scene', 'Jetties, a lighthouse, lamps and flags appear from what is on your desktop.'],
           ['Life in the water', 'Fish, sharks, turtles and people in boats. Click an animal to find out what it is.'],
           ['Real weather', 'The sky over the lagoon follows the weather where you live.'],
-          ['The whirlpool', 'Drag a file into it and the file goes to the Recycle Bin.']
+          ['The whirlpool', 'On Windows, drag a file into it and the file goes to the Recycle Bin.']
         ]}
       ],
       how: '',
       gallery: [
-        ['assets/reef-wide.jpg', 'Coral gardens in the shallows'],
-        ['assets/reef-tall.jpg', 'A reef wall']
+        ['assets/reef-wide.jpg', 'Midday, with a whale shark passing'],
+        ['assets/reef-gold.jpg', 'Golden hour'],
+        ['assets/reef-night.jpg', 'Night: the coral glows and the lighthouse turns'],
+        ['assets/reef-storm.jpg', 'A storm']
       ],
       notes: [
-        'Windows 10 or 11.',
+        'Windows 10 or 11, or a Mac with Apple silicon and macOS 11 or later. No installer: unzip it and open it.',
         'Desktop Reef is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
       cta: { label: 'Get Desktop Reef free', link: 'reefBuy' }

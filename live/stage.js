@@ -8,8 +8,9 @@ const el = (h) => { const t = document.createElement('template'); t.innerHTML = 
 
 /* ---------- the demo ---------- */
 export async function open(kind, canvas, opt = {}) { // kind: 'realm' or 'sea'. Resolves to a running demo, or null where the browser can't draw it
-  try { if (!document.createElement('canvas').getContext('webgl2')) return null; const m = await import(new URL(`./${kind}.js${V}`, here).href), L = new m.Live(canvas, { still: reduce, ...opt }); L.scenes = m.SCENES; await L.start(); return L; }
-  catch (e) { console.warn('live demo: ' + e.message); return null; }
+  let L = null;
+  try { if (!document.createElement('canvas').getContext('webgl2')) return null; const m = await import(new URL(`./${kind}.js${V}`, here).href); L = new m.Live(canvas, { still: reduce, ...opt }); L.scenes = m.SCENES; await L.start(); return L; }
+  catch (e) { console.warn('live demo: ' + e.message); if (L && L.cv) L.cv.remove(); return null; }
 }
 export function follow(L, box) { // keeps a demo the right size and asleep when nobody can see it
   let w = box.clientWidth, h = box.clientHeight, t = 0;
@@ -19,7 +20,7 @@ export function follow(L, box) { // keeps a demo the right size and asleep when 
 
 /* ---------- downloads ---------- */
 // which of the new builds have passed their checks. Until then the button leads to the version that is out now
-const READY = { win: true, mac: true }, OUT = { 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
+const READY = { win: true, mac: true }, OUT = { 'Desktop-Reef': 'https://braydon262.itch.io/desktop-reef', 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
 const file = (app, os) => (READY[os] ? new URL(`../download/${app}-${os === 'mac' ? 'Mac' : 'Windows'}.zip`, here).href : os === 'win' ? OUT[app] : new URL('../#bench', here).href);
 const link = (app, os, cls, text) => `<a ${cls ? `class="${cls}"` : ''} href="${file(app, os)}"${READY[os] ? ' download' : os === 'win' ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 export function downloads(root = document) {
@@ -74,19 +75,21 @@ export function fullscreen(btns, onchange) {
 }
 
 /* ---------- a demo in a frame, for other pages ---------- */
+// the reef also takes data-icons="9" (a pretend desktop) and data-words="selector" (sand rises under those words)
 // <div data-azoki="sea realm" data-scene="school"><img poster></div>  buttons with [data-to="scene"] and [data-kind="realm"] inside data-with="selector" drive it
 export function frames(root = document) {
   root.querySelectorAll('[data-azoki]').forEach((box) => {
     const kinds = box.dataset.azoki.split(' '), ctl = box.dataset.with ? root.querySelector(box.dataset.with) : box.parentElement, L = {}; let kind = kinds[0], want = box.dataset.scene, near = false, seen = false;
-    const mark = () => ctl.querySelectorAll('[data-to]').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.to === want)); }), kinder = () => { ctl.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind))); ctl.querySelectorAll('[data-for]').forEach((n) => { n.hidden = n.dataset.for !== kind; }); box.dataset.now = kind; };
+    const mark = () => { ctl.dataset.at = want || ''; ctl.querySelectorAll('[data-to]').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.to === want)); }); }, kinder = () => { ctl.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind))); ctl.querySelectorAll('[data-for]').forEach((n) => { n.hidden = n.dataset.for !== kind; }); box.dataset.now = kind; };
     const wake = async () => {
       for (const k in L) if (L[k] && L[k].see) { L[k].see(seen && k === kind); L[k].cv.style.opacity = k === kind ? 1 : 0; }
       if (!near || L[kind] !== undefined) return; const k = kind, c = document.createElement('canvas'); c.className = 'demo-cv'; c.setAttribute('aria-hidden', 'true'); c.style.opacity = 0; box.append(c); L[k] = null;
-      const small = box.clientWidth < 620, o = await open(k, c, { box, letters: k === 'sea' ? (small ? 8 : 10) : (small ? 6 : 8), scene: want, hour: k === 'sea' ? 12 : 17 });
+      const small = box.clientWidth < 620, o = await open(k, c, { box, letters: k === 'sea' ? (small ? 8 : 10) : (small ? 6 : 8), scene: want, hour: k === 'reef' ? null : k === 'sea' ? 12 : 17, icons: +box.dataset.icons || 0, words: box.dataset.words && root.querySelector(box.dataset.words) });
       if (!o) { c.remove(); box.classList.add('nolive'); return; } L[k] = o; follow(o, box); o.onscene = (s) => { if (k === kind) { want = s.id; mark(); } }; if (k === kind && want !== o.id && o.scenes.some((s) => s.id === want)) o.scene(want); o.cv.style.opacity = k === kind ? 1 : 0; o.see(seen && k === kind); box.classList.add('live');
     };
     const at = (e) => { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) * box.clientWidth / r.width, (e.clientY - r.top) * box.clientHeight / r.height]; };
-    box.addEventListener('pointermove', (e) => L[kind] && L[kind].point(...at(e))); box.addEventListener('pointerleave', () => L[kind] && L[kind].leave()); box.addEventListener('pointerdown', (e) => { const o = L[kind]; if (o) { o.point(...at(e)); o.poke(...at(e)); } });
+    box.addEventListener('pointermove', (e) => L[kind] && L[kind].point(...at(e))); box.addEventListener('pointerleave', () => L[kind] && L[kind].leave()); box.addEventListener('pointerdown', (e) => { const o = L[kind]; if (!o) return; o.point(...at(e)); if (o.kind !== 'reef' || e.pointerType === 'touch') return o.poke(...at(e)); e.preventDefault(); box.setPointerCapture(e.pointerId); o.press(...at(e)); });
+    box.addEventListener('pointerup', (e) => { const o = L[kind]; if (o && o.kind === 'reef' && e.pointerType !== 'touch') o.release(...at(e)); });
     ctl.querySelectorAll('[data-to]').forEach((b) => b.addEventListener('click', () => { want = b.dataset.to; mark(); const o = L[kind]; if (!o) { const im = box.querySelector('img'); if (im && b.dataset.still) im.src = b.dataset.still; return; } if (o.kind === 'sea') { o.cv.style.opacity = 0; setTimeout(() => { o.scene(want); o.cv.style.opacity = 1; }, 260); } else o.scene(want); }));
     ctl.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { if (kind === b.dataset.kind) return; kind = b.dataset.kind; want = b.dataset.first; kinder(); mark(); const im = box.querySelector('img'); if (im && b.dataset.still) im.src = b.dataset.still; wake(); }));
     kinder(); mark(); new IntersectionObserver(([e]) => { if (e.isIntersecting) near = true; seen = e.isIntersecting; wake(); }, { rootMargin: '120px 0px' }).observe(box);

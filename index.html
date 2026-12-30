@@ -21,9 +21,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caprasimo&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/studios.css">
-<link rel="stylesheet" href="live/stage.css?v=232">
+<link rel="stylesheet" href="live/stage.css?v=233">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -53,7 +53,7 @@
     <p class="hero-sub">An ocean made of text. Paintings made of code. A village that moves out of your way. Pixel creatures that climb your windows, and snow that piles up on them. Made by one person, for the screen you look at all day.</p>
     <div class="hero-cta">
       <a class="btn solid" href="#work">See the work</a>
-      <a class="btn ghost" href="#duo">Try two of them live</a>
+      <a class="btn ghost" href="#duo">Try three of them live</a>
     </div>
   </div>
   <p class="hero-hint" aria-hidden="true"><span class="k">&gt;&lt;&gt;</span> rest your cursor on the water and the fish get fed. move it and they bolt.</p>
@@ -126,28 +126,17 @@
     </div>
   </article>
 
-  <!-- Desktop Reef -->
-  <article class="piece flip reveal" style="--accent:#3fe6cf" id="desktop-reef">
-    <div class="piece-info">
-      <p class="piece-no">04 <span>live wallpaper</span></p>
-      <h3>Desktop Reef</h3>
-      <p class="piece-tag">A living tropical lagoon that grows around your desktop icons.</p>
-      <p class="piece-body">The bright one. Your icons sit on islands of sand ringed with palms; coral gardens grow in the shallows between them while fish, sharks, turtles and people in boats go about their day. The sky follows your real weather.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Released, v1.0.2</dd></div>
-        <div><dt>Runs on</dt><dd>Windows 10 &amp; 11</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" data-link="reefBuy" href="desktop-reef/">Download free</a>
-        <a class="btn text" href="desktop-reef/">Read more <span aria-hidden="true">-&gt;</span></a>
+  <!-- Desktop Reef: the real wallpaper, running live (live/) -->
+  <article class="duo reefshow" id="desktop-reef" aria-label="Desktop Reef, running live">
+    <div class="duo-stage" data-azoki="reef" data-scene="day" data-with="#desktop-reef" data-icons="10" data-words="#reefWords"><img src="assets/reef-wide.jpg" alt="Desktop Reef at midday: desktop icons on an island of sand in a turquoise lagoon full of coral, fish and boats" loading="lazy" width="1920" height="1080"></div>
+    <div class="duo-say">
+      <div class="reef-words" id="reefWords">
+        <p class="piece-no">04 <span>Desktop Reef</span></p>
+        <h3>A lagoon that grows around your icons.</h3>
+        <p>This is the real wallpaper, running on this page. Drag an icon and the beach moves with it. Drop one in the whirlpool and it is gone.</p>
+        <div class="duo-tabs" role="tablist" aria-label="Time and weather in the lagoon"><button type="button" role="tab" data-to="day" aria-selected="true">Midday</button><button type="button" role="tab" data-to="gold" aria-selected="false">Golden hour</button><button type="button" role="tab" data-to="night" aria-selected="false">Night</button><button type="button" role="tab" data-to="storm" aria-selected="false">Storm</button></div>
+        <div class="duo-cta"><a class="btn solid" href="desktop-reef/">Wade in</a><div data-get="Desktop-Reef" data-small><a class="go" href="desktop-reef/#get">Download</a></div><span>Free for Mac and Windows</span></div>
       </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen pan" id="reefPan">
-        <img class="on" src="assets/reef-wide.jpg" alt="Desktop Reef: bright coral gardens in turquoise shallows, seen from above" loading="lazy" width="1500" height="620">
-      </div>
-      <p class="caption">move across the picture to look around the lagoon</p>
     </div>
   </article>
 
@@ -305,7 +294,7 @@
     <button class="shot wide" data-full="assets/hearthside-sunset.jpg"><img src="assets/hearthside-sunset.jpg" alt="Hearthside at sunset" loading="lazy"><span>Hearthside <b>18:36</b></span></button>
     <button class="shot" data-full="assets/codesea-cover-school.jpg"><img src="assets/codesea-cover-school.jpg" alt="A hammerhead over the reef" loading="lazy"><span>Code Sea <b>the hammerhead</b></span></button>
     <button class="shot wide" data-full="assets/coderealm-high-pass.jpg"><img src="assets/coderealm-high-pass.jpg" alt="Code Realm: a knight facing a dragon in a blizzard" loading="lazy"><span>Code Realm <b>the high pass</b></span></button>
-    <button class="shot wide" data-full="assets/reef-wide.jpg"><img src="assets/reef-wide.jpg" alt="Desktop Reef shallows" loading="lazy"><span>Desktop Reef <b>the shallows</b></span></button>
+    <button class="shot wide" data-full="assets/reef-night.jpg"><img src="assets/reef-night.jpg" alt="Desktop Reef at night: glowing coral around two islands, a lighthouse beam crossing the sand" loading="lazy"><span>Desktop Reef <b>23:00</b></span></button>
     <button class="shot wide" data-full="assets/codesea-dolphins-night.jpg"><img src="assets/codesea-dolphins-night.jpg" alt="Dolphins at night" loading="lazy"><span>Code Sea <b>dolphins, 23:00</b></span></button>
     <button class="shot wide" data-full="assets/winterville-eve.png"><img src="assets/winterville-eve.png" alt="Winterville on Christmas Eve, Santa's sleigh in the town square" loading="lazy" style="image-rendering:pixelated"><span>Winterville <b>christmas eve</b></span></button>
     <button class="shot wide" data-full="assets/hyaline-spider.jpg"><img src="assets/hyaline-spider.jpg" alt="Hyaline's glass spider reading a page at night" loading="lazy"><span>Hyaline <b>the spider</b></span></button>
@@ -339,7 +328,7 @@
       <div class="row head" role="row"><span role="columnheader">project</span><span role="columnheader">kind</span><span role="columnheader">version</span><span role="columnheader">status</span></div>
       <a class="row" role="row" href="codesea/"><span role="cell">Code Sea</span><span role="cell">wallpaper</span><span role="cell">2.3.0</span><span role="cell"><i class="dot live"></i>released</span></a>
       <a class="row" role="row" href="coderealm/"><span role="cell">Code Realm</span><span role="cell">wallpaper</span><span role="cell">2.3.0</span><span role="cell"><i class="dot live"></i>released</span></a>
-      <a class="row" role="row" href="desktop-reef/"><span role="cell">Desktop Reef</span><span role="cell">wallpaper</span><span role="cell">1.0.2</span><span role="cell"><i class="dot live"></i>released</span></a>
+      <a class="row" role="row" href="desktop-reef/"><span role="cell">Desktop Reef</span><span role="cell">wallpaper</span><span role="cell">2.0.0</span><span role="cell"><i class="dot live"></i>released</span></a>
       <a class="row" role="row" href="hearthside/"><span role="cell">Hearthside</span><span role="cell">wallpaper</span><span role="cell">2</span><span role="cell"><i class="dot demo"></i>browser demo</span></a>
       <a class="row" role="row" href="codedlens/"><span role="cell">Coded Lens</span><span role="cell">web tool</span><span role="cell">1</span><span role="cell"><i class="dot live"></i>live</span></a>
       <a class="row" role="row" href="gremlets/"><span role="cell">Gremlets</span><span role="cell">companions</span><span role="cell">1</span><span role="cell"><i class="dot demo"></i>web habitat</span></a>
@@ -385,6 +374,6 @@
 <script src="js/works.js"></script>
 <script src="js/sea.js"></script>
 <script src="js/studios.js"></script>
-<script type="module">import { frames, downloads } from "./live/stage.js?v=232"; downloads(); frames();</script>
+<script type="module">import { frames, downloads } from "./live/stage.js?v=233"; downloads(); frames();</script>
 </body>
 </html>
