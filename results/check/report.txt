@@ -1,0 +1,15 @@
+Desktop Reef 2.0.0 on windows x86_64
+engine: 158.0.4370.61
+behind the icons: true
+icons read: 15
+pane0: monitor Rect { x: 0, y: 0, w: 1024, h: 768 }, free area Rect { x: 0, y: 0, w: 1024, h: 720 }, covered false
+on the desktop: {"app": 4, "archive": 1, "audio": 1, "bin": 1, "doc": 3, "folder": 3, "image": 1, "video": 1}
+mouse: (0, true)
+in the bin: 0
+disk used: Some(0.816)
+[pane0] canvas 1024x768, graphics: ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11)
+drawing: true
+[pane0] weather found
+{"fps":3,"kind":"pace"}
+{"fps":4,"kind":"pace"}
+{"kind":"picture","state":"saving"}
