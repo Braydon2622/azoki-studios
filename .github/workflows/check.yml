@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   check:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - shell: powershell

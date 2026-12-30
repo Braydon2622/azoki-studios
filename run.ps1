@@ -21,14 +21,20 @@ Expand-Archive 'apps\Desktop-Reef-Windows.zip' 'x' -Force; $exe = (Get-ChildItem
 $c = "$out\check"; New-Item -ItemType Directory -Force $c | Out-Null
 $p = Start-Process $exe -ArgumentList '--check', "`"$c`"" -PassThru; Start-Sleep 20; $log += Shot '1-check'; if (-not $p.WaitForExit(90000)) { $log += 'check did not finish'; $p.Kill() } else { $log += 'check exit code ' + $p.ExitCode }
 Start-Sleep 4; $log += Icons 'after check'; $log += Shot '2-after-check'
-$q = Start-Process $exe -PassThru; Start-Sleep 25; $log += 'alive: ' + (-not $q.HasExited); $log += Icons 'while running'; $log += Shot '3-running'
+$q = Start-Process $exe -PassThru -RedirectStandardOutput "$out\app.txt" -RedirectStandardError "$out\app-err.txt"; Start-Sleep 25; $log += 'alive: ' + (-not $q.HasExited); $log += Icons 'while running'; $log += Shot '3-running'
 $fam = { $all = Get-CimInstance Win32_Process; $ids = @($q.Id); do { $n = $ids.Count; $ids += $all | Where-Object { $ids -contains $_.ParentProcessId -and $ids -notcontains $_.ProcessId } | ForEach-Object ProcessId } while ($ids.Count -gt $n); $ids | ForEach-Object { Get-Process -Id $_ -ErrorAction SilentlyContinue } }
 $a = (& $fam | Measure-Object -Property CPU -Sum).Sum; Start-Sleep 15; $z = & $fam; $b = ($z | Measure-Object -Property CPU -Sum).Sum; $log += 'CPU, percent of one core (no graphics card here): ' + [math]::Round(($b - $a) / 15 * 100); $log += 'memory MB: ' + [math]::Round((($z | Measure-Object -Property WorkingSet64 -Sum).Sum) / 1MB)
 # close the welcome window if there is one, then a person's drag: pick the first icon up and hold it over the water
 Get-Process | Where-Object { $_.MainWindowTitle -match 'Desktop Reef' } | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 2; $log += Shot '4-closed'; [U]::SetCursorPos(512, 14) | Out-Null; Start-Sleep 4; $log += Shot '4b-timebar'; [U]::SetCursorPos(118, 25) | Out-Null; Start-Sleep 1; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 1; [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 5; $log += Shot '4c-folder'
 [U]::SetCursorPos(38, 130) | Out-Null; Start-Sleep 1; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); for ($i = 0; $i -lt 24; $i++) { [U]::SetCursorPos(38 + $i * 12, 130 + $i * 6) | Out-Null; Start-Sleep -Milliseconds 60 }; Start-Sleep 3; $log += Shot '5-dragging'; [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 5; $log += Shot '6-dropped'
 # a new download
-$dl = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory -Force $dl | Out-Null; [IO.File]::WriteAllBytes("$dl\holiday photos.zip", (New-Object byte[] 30000000)); Start-Sleep 14; $log += Shot '7-download'
+$dl = "$env:USERPROFILE\Downloads"; New-Item -ItemType Directory -Force $dl | Out-Null; [IO.File]::WriteAllBytes("$dl\holiday photos.zip", (New-Object byte[] 30000000)); Start-Sleep 45; $log += Shot '7-download'
+# a file into the whirlpool: 'old list.txt' sits in the second column
+$sh = New-Object -ComObject Shell.Application; $bin = $sh.Namespace(10); $log += 'bin before: ' + $bin.Items().Count
+[U]::SetCursorPos(118, 408) | Out-Null; Start-Sleep 1; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); for ($i = 0; $i -lt 20; $i++) { [U]::SetCursorPos(118 + $i * 9, 408) | Out-Null; Start-Sleep -Milliseconds 80 }; Start-Sleep 4
+$w = (Get-Content "$out\app.txt" | Select-String 'whirlpool open at (\d+),(\d+)' | Select-Object -Last 1).Matches[0].Groups; $log += "whirlpool: $($w[1].Value),$($w[2].Value)"
+$x0 = 298; $y0 = 408; for ($i = 1; $i -le 20; $i++) { [U]::SetCursorPos($x0 + ([int]$w[1].Value - $x0) * $i / 20, $y0 + ([int]$w[2].Value - $y0) * $i / 20) | Out-Null; Start-Sleep -Milliseconds 80 }; Start-Sleep 2; $log += Shot '7b-over-whirlpool'; [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 8; $log += Shot '7c-after-whirlpool'
+$log += 'bin after: ' + $bin.Items().Count + ' (' + (($bin.Items() | ForEach-Object Name) -join ', ') + '), still on the desktop: ' + (Test-Path "$d\old list.txt")
 # full window: it should rest
 $n = Start-Process notepad -PassThru -WindowStyle Maximized; Start-Sleep 6; $a = (& $fam | Measure-Object -Property CPU -Sum).Sum; Start-Sleep 10; $b = (& $fam | Measure-Object -Property CPU -Sum).Sum; $log += 'CPU while covered: ' + [math]::Round(($b - $a) / 10 * 100); Stop-Process -Id $n.Id -Force -ErrorAction SilentlyContinue
 # killed the hard way: the real icons must come back
