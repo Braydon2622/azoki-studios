@@ -18,15 +18,15 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desktop Reef","description":"A live wallpaper of a tropical lagoon that grows around your desktop icons.","url":"https://azokistudios.com/desktop-reef/","image":"https://azokistudios.com/assets/share-desktop-reef.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10, Windows 11, macOS 11 or later","softwareVersion":"2.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Azoki Studios"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Desktop Reef","description":"A live wallpaper of a tropical lagoon that grows around your desktop icons.","url":"https://azokistudios.com/desktop-reef/","image":"https://azokistudios.com/assets/share-desktop-reef.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10, Windows 11, macOS 11 or later","softwareVersion":"2.0.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Azoki Studios"}}</script>
 <meta name="theme-color" content="#1a9bab">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="../live/stage.js?v=234">
-<link rel="stylesheet" href="../live/stage.css?v=234">
+<link rel="modulepreload" href="../live/stage.js?v=235">
+<link rel="stylesheet" href="../live/stage.css?v=235">
 <style>
 :root { --ink: #0c2f3a; --text: #12323c; --mute: rgba(18, 50, 60, .82); --hi: #0c2f3a; --hi2: #17505f; --on: #fff; --line: rgba(18, 50, 60, .22); --sea: #1a9bab; --pad: clamp(20px, 5vw, 84px); --r: 999px;
   --display: "Caprasimo", "Cooper Black", Georgia, serif; --mono: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -141,7 +141,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
 <footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../codesea/">Code Sea</a><a href="../coderealm/">Code Realm</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
-import { open, downloads, fullscreen, reduce, TOUCH } from '../live/stage.js?v=234';
+import { open, downloads, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage');
 downloads(); if (TOUCH) $('#how').textContent = 'Drag one and the beach moves with it. Drop it in the whirlpool and it goes to the bin.';
 const parts = $$('.part'), clock = (h) => { const a = Math.floor(h) % 24, m = Math.floor((h % 1) * 60); return `${(a + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${a < 12 ? 'AM' : 'PM'}`; };

@@ -180,7 +180,7 @@ window.AZOKI = {
       title: 'Desktop Reef',
       kind: 'Live wallpaper',
       tagline: 'A living tropical lagoon that grows around your desktop icons.',
-      status: 'Released', version: '2.0.0',
+      status: 'Released', version: '2.0.1',
       platform: 'Windows 10 & 11 · macOS 11 or newer (Apple silicon)',
       price: 'Free',
       accent: '#3fe6cf',
