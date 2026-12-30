@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/studios.css">
+<link rel="stylesheet" href="live/stage.css?v=230">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -52,7 +53,7 @@
     <p class="hero-sub">An ocean made of text. Paintings made of code. A village that moves out of your way. Pixel creatures that climb your windows, and snow that piles up on them. Made by one person, for the screen you look at all day.</p>
     <div class="hero-cta">
       <a class="btn solid" href="#work">See the work</a>
-      <a class="btn ghost" href="codesea/">Code Sea <span class="price">Free</span></a>
+      <a class="btn ghost" href="#duo">Try two of them live</a>
     </div>
   </div>
   <p class="hero-hint" aria-hidden="true"><span class="k">&gt;&lt;&gt;</span> rest your cursor on the water and the fish get fed. move it and they bolt.</p>
@@ -72,74 +73,25 @@
     <h2>Eight things that live on, in and behind your screen.</h2>
   </div>
 
-  <!-- Code Sea -->
-  <article class="piece reveal" style="--accent:#6fe7ff" id="codesea">
-    <div class="piece-info">
-      <p class="piece-no">01 <span>live wallpaper</span></p>
-      <h3>Code Sea</h3>
-      <p class="piece-tag">A living ocean behind your desktop icons, drawn entirely in text.</p>
-      <p class="piece-body">Every creature is a 3D model rasterised into monospace characters, every frame. Jellyfish pulse and rise, a school of hundreds flows and flashes, sharks hunt, and a whale rises out of the dark and fills the screen.</p>
-      <p class="whale-clock" id="whaleClock" aria-live="off"></p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Released, v1.0.0</dd></div>
-        <div><dt>Runs on</dt><dd>Windows 10 &amp; 11, macOS soon</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" data-link="codeseaBuy" href="codesea/">Download free</a>
-        <a class="btn text" href="codesea/">Read more <span aria-hidden="true">-&gt;</span></a>
+  <!-- Code Realm and Code Sea: the real wallpapers, running live (live/) -->
+  <span id="coderealm"></span><span id="codesea"></span>
+  <article class="duo" id="duo" aria-label="Code Realm and Code Sea, running live">
+    <div class="duo-stage" data-azoki="realm sea" data-scene="high-pass" data-with="#duo"><img src="assets/coderealm-high-pass.jpg" alt="Code Realm: a mounted knight in a blizzard faces a dragon, drawn in coloured letters" width="1600" height="900"></div>
+    <div class="duo-say">
+      <div class="duo-switch" role="group" aria-label="Which wallpaper"><button type="button" data-kind="realm" data-first="high-pass" data-still="assets/coderealm-high-pass.jpg" aria-pressed="true">Code Realm</button><button type="button" data-kind="sea" data-first="whale" data-still="assets/codesea-whale-rise-day.jpg" aria-pressed="false">Code Sea</button></div>
+      <div class="duo-text" data-for="realm">
+        <h3>Ten paintings that move, drawn in letters.</h3>
+        <p>This is the real wallpaper, running on this page. Move over it to carry a lantern, click for a gust of wind.</p>
+        <div class="duo-cta"><a class="btn solid" href="coderealm/">Step inside</a><div data-get="Code-Realm" data-small><a class="go" href="coderealm/#get">Download</a></div><span>Free. Windows now, Mac next.</span></div>
       </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen" data-tabs>
-        <img class="on" src="assets/codesea-open-day.jpg" alt="Code Sea, open water: reef fish over a text reef, behind desktop icons" loading="lazy" width="1600" height="900">
-        <img src="assets/codesea-school-shark-day.jpg" alt="Code Sea: a great white shark hunting through a school of fish" loading="lazy" width="1600" height="900">
-        <img src="assets/codesea-bloom-day.jpg" alt="Code Sea: jellyfish of every size rising from the deep" loading="lazy" width="1600" height="900">
-        <img src="assets/codesea-deep-night.jpg" alt="Code Sea: the deep at night with glowing plankton" loading="lazy" width="1600" height="900">
-        <img src="assets/codesea-whale-rise-day.jpg" alt="Code Sea: a humpback whale made of letters rising across the screen" loading="lazy" width="1600" height="900">
+      <div class="duo-text" data-for="sea" hidden>
+        <h3>A living ocean, drawn entirely in text.</h3>
+        <p>This is the real wallpaper, running on this page. Sweep through the fish, click to feed them.</p>
+        <p class="whale-clock" id="whaleClock" aria-live="off"></p>
+        <div class="duo-cta"><a class="btn solid" href="codesea/">Dive in</a><div data-get="Code-Sea" data-small><a class="go" href="codesea/#get">Download</a></div><span>Free. Windows now, Mac next.</span></div>
       </div>
-      <div class="tabs" role="tablist" aria-label="Code Sea scenes">
-        <button role="tab" aria-selected="true">Open water</button>
-        <button role="tab" aria-selected="false">The school</button>
-        <button role="tab" aria-selected="false">Jelly bloom</button>
-        <button role="tab" aria-selected="false">The deep</button>
-        <button role="tab" aria-selected="false">The whale</button>
-      </div>
-    </div>
-  </article>
-
-  <!-- Code Realm -->
-  <article class="piece flip reveal" style="--accent:#f0b25a" id="coderealm">
-    <div class="piece-info">
-      <p class="piece-no">02 <span>live wallpaper</span></p>
-      <h3>Code Realm</h3>
-      <p class="piece-tag">Cinematic paintings, drawn entirely in code.</p>
-      <p class="piece-body">Ten scenes, each one a real painting redrawn in thousands of coloured letters and brought to life behind your icons. Figures breathe and turn, banners ripple, fires flicker, and the light follows your real clock from dawn to night.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Released, v1.0.0</dd></div>
-        <div><dt>Runs on</dt><dd>Windows 10 &amp; 11</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" data-link="coderealmBuy" href="coderealm/">Download free</a>
-        <a class="btn text" href="coderealm/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen" data-tabs>
-        <img class="on" src="assets/coderealm-vigil.jpg" alt="Code Realm, The Vigil: a knight kneeling at his sword in a wildflower meadow, drawn in letters" loading="lazy" width="1600" height="900">
-        <img src="assets/coderealm-wanderer.jpg" alt="Code Realm, The Wanderer: a samurai in golden rice under a red maple" loading="lazy" width="1600" height="900">
-        <img src="assets/coderealm-high-pass.jpg" alt="Code Realm, The High Pass: a mounted knight in a blizzard facing a dragon breathing fire" loading="lazy" width="1600" height="900">
-        <img src="assets/coderealm-white-stag.jpg" alt="Code Realm, The White Stag: a glowing stag by a waterfall in a night forest" loading="lazy" width="1600" height="900">
-        <img src="assets/coderealm-broadside.jpg" alt="Code Realm, The Broadside: a pirate captain as his cannons fire on a burning warship" loading="lazy" width="1600" height="900">
-      </div>
-      <div class="tabs" role="tablist" aria-label="Code Realm scenes">
-        <button role="tab" aria-selected="true">The Vigil</button>
-        <button role="tab" aria-selected="false">The Wanderer</button>
-        <button role="tab" aria-selected="false">The High Pass</button>
-        <button role="tab" aria-selected="false">The White Stag</button>
-        <button role="tab" aria-selected="false">The Broadside</button>
-      </div>
+      <div class="duo-tabs" role="tablist" aria-label="Code Realm paintings" data-for="realm"><button type="button" role="tab" data-to="high-pass" data-still="assets/coderealm-high-pass.jpg" aria-selected="true">The High Pass</button><button type="button" role="tab" data-to="vigil" data-still="assets/coderealm-vigil.jpg" aria-selected="false">The Vigil</button><button type="button" role="tab" data-to="wanderer" data-still="assets/coderealm-wanderer.jpg" aria-selected="false">The Wanderer</button><button type="button" role="tab" data-to="white-stag" data-still="assets/coderealm-white-stag.jpg" aria-selected="false">The White Stag</button><button type="button" role="tab" data-to="caravan-road" data-still="assets/coderealm-caravan-road.jpg" aria-selected="false">The Caravan Road</button><button type="button" role="tab" data-to="landfall" data-still="assets/coderealm-landfall.jpg" aria-selected="false">The Landfall</button><button type="button" role="tab" data-to="lantern-road" data-still="assets/coderealm-lantern-road.jpg" aria-selected="false">The Lantern Road</button><button type="button" role="tab" data-to="last-watch" data-still="assets/coderealm-last-watch.jpg" aria-selected="false">The Last Watch</button><button type="button" role="tab" data-to="broadside" data-still="assets/coderealm-broadside.jpg" aria-selected="false">The Broadside</button><button type="button" role="tab" data-to="last-stand" data-still="assets/coderealm-last-stand.jpg" aria-selected="false">The Last Stand</button></div>
+      <div class="duo-tabs" role="tablist" aria-label="Code Sea waves" data-for="sea" hidden><button type="button" role="tab" data-to="whale" data-still="assets/codesea-whale-rise-day.jpg" aria-selected="false">The whale</button><button type="button" role="tab" data-to="school" data-still="assets/codesea-school-shark-day.jpg" aria-selected="false">The school</button><button type="button" role="tab" data-to="bloom" data-still="assets/codesea-bloom-day.jpg" aria-selected="false">Jelly bloom</button><button type="button" role="tab" data-to="deep" data-still="assets/codesea-deep-night.jpg" aria-selected="false">The deep</button><button type="button" role="tab" data-to="open" data-still="assets/codesea-open-day.jpg" aria-selected="false">Open water</button></div>
     </div>
   </article>
 
@@ -393,7 +345,7 @@
       <a class="row" role="row" href="gremlets/"><span role="cell">Gremlets</span><span role="cell">companions</span><span role="cell">1</span><span role="cell"><i class="dot demo"></i>web habitat</span></a>
       <a class="row" role="row" href="winterville/"><span role="cell">Winterville</span><span role="cell">game</span><span role="cell">1.1</span><span role="cell"><i class="dot live"></i>released, free</span></a>
       <a class="row" role="row" href="hyaline/"><span role="cell">Hyaline</span><span role="cell">extension</span><span role="cell">4.4.0</span><span role="cell"><i class="dot live"></i>released, free</span></a>
-      <div class="row dim" role="row"><span role="cell">Code Sea for Mac</span><span role="cell">port</span><span role="cell">--</span><span role="cell"><i class="dot wip"></i>being tested</span></div>
+      <div class="row dim" role="row"><span role="cell">Code Realm 2, Code Sea 2</span><span role="cell">Mac, Windows</span><span role="cell">2.3.0</span><span role="cell"><i class="dot wip"></i>final testing</span></div>
     </div>
     <form class="signup reveal" name="studio-news">
       <p hidden><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
@@ -434,5 +386,6 @@
 <script src="js/works.js"></script>
 <script src="js/sea.js"></script>
 <script src="js/studios.js"></script>
+<script type="module">import { frames, downloads } from "./live/stage.js?v=230"; downloads(); frames();</script>
 </body>
 </html>

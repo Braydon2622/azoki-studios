@@ -1,405 +1,195 @@
 <!doctype html>
 <!-- Code Sea landing page. Hand-made: tools/build.js leaves this file alone (landing: true in js/works.js).
-     Every clip on this page is recorded from the real app. The fish that spell the title are an
-     original sketch for this page and share no code with the app. -->
+     The water behind the page is the real wallpaper, running live (../live/sea.js, a compiled build). Scrolling dives through it.
+     The fish that spell the title are a sketch made for this page. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Sea: a living ocean behind your desktop icons | Azoki Studios</title>
-<meta name="description" content="Code Sea is a live wallpaper of an underwater world drawn entirely in text. Reef fish, a great white, a jelly bloom, the deep and a humpback whale live behind your desktop icons and react to your mouse. Free for Windows.">
+<meta name="description" content="Code Sea is a free live wallpaper for your desktop: an ocean drawn entirely in text, with reef fish, a great white, a jelly bloom, a giant squid and a humpback whale. Dive through the real thing right on this page.">
 <link rel="canonical" href="https://azokistudios.com/codesea/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/codesea/">
 <meta property="og:title" content="Code Sea: a living ocean behind your desktop icons, drawn entirely in text">
-<meta property="og:description" content="Every creature is a 3D model drawn in real time out of text characters. It lives behind your icons, swims around them, and watches your mouse.">
+<meta property="og:description" content="The real wallpaper runs live on this page. Dive to 700 metres, feed the fish, meet the whale. Free for your desktop.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-codesea.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Sea","description":"A live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters.","url":"https://azokistudios.com/codesea/","image":"https://azokistudios.com/assets/share-codesea.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-sea"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
-<meta name="theme-color" content="#02060c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Sea","description":"A live wallpaper of an underwater world where every creature is a 3D model drawn in real time out of text characters.","url":"https://azokistudios.com/codesea/","image":"https://azokistudios.com/assets/share-codesea.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
+<meta name="theme-color" content="#050d18">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="../live/stage.js?v=230">
+<link rel="stylesheet" href="../live/stage.css?v=230">
 <style>
-:root {
-  --abyss: #02060c;
-  --deep: #061325;
-  --sea: #0b2a40;
-  --foam: #e6f6ff;
-  --cyan: #6fe7ff;
-  --violet: #b48cff;
-  --coral: #ff5fa2;
-  --amber: #ffc857;
-  --mute: rgba(230, 246, 255, .62);
-  --line: rgba(111, 231, 255, .18);
-  --pad: clamp(18px, 4.5vw, 72px);
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --water: #061325;
-}
+:root { --ink: #050d18; --soot: #0a1626; --text: #e4f2f8; --mute: rgba(228, 242, 248, .72); --hi: #6fe7ff; --hi2: #a5f1ff; --on: #04202a; --line: rgba(228, 242, 248, .16); --pad: clamp(20px, 5vw, 80px); --r: 999px;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--water); color: var(--foam); font-family: var(--mono); font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .6s linear; }
-img, video, canvas { display: block; max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
-::selection { background: var(--cyan); color: var(--abyss); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; color: var(--text); font: 400 15px/1.65 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, canvas { display: block; } a { color: inherit; } h1, h2, h3, p, dl, dd { margin: 0; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; border-radius: 4px; } ::selection { background: var(--hi); color: var(--on); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.035em; line-height: .95; text-wrap: balance; font-size: clamp(44px, 6.4vw, 104px); }
 
-/* ---------- top ---------- */
-.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 20px; padding: 14px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-.top.stuck { background: rgba(2, 6, 12, .78); backdrop-filter: blur(12px); border-color: var(--line); }
-.logo { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
-.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--cyan); margin: 0 .06em; box-shadow: 0 0 14px rgba(111, 231, 255, .7); }
-.logo em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: var(--mute); margin-left: 10px; }
-.top nav { margin-left: auto; margin-right: -2px; display: flex; gap: 22px; font-size: 12.5px; }
-.top nav a { text-decoration: none; color: var(--mute); }
-.top nav a:hover { color: var(--foam); }
-.get { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 999px; background: var(--cyan); color: var(--abyss); white-space: nowrap; transition: transform .2s, box-shadow .2s; }
-.get:hover { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(111, 231, 255, .2); }
+/* the sea, behind everything */
+.stage { position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: var(--ink) url(media/hero-wide.jpg) 50% 50% / cover; cursor: crosshair; }
+.stage canvas { width: 100%; height: 100%; opacity: 0; transition: opacity .32s ease-in, transform .5s cubic-bezier(.3, 0, .2, 1); }
+.live .stage canvas { opacity: 1; } .live .stage { background-image: none; } .live .stage canvas.down { opacity: 0; transform: translateY(-5%); } .live .stage canvas.up { opacity: 0; transform: translateY(5%); transition: none; }
+main, footer { position: relative; z-index: 1; pointer-events: none; }
+main a, main button, main input, main select, .facts, footer { pointer-events: auto; }
 
-/* ---------- the depth gauge ---------- */
-.gauge { position: fixed; right: clamp(10px, 2vw, 28px); top: 50%; z-index: 30; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
-.gauge .rule { width: 1px; height: 34vh; background: linear-gradient(var(--line), rgba(111, 231, 255, .5), var(--line)); position: relative; margin-right: 4px; }
-.gauge .rule i { position: absolute; right: -4px; width: 9px; height: 1px; background: var(--cyan); top: var(--g, 0%); transition: top .25s linear; box-shadow: 0 0 8px var(--cyan); }
-.gauge b { font-weight: 500; font-size: 12px; color: var(--cyan); font-variant-numeric: tabular-nums; writing-mode: horizontal-tb; }
-.gauge small { font-size: 10.5px; color: var(--mute); }
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 24px; padding: 14px var(--pad); background: linear-gradient(rgba(5, 13, 24, .8), rgba(5, 13, 24, 0)); transition: transform .35s; } .ondesk .top { transform: translateY(-100%); }
+.logo { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; }
+.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--hi); margin: 0 .06em; }
+.top nav { margin-left: auto; display: flex; gap: 24px; font-size: 13px; } .top nav a { text-decoration: none; color: var(--mute); } .top nav a:hover { color: var(--text); }
+.top .go { padding: 11px 18px; font-size: 13px; }
 
-/* ---------- hero ---------- */
-.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; background: var(--abyss); }
-.hero video, .hero .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(90% 70% at 50% 42%, rgba(2, 6, 12, .25), rgba(2, 6, 12, .78) 100%), linear-gradient(0deg, var(--water) 0%, rgba(6, 19, 37, 0) 26%); }
-#school { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; cursor: crosshair; touch-action: pan-y; }
-.hero-copy { position: absolute; left: 0; right: 0; bottom: clamp(26px, 7vh, 72px); padding: 0 var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; pointer-events: none; }
-.hero-copy > * { pointer-events: auto; }
-.hero-line { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; max-width: 24ch; text-wrap: balance; }
-.hero-line span { color: var(--cyan); }
-.hero-meta { margin-top: 12px; font-size: 12.5px; color: var(--mute); }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: flex-end; }
-.big { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 15px; padding: 16px 24px; border-radius: 999px; background: var(--cyan); color: var(--abyss); box-shadow: 0 10px 40px -10px rgba(111, 231, 255, .8); transition: transform .2s, box-shadow .2s; }
-.big:hover { transform: translateY(-2px); box-shadow: 0 14px 50px -8px rgba(111, 231, 255, 1); }
-.big s { text-decoration: none; opacity: .55; font-weight: 500; }
-.watch { display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; cursor: pointer; padding: 6px 2px; font-weight: 500; font-size: 14px; text-align: left; }
-.watch .ring { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(111, 231, 255, .55); display: grid; place-items: center; background: rgba(2, 6, 12, .4); backdrop-filter: blur(6px); position: relative; transition: background .2s; }
-.watch .ring::after { content: ""; border-left: 12px solid var(--cyan); border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 4px; }
-.watch .ring::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(111, 231, 255, .3); animation: sonar 2.6s ease-out infinite; }
-@keyframes sonar { from { transform: scale(.85); opacity: 1; } to { transform: scale(1.45); opacity: 0; } }
-.watch:hover .ring { background: rgba(111, 231, 255, .16); }
-.watch small { display: block; color: var(--mute); font-size: 11.5px; }
-.hint { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--mute); background: rgba(2, 6, 12, .5); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(6px); white-space: nowrap; transition: opacity .6s; }
-.hint.gone { opacity: 0; }
+.gauge { position: fixed; right: 20px; top: 50%; z-index: 30; transform: translateY(-50%); display: grid; justify-items: end; gap: 10px; pointer-events: none; font-size: 13px; transition: opacity .4s; } .ondesk .gauge, .onfacts .gauge { opacity: 0; }
+.gauge .rule { width: 1px; height: 32vh; background: rgba(228, 242, 248, .3); position: relative; } .gauge .rule i { position: absolute; right: -4px; width: 13px; height: 2px; background: var(--hi); top: var(--g, 0%); } .gauge b { font-weight: 500; color: var(--hi); font-variant-numeric: tabular-nums; text-shadow: 0 0 4px var(--ink); }
 
-/* ---------- the dive ---------- */
-.zone { position: relative; min-height: 112svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
-.zone video, .zone img.poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); z-index: -2; }
-.zone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 16%, rgba(6, 19, 37, 0) 70%, var(--water) 100%), linear-gradient(90deg, rgba(2, 6, 12, .55) 0%, rgba(2, 6, 12, 0) 45%); }
-.zone video { filter: brightness(1.25) saturate(1.1); }
-.zone.right::before { background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 16%, rgba(6, 19, 37, 0) 70%, var(--water) 100%), linear-gradient(270deg, rgba(2, 6, 12, .55) 0%, rgba(2, 6, 12, 0) 45%); }
-.log { padding: 0 var(--pad) clamp(70px, 14vh, 140px); max-width: 620px; }
-.zone.right .log { justify-self: end; text-align: left; }
-.at { font-size: 12.5px; color: var(--c, var(--cyan)); display: flex; gap: 12px; align-items: baseline; }
-.at b { font-weight: 500; font-variant-numeric: tabular-nums; }
-.at span { color: var(--mute); }
-.zone h2 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7vw, 108px); line-height: .9; letter-spacing: -.04em; margin: 14px 0 20px; text-wrap: balance; }
-.zone p { max-width: 52ch; color: rgba(230, 246, 255, .84); }
-.zone p + p { margin-top: 12px; }
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) clamp(28px, 6vh, 60px); background: radial-gradient(70% 62% at 6% 100%, rgba(5, 13, 24, .92), rgba(5, 13, 24, .6) 50%, rgba(5, 13, 24, 0) 78%); }
+#school { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero .lead { font-family: var(--display); font-weight: 500; font-size: clamp(23px, 2.5vw, 36px); line-height: 1.15; letter-spacing: -.02em; max-width: 22ch; margin-bottom: 24px; text-wrap: balance; }
+.tip { margin-top: 24px; font-size: 13px; max-width: 60ch; }
+.hero .lead, .hero .alt, .tip, .cap p, .when, .claim .alt, .claim .lead, .notes { color: var(--text); text-shadow: 0 0 8px var(--ink), 0 0 2px var(--ink); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.quiet { background: none; border: 0; padding: 14px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--hi); text-underline-offset: 6px; font-size: 14px; } .quiet:hover { color: var(--hi); }
 
-/* ---------- it watches your mouse ---------- */
-.mouse { padding: clamp(90px, 13vw, 180px) var(--pad); }
-.kicker { font-size: 12.5px; color: var(--cyan); margin-bottom: 16px; }
-.mouse h2, .desk h2, .surface h2 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 5.4vw, 80px); line-height: .95; letter-spacing: -.035em; max-width: 15ch; text-wrap: balance; }
-.tank { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
-.tank figure { margin: 0; position: relative; border-radius: 10px; overflow: hidden; background: var(--abyss); border: 1px solid var(--line); }
-.tank figure:first-child { grid-column: span 2; }
-.tank video, .tank img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
-.tank figure:first-child video { aspect-ratio: 21 / 9; object-position: 30% 60%; }
-.tank figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; background: linear-gradient(0deg, rgba(2, 6, 12, .9), rgba(2, 6, 12, 0)); font-size: 13px; }
-.tank figcaption b { color: var(--cyan); font-weight: 700; display: block; font-size: 14px; }
-.more { margin-top: clamp(34px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 40px; }
-.more p { color: var(--mute); font-size: 14px; }
-.more b { color: var(--foam); font-weight: 700; }
+.zone { position: relative; min-height: 190svh; } .zone .shot { display: none; }
+.cap { position: sticky; top: calc(50svh - 170px); max-width: min(480px, 36vw); margin: 0 var(--pad); padding: 14px 0; } .zone.r .cap { margin-left: auto; margin-right: clamp(80px, 8vw, 130px); max-width: min(420px, 29vw); } .zone.r h2 { font-size: clamp(40px, 5vw, 80px); }
+.when { font-size: 13px; } .when b { font-weight: 500; color: var(--hi); margin-right: 12px; font-variant-numeric: tabular-nums; } .cap h2 { margin: 12px 0 18px; text-shadow: 0 0 26px var(--ink); }
 
-/* ---------- on your desktop ---------- */
-.desk { padding: clamp(80px, 11vw, 160px) var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 100px); }
-.readout { font-size: 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(2, 6, 12, .5); overflow: hidden; }
-.readout div { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 18px; padding: 16px 20px; border-top: 1px solid var(--line); }
-.readout div:first-child { border-top: 0; }
-.readout dt { color: var(--cyan); }
-.readout dd { color: rgba(230, 246, 255, .84); }
-.how { margin-top: 26px; color: var(--mute); font-size: 14px; max-width: 54ch; }
-.nums { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 26px 44px; }
-.nums div b { display: block; font-family: var(--display); font-weight: 800; font-size: 40px; letter-spacing: -.03em; color: var(--foam); line-height: 1; }
-.nums div span { font-size: 12px; color: var(--mute); }
+/* your turn */
+.play { position: relative; min-height: 170svh; } .play .in { position: sticky; top: 0; height: 100svh; padding: 110px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.play h2 { max-width: 11ch; text-shadow: 0 0 26px var(--ink); } .play .in p { margin-top: 18px; max-width: 42ch; text-shadow: 0 0 8px var(--ink), 0 0 2px var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; } .chip { cursor: pointer; font-size: 14px; padding: 13px 18px; border-radius: 999px; background: rgba(5, 13, 24, .9); border: 1px solid var(--line); } .chip:hover { border-color: var(--hi); } .chip[aria-pressed="true"] { background: var(--text); color: var(--ink); }
 
-/* ---------- surface ---------- */
-.surface { position: relative; padding: clamp(110px, 16vw, 220px) var(--pad) clamp(80px, 10vw, 140px); text-align: center; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, var(--water) 0%, #0d3550 55%, #1b5d7a 100%); }
-.surface::before { content: ""; position: absolute; inset: -20% -10% auto; height: 70%; z-index: -1; background: repeating-linear-gradient(100deg, rgba(230, 246, 255, 0) 0 70px, rgba(230, 246, 255, .06) 70px 110px); filter: blur(8px); animation: shafts 14s linear infinite alternate; }
-@keyframes shafts { to { transform: translateX(80px); } }
-.surface h2 { margin: 0 auto; }
-.surface p.lead { margin: 22px auto 34px; max-width: 46ch; color: rgba(230, 246, 255, .86); }
-.price { font-family: var(--display); font-weight: 800; font-size: clamp(90px, 14vw, 200px); line-height: .85; letter-spacing: -.05em; color: var(--foam); text-shadow: 0 0 60px rgba(111, 231, 255, .5); margin: 26px 0 6px; }
-.surface .actions { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; align-items: center; }
-.notes { margin: 46px auto 0; max-width: 64ch; font-size: 12.5px; color: rgba(230, 246, 255, .7); text-align: left; display: grid; gap: 10px; }
-.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 12.5px; color: var(--mute); background: #1b5d7a; }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--foam); }
+.desk { position: relative; height: 100svh; min-height: 620px; margin-top: 30vh; }
+.desk .say { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 3; width: min(840px, calc(100% - 32px)); padding: 22px 26px 20px; background: rgba(5, 13, 24, .94); border-radius: 12px; pointer-events: auto; }
+.desk .say h2 { font-size: clamp(28px, 3vw, 42px); } .desk .say > p { color: var(--mute); font-size: 13.5px; margin-top: 10px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin-top: 18px; } .ctl label { display: grid; gap: 6px; font-size: 12px; color: var(--mute); }
+.ctl select { font: 400 13px/1.2 var(--mono); color: var(--text); background: var(--soot); border: 1px solid var(--line); border-radius: 8px; padding: 10px; height: 40px; } .ctl input[type=range] { width: 130px; height: 40px; margin: 0; accent-color: var(--hi); } .say .go { margin-left: auto; padding: 13px 20px; font-size: 13.5px; }
 
-/* ---------- the trailer ---------- */
-dialog.reel { width: min(1200px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--abyss); color: var(--foam); overflow: hidden; }
-dialog.reel::backdrop { background: rgba(2, 6, 12, .88); backdrop-filter: blur(6px); }
-dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.reel-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12.5px; color: var(--mute); }
-.reel-bar button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--foam); }
+.facts { background: var(--ink); padding: clamp(80px, 11vw, 160px) var(--pad); margin-top: 30vh; } .facts h2 { max-width: 13ch; }
+.facts dl { margin-top: clamp(34px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); } .facts dt { font: 500 22px/1.2 var(--display); letter-spacing: -.015em; } .facts dd { margin-top: 10px; color: var(--mute); }
+.claim { min-height: 135svh; display: grid; align-items: end; padding: 0 var(--pad) 12vh; background: radial-gradient(62% 52% at 8% 86%, rgba(5, 13, 24, .94), rgba(5, 13, 24, .7) 55%, rgba(5, 13, 24, 0) 86%), linear-gradient(var(--ink), rgba(5, 13, 24, 0) 26%); } .claim h2 { font-size: clamp(50px, 7.4vw, 124px); max-width: 10ch; text-shadow: 0 0 30px var(--ink); } .claim .lead { margin: 24px 0 28px; }
+.notes { margin-top: 30px; max-width: 74ch; font-size: 13px; display: grid; gap: 8px; } .notes b { font-weight: 500; }
+.foot { background: var(--ink); display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 13px; color: var(--mute); } .foot nav { display: flex; gap: 22px; flex-wrap: wrap; } .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
+
+body.full { overflow: hidden; } body.full .top, body.full .gauge, body.full footer, body.full main > *:not(.desk), body.full .say h2, body.full .say > p, body.full .ctl > *:not(.go) { display: none; }
+body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin: 0; z-index: 50; } body.full .desk .say { left: auto; right: 16px; bottom: 62px; transform: none; width: auto; padding: 0; background: none; opacity: .001; transition: opacity .3s; } body.full .ctl { margin: 0; } body.full.moving .desk .say, body.full .desk .say:focus-within { opacity: 1; }
+
+.nolive .zone { display: grid; align-items: center; min-height: 100svh; } .nolive .zone .shot { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .7; } .nolive .cap { position: relative; top: 0; } .nolive .play, .nolive .desk { display: none; }
 
 @media (max-width: 900px) {
-  .top nav { display: none; }
-  .get { margin-left: auto; }
-  .gauge { right: 8px; }
-  .gauge .rule { height: 22vh; }
-  .hero-copy { grid-template-columns: minmax(0, 1fr); }
-  .hero-actions { justify-content: flex-start; }
-  .zone { min-height: 96svh; }
-  .zone::before, .zone.right::before { background: linear-gradient(180deg, var(--water) 0%, rgba(6, 19, 37, 0) 18%, rgba(6, 19, 37, .2) 45%, rgba(2, 6, 12, .9) 82%, var(--water) 100%); }
-  .zone.right .log { justify-self: start; }
-  .tank { grid-template-columns: minmax(0, 1fr); }
-  .tank figure:first-child { grid-column: auto; }
-  .tank figure:first-child video { aspect-ratio: 16 / 9; }
-  .more { grid-template-columns: minmax(0, 1fr); }
-  .desk { grid-template-columns: minmax(0, 1fr); }
-  .readout div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .top nav { display: none; } .top [data-small] { margin-left: auto; } .gauge { right: 10px; } .gauge .rule { height: 20vh; }
+  .hero { background: linear-gradient(0deg, rgba(5, 13, 24, .85), rgba(5, 13, 24, 0) 55%); }
+  .cap, .zone.r .cap { top: calc(100svh - 300px); margin: 0; max-width: none; min-height: 370px; padding: 60px var(--pad) 90px; background: linear-gradient(0deg, rgba(5, 13, 24, .94), rgba(5, 13, 24, .74) 60%, rgba(5, 13, 24, 0)); } .zone.r h2, .cap h2 { font-size: 42px; }
+  .claim { background: linear-gradient(0deg, rgba(5, 13, 24, .94) 30%, rgba(5, 13, 24, .5) 52%, rgba(5, 13, 24, 0) 66%), linear-gradient(var(--ink), rgba(5, 13, 24, 0) 26%); }
+  .play .in { padding: 90px var(--pad) 30px; } .chip { padding: 12px 15px; font-size: 13.5px; } .facts dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .dk-l i:not(.sq) { display: none; } .desk .say { bottom: 60px; padding: 18px; } .ctl { gap: 10px 12px; margin-top: 12px; } .ctl .size { display: none; } .ctl label { flex: 1 1 40%; } .ctl select { width: 100%; font-size: 16px; } .say .go { margin: 4px 0 0; width: 100%; }
 }
-@media (max-width: 520px) {
-  .logo em { display: none; }
-  .hint { top: 74px; font-size: 11px; }
-  .big { padding: 15px 20px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .watch .ring::before, .surface::before { animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage canvas { transition: none; } }
 </style>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
-<header class="top" id="top">
-  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav aria-label="Code Sea">
-    <a href="#dive">The waves</a>
-    <a href="#mouse">Your mouse</a>
-    <a href="#desk">Your desktop</a>
-    <a href="../#work">All work</a>
-  </nav>
-  <a class="get" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get it · Free</a>
+<div class="stage" id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+<header class="top">
+  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI</a>
+  <nav aria-label="Code Sea"><a href="#school-dive">Dive</a><a href="#play">Feed the fish</a><a href="#desk">On your desktop</a><a href="../coderealm/">Code Realm</a></nav>
+  <div data-get="Code-Sea" data-small><a class="go" href="#get">Download</a></div>
 </header>
-
-<div class="gauge" aria-hidden="true">
-  <small>depth</small>
-  <div class="rule"><i></i></div>
-  <b id="depth">0 m</b>
-</div>
+<div class="gauge" aria-hidden="true"><div class="rule"><i></i></div><b id="depth">0 m</b></div>
 
 <main id="main">
-<section class="hero" aria-labelledby="t">
-  <img class="still" src="media/hero-wide.jpg" alt="" aria-hidden="true">
-  <video id="heroVid" muted loop playsinline autoplay preload="auto" poster="media/hero-wide.jpg" data-wide="media/hero-wide.mp4" data-tall="media/hero-tall.mp4" data-tall-poster="media/hero-tall.jpg" aria-hidden="true"></video>
+<section class="hero" id="surface" data-scene="open" data-at="9" data-hour="12" data-depth="0">
   <canvas id="school" aria-hidden="true"></canvas>
-  <h1 class="sr" id="t">Code Sea</h1>
-  <p class="hint" id="hint">Swim your cursor through the fish. Click to feed them.</p>
-  <div class="hero-copy">
-    <div>
-      <p class="hero-line">A living ocean behind your desktop icons, <span>drawn entirely in text.</span></p>
-      <p class="hero-meta">Live wallpaper for Windows 10 &amp; 11. Mac coming soon.</p>
-    </div>
-    <div class="hero-actions">
-      <button class="watch" data-reel><span class="ring" aria-hidden="true"></span><span>Watch the trailer<small>0:42 · sound on</small></span></button>
-      <a class="big" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get Code Sea <s>·</s> Free</a>
-    </div>
+  <h1 class="sr">Code Sea</h1>
+  <p class="lead" id="lead">A living ocean behind your desktop icons, drawn entirely in text.</p>
+  <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="https://braydon262.itch.io/code-sea">Download for Windows</a></div>
+  <p class="tip" id="tip">This is the real wallpaper, running. Swim through the fish, click to feed them, scroll to dive.</p>
+</section>
+
+  <section class="zone l" id="school-dive" data-scene="school" data-at="33" data-hour="12" data-depth="12" aria-labelledby="z-school">
+    <img class="shot" src="media/school.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>12 m</b>the school</p><h2 id="z-school">Hundreds pour in.</h2><p>A silver school folds and flashes like one animal. Then a great white, longer than half your screen, comes hunting through it.</p></div>
+  </section>
+  <section class="zone r" id="bloom" data-scene="bloom" data-at="34" data-hour="12" data-depth="140" aria-labelledby="z-bloom">
+    <img class="shot" src="media/bloom.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>140 m</b>jelly bloom</p><h2 id="z-bloom">The jellies rise.</h2><p>Every size, drifting up out of the dark and slowly away. Touch one and it sparks.</p></div>
+  </section>
+  <section class="zone r" id="deep" data-scene="deep" data-at="32" data-hour="23" data-depth="700" aria-labelledby="z-deep">
+    <img class="shot" src="media/deep.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>700 m</b>the deep</p><h2 id="z-deep">The light goes out.</h2><p>The plankton glows. A giant squid comes up mantle first, and something with a lantern is waiting by the reef.</p></div>
+  </section>
+  <section class="zone l" id="whale" data-scene="whale" data-at="27" data-hour="12" data-depth="40" aria-labelledby="z-whale">
+    <img class="shot" src="media/whale.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>rising</b>the whale</p><h2 id="z-whale">Then, the whale.</h2><p>It comes up through the bait ball with its mouth open, so close that it fills your screen. On your desktop it visits at the top of every hour.</p></div>
+  </section>
+
+<section class="play" id="play" data-scene="school" data-at="30" data-hour="12" data-depth="15">
+  <div class="in">
+    <div id="playcap"><h2>You are in the water.</h2><p id="how">Click and food drifts down. Sweep through the school and it bolts. Hold still when the great white is near, and it comes for you.</p></div>
+    <div class="chips"><button class="chip" type="button" data-call="feed">Feed them</button><button class="chip" type="button" data-call="shark">Send in the shark</button><button class="chip" type="button" data-call="dolphins">Call the dolphins</button><button class="chip" type="button" data-call="jellies">Raise the jellies</button><button class="chip" type="button" data-call="whale">Wake the whale</button><button class="chip" type="button" id="snd" aria-pressed="false">Sound off</button></div>
   </div>
 </section>
 
-<div id="dive">
-<section class="zone" data-depth="12" style="--pos: 62% 50%" aria-labelledby="z1">
-  <video data-src="media/school.mp4" poster="media/school.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="log">
-    <p class="at"><b>12 m</b><span>open water</span></p>
-    <h2 id="z1">Every creature is made of letters.</h2>
-    <p>Reef fish, a sea turtle, a manta ray gliding past, a hammerhead cruising by. Each one is a 3D model sampled into thousands of points and drawn, every frame, as text.</p>
-    <p>Then hundreds of fish pour in and flow in figure eights, flashing silver as they turn, while a great white two thirds of the screen long hunts through them.</p>
-  </div>
-</section>
-
-<section class="zone right" data-depth="140" style="--pos: 40% 60%; --c: var(--violet)" aria-labelledby="z2">
-  <video data-src="media/bloom.mp4" poster="media/bloom.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="log">
-    <p class="at"><b>140 m</b><span>jelly bloom</span></p>
-    <h2 id="z2">Then the jellies rise.</h2>
-    <p>Jellyfish of every size drift up out of the deep and swim slowly away. Brush one with the cursor and it sparks.</p>
-  </div>
-</section>
-
-<section class="zone" data-depth="700" style="--pos: 30% 60%; --c: var(--coral)" aria-labelledby="z3">
-  <video data-src="media/deep.mp4" poster="media/deep.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="log">
-    <p class="at"><b>700 m</b><span>the deep</span></p>
-    <h2 id="z3">The light goes out.</h2>
-    <p>The plankton starts to glow, a giant squid rises mantle first and hangs there on rippling fins, and an anglerfish dangles its lure.</p>
-  </div>
-</section>
-
-<section class="zone right" data-depth="30" style="--pos: 55% 50%; --c: var(--foam)" aria-labelledby="z4">
-  <video data-src="media/whale.mp4" poster="media/whale.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="log">
-    <p class="at"><b>rising</b><span>the whale</span></p>
-    <h2 id="z4">At the top of every hour, the whale.</h2>
-    <p>The school packs into a bait ball. A ring of bubbles rises round it. Then a humpback comes up from below, opens its jaw, gulps through the ball and surges up and away past the glass, so close it fills your screen.</p>
-  </div>
-</section>
-</div>
-
-<section class="mouse" id="mouse" data-depth="20" aria-labelledby="m">
-  <p class="kicker">it watches your mouse</p>
-  <h2 id="m">Your cursor is part of the sea.</h2>
-  <div class="tank">
-    <figure>
-      <video data-src="media/feed.mp4" poster="media/feed.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <figcaption><b>Feed them</b>Rest the cursor over open water and food drifts down. The fish come over to eat.</figcaption>
-    </figure>
-    <figure>
-      <video data-src="media/scatter.mp4" poster="media/scatter.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <figcaption><b>Scatter them</b>Move through a school and they bolt, then re-form.</figcaption>
-    </figure>
-    <figure>
-      <video data-src="media/lunge.mp4" poster="media/lunge.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <figcaption><b>Meet the regulars</b>An ocean sunfish drifts by while the whale comes up from below.</figcaption>
-    </figure>
-  </div>
-  <div class="more">
-    <p><b>Get hunted.</b> Hold still near the great white and it stalks the cursor and lunges, jaws open.</p>
-    <p><b>Get scanned.</b> The hammerhead sweeps over a resting cursor, sensing it with little sparks.</p>
-    <p><b>Hear a song.</b> Rest it by the whale's eye and it sings, the song spreading through the water in rings.</p>
-  </div>
-</section>
-
-<section class="desk" id="desk" data-depth="8" aria-labelledby="d">
-  <div>
-    <p class="kicker">made to live on your desktop</p>
-    <h2 id="d">It stays out of your way.</h2>
-    <p class="how">Nothing is drawn with lines or shapes. Each frame is a grid of characters, uploaded as one small texture and drawn in a single pass through a font atlas.</p>
-    <div class="nums">
-      <div><b>240 × 77</b><span>characters on a 1080p screen</span></div>
-      <div><b>6 min</b><span>to turn through all five waves</span></div>
-      <div><b>Free</b><span>on itch.io, no payment</span></div>
+<section class="desk" id="desk" data-scene="open" data-at="20" data-hour="live" data-depth="8">
+  <div class="say">
+    <h2>It swims around your icons.</h2>
+    <p>Drag one to the sand and the reef makes room for it. Drop one in the open and the fish steer clear.</p>
+    <div class="ctl">
+      <label>Wave<select id="c-world"></select></label>
+      <label>Time<select id="c-hour"><option value="live">My clock</option><option value="7">Morning</option><option value="12" selected>Noon</option><option value="18.4">Dusk</option><option value="23">Night</option></select></label>
+      <label class="size">Letters<input id="c-size" type="range" min="9" max="24" step="1" value="13"></label>
+      <button class="go" id="c-full" type="button">Fill my screen</button>
     </div>
   </div>
-  <dl class="readout">
-    <div><dt>every monitor</dt><dd>Each screen gets its own sea, started from a different seed, so no two are twins.</dd></div>
-    <div><dt>while you work</dt><dd>It pauses itself when a window covers the desktop, and slows down on battery.</dd></div>
-    <div><dt>your icons</dt><dd>They sit in a gentle current, and nothing ever swims brighter than their labels.</dd></div>
-    <div><dt>the clock</dt><dd>The light follows the real time of day, warm at sunrise and moonlit at night.</dd></div>
-    <div><dt>you direct</dt><dd>A small button on the desktop switches any animal on or off, skips ahead, feeds the fish or jumps to any scene.</dd></div>
+</section>
+
+<section class="facts" id="facts" data-depth="4">
+  <h2>It stays out of your way.</h2>
+  <dl>
+    <div><dt>While you work</dt><dd>It stops when a window covers the desktop, and slows down on battery.</dd></div>
+    <div><dt>Every screen</dt><dd>Each monitor gets its own sea, started from its own seed, so no two are the same.</dd></div>
+    <div><dt>Your clock</dt><dd>Bright at noon, warm at the ends of the day, moonlit at night.</dd></div>
+    <div><dt>Your icons</dt><dd>It sits behind them, never takes a click, and never swims brighter than their names.</dd></div>
+    <div><dt>Your cast</dt><dd>Switch any animal on or off, skip to a wave, or ask for a surprise.</dd></div>
+    <div><dt>Its own sound</dt><dd>A low hum, bubbles and whale song, made by code. Off until you ask for it.</dd></div>
   </dl>
 </section>
 
-<section class="surface" id="surface" data-depth="0" aria-labelledby="s">
-  <p class="kicker">back to the surface</p>
-  <h2 id="s">Put the sea behind your icons.</h2>
-  <p class="price">Free</p>
-  <p class="lead">One download for Windows 10 and 11. Free on itch.io: no account, no payment.</p>
-  <div class="actions">
-    <a class="big" href="https://braydon262.itch.io/code-sea" data-link="codeseaBuy">Get Code Sea <s>·</s> Free</a>
-    <button class="watch" data-reel><span class="ring" aria-hidden="true"></span><span>Watch the trailer<small>0:42 · sound on</small></span></button>
-  </div>
-  <div class="notes">
-    <p>Windows 10 or 11. A Mac version is coming soon.</p>
-    <p>Code Sea is an independent app without a paid code signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.</p>
+<section class="claim" id="get" data-scene="bloom" data-at="38" data-hour="12" data-depth="0">
+  <div>
+    <h2>Put the sea behind your icons.</h2>
+    <p class="lead">Free. No account and no payment: unzip it and open it.</p>
+    <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="https://braydon262.itch.io/code-sea">Download for Windows</a></div>
+    <div class="notes">
+      <p><b>Windows 10 or 11.</b> The first time, Windows may say it protected your PC, because the app has no paid Windows certificate. Click More info, then Run anyway.</p>
+      <p data-mac><b>Mac.</b> In final testing: macOS 11 or later, Apple silicon and Intel.</p>
+    </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
-  <nav aria-label="Footer" style="display:flex;gap:22px;flex-wrap:wrap">
-    <a href="../#work">All work</a>
-    <a href="../coderealm/">Code Realm</a>
-    <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-  </nav>
-</footer>
+<footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../coderealm/">Code Realm</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
-<dialog class="reel" id="reel" aria-label="Code Sea trailer">
-  <video src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none"></video>
-  <div class="reel-bar"><span>Code Sea, recorded from the real app</span><button class="reel-x">close</button></div>
-</dialog>
+<script type="module">
+import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=230';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage'), small = innerWidth < 700;
+downloads(); if (TOUCH) $('#tip').textContent = 'This is the real wallpaper, running. Tap to feed the fish, scroll to dive.'; if (TOUCH) $('#how').textContent = 'Tap and food drifts down. Drag a finger through the school and it bolts. The buttons call in the big ones.';
+const free = (e) => !e.target.closest('a, button, select, input, label, .facts, .say, .foot');
 
-<script src="../js/works.js"></script>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* buy links come from js/works.js, like the rest of the site */
-  const L = (window.AZOKI && AZOKI.links) || {};
-  $$('[data-link]').forEach((a) => { if (L[a.dataset.link]) a.href = L[a.dataset.link]; });
-
-  /* the header darkens once you leave the hero */
-  const top = $('#top');
-  addEventListener('scroll', () => top.classList.toggle('stuck', scrollY > 40), { passive: true });
-
-  /* the hero loop: wide on a wide screen, tall on a phone */
-  const hv = $('#heroVid'), tall = matchMedia('(max-aspect-ratio: 4/5)');
-  const pickHero = () => {
-    const src = tall.matches ? hv.dataset.tall : hv.dataset.wide;
-    if (tall.matches) { hv.poster = hv.dataset.tallPoster; $('.hero .still').src = hv.dataset.tallPoster; }
-    if (hv.getAttribute('src') !== src) { hv.src = src; if (!reduce) hv.play().catch(() => {}); }
-  };
-  pickHero(); tall.addEventListener('change', pickHero);
-  if (matchMedia('(hover: none)').matches) $('#hint').textContent = 'Drag through the fish. Tap to feed them.';
-  if (reduce) hv.removeAttribute('autoplay');
-
-  /* clips load when they come near and only play while on screen */
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
-    else v.pause();
-  }), { rootMargin: '200px 0px' });
-  $$('video[data-src]').forEach((v) => io.observe(v));
-
-  /* the depth gauge and the water colour follow how deep you have scrolled */
-  const stops = [[$('.hero'), 0], ...$$('[data-depth]').map((s) => [s, +s.dataset.depth])];
-  const water = (d) => { const k = Math.min(1, Math.log10(1 + d) / Math.log10(701)); const mix = (a, b) => Math.round(a + (b - a) * k);
-    return `rgb(${mix(9, 2)}, ${mix(34, 6)}, ${mix(56, 12)})`; };
-  const out = $('#depth'), mark = $('.gauge .rule i');
-  let shown = -1;
-  const depthNow = () => {
-    const mid = scrollY + innerHeight * 0.5; let d = 0;
-    for (let i = 0; i < stops.length; i++) {
-      const [el, dep] = stops[i], next = stops[i + 1];
-      const y0 = el.offsetTop + el.offsetHeight * 0.5;
-      if (!next) { if (mid >= y0) d = dep; break; }
-      const y1 = next[0].offsetTop + next[0].offsetHeight * 0.5;
-      if (mid < y0) { d = i === 0 ? 0 : dep; break; }
-      if (mid < y1) { const k = (mid - y0) / (y1 - y0); d = dep + (next[1] - dep) * (k * k * (3 - 2 * k)); break; }
-    }
-    const r = Math.round(d);
-    if (r !== shown) { shown = r; out.textContent = r + ' m'; mark.style.setProperty('--g', Math.min(100, Math.log10(1 + d) / Math.log10(701) * 100) + '%'); document.body.style.backgroundColor = water(d); document.documentElement.style.setProperty('--water', water(d)); }
-  };
-  addEventListener('scroll', depthNow, { passive: true }); addEventListener('resize', depthNow); depthNow();
-
-  /* the trailer */
-  const reel = $('#reel'), rv = $('video', reel);
-  $$('[data-reel]').forEach((b) => b.addEventListener('click', () => { reel.showModal(); rv.currentTime = 0; rv.muted = false; rv.play().catch(() => {}); }));
-  reel.addEventListener('close', () => rv.pause());
-  reel.addEventListener('click', (e) => { if (e.target === reel) reel.close(); });
-  $('.reel-x', reel).addEventListener('click', () => reel.close());
-
-  /* ---------- the title, spelled by a school of fish ----------
-     Each fish is one character. They swim to the cells of the words CODE SEA, bolt from the
-     cursor, and break away to eat when you drop food. */
+/* the title, spelled by a school of fish: each is one character. They bolt from the cursor and break away to eat */
+const title = (() => {
   const cv = $('#school'), cx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, fish = [], food = [], bubbles = [], cell = 12, fs = 16;
   const ptr = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: 0, on: false };
@@ -435,9 +225,9 @@ dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
     if (reduce) fish.forEach((f) => { f.x = f.tx; f.y = f.ty; f.vx = f.vy = 0; });
   }
   function drop(x, y) { for (let i = 0; i < 7; i++) food.push({ x: x + (Math.random() - 0.5) * 40, y: y + (Math.random() - 0.5) * 16, vy: 12 + Math.random() * 18, life: 9 }); }
-  cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; ptr.vx = x - ptr.x; ptr.vy = y - ptr.y; ptr.x = x; ptr.y = y; ptr.on = true; ptr.t = performance.now(); if (Math.random() < 0.12) bubbles.push({ x, y, vy: -30 - Math.random() * 30, life: 2.2 }); $('#hint').classList.add('gone'); });
-  cv.addEventListener('pointerleave', () => { ptr.on = false; ptr.x = ptr.y = -1e4; });
-  cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); $('#hint').classList.add('gone'); });
+  addEventListener('pointermove', (e) => { if (!running) return; const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; ptr.vx = x - ptr.x; ptr.vy = y - ptr.y; ptr.x = x; ptr.y = y; ptr.on = true; ptr.t = performance.now(); if (Math.random() < 0.12) bubbles.push({ x, y, vy: -30 - Math.random() * 30, life: 2.2 }); });
+  document.documentElement.addEventListener('pointerleave', () => { ptr.on = false; ptr.x = ptr.y = -1e4; });
+  addEventListener('pointerdown', (e) => { if (!running || !free(e)) return; const r = cv.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top); });
   let last = performance.now(), running = true;
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -462,7 +252,7 @@ dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
       f.vx += ax * dt; f.vy += ay * dt; f.x += f.vx * dt; f.y += f.vy * dt;
     }
     cx.font = `700 ${fs}px "JetBrains Mono", monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-    cx.shadowColor = 'rgba(111, 231, 255, .55)'; cx.shadowBlur = 8;
+    cx.shadowColor = '#050d18'; cx.shadowBlur = 6;
     for (const f of fish) {
       const sp = Math.hypot(f.vx, f.vy), home = Math.hypot(f.tx - f.x, f.ty - f.y) < cell * 0.8;
       // settled fish are the letters; moving ones turn into fish shapes pointing where they swim
@@ -481,9 +271,44 @@ dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
   const start = () => { layout(); if (reduce) { running = false; tick(performance.now()); } else requestAnimationFrame(tick); };
   (document.fonts && document.fonts.load ? document.fonts.load('800 40px "JetBrains Mono"') : Promise.resolve()).then(start, start);
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
-  /* stop drawing the fish while the hero is off screen */
-  new IntersectionObserver(([e]) => { if (reduce) return; if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } else if (!e.isIntersecting) running = false; }).observe($('.hero'));
+
+  return { see(on) { if (reduce) return; if (on && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } else if (!on) running = false; } };
 })();
+
+/* the depth gauge */
+const secs = $$('[data-scene]'), depths = $$('[data-depth]').map((s) => [s, +s.dataset.depth]), rule = $('.gauge i'), out = $('#depth');
+const gauge = () => { const mid = innerHeight * .5, at = depths.map(([s, d]) => { const r = s.getBoundingClientRect(); return [r.top + r.height / 2, d]; }); let d = at[0][1]; for (let i = 0; i < at.length; i++) { const [y, dep] = at[i], n = at[i + 1]; if (y > mid) break; if (!n) { d = dep; break; } const k = Math.min(1, Math.max(0, (mid - y) / (n[0] - y))); d = dep + (n[1] - dep) * k * k * (3 - 2 * k); } out.textContent = Math.round(d) + ' m'; rule.style.setProperty('--g', Math.min(100, Math.log10(1 + d) / Math.log10(701) * 100) + '%'); };
+
+const LET = small ? 10 : 13, cv = $('#cv'), L = await open('sea', cv, { box: stage, letters: LET, scene: 'open', at: 8, hour: 12 });
+if (!L) { B.classList.add('nolive'); addEventListener('scroll', gauge, { passive: true }); gauge(); }
+else {
+  B.classList.add('live'); follow(L, stage); L.onlost = () => { B.classList.remove('live'); B.classList.add('nolive'); };
+  const pick = { scene: 'open', hour: 12, letters: LET }; $('#c-world').innerHTML = L.scenes.map((s) => `<option value="${s.id}">${s.title}</option>`).join(''); $('#c-size').value = LET;
+  const desk = new Desk($('#desk'), L), facts = $('#facts'); let now = null, tm = 0, calm = 0, lay = 0;
+  const rect = (n, x = 0) => { const r = n.getBoundingClientRect(); return { x: Math.round(r.left - x), y: Math.round(r.top), w: Math.round(r.width + x), h: Math.round(r.height) }; };
+  // the words are part of the sea: the fish swim round them and the water stays dim behind them
+  const words = () => { if (!now || now.id === 'desk') return; const n = now.querySelector('.cap') || now.querySelector('#playcap'); L.icons(n && !small ? [rect(n)] : now.id === 'surface' && !small ? [rect($('#lead'))] : []); };
+  const swim = (id, at, h, down) => { cv.classList.add('down'); clearTimeout(tm); tm = setTimeout(() => { L.hour(h); L.hourNow = h ?? L.clock(); L.S.setIcons([]); L.ik = ''; if (now.id === 'desk') L.icons(desk.rects()); else words(); L.scene(id, at); cv.classList.add('up'); cv.classList.remove('down'); void cv.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => cv.classList.remove('up'))); }, reduce ? 0 : 330); };
+  const enter = (s) => {
+    if (now === s) return; const first = !now; now = s; const d = s.id === 'desk'; const l = d ? pick.letters : LET; if (L.letters !== l) L.letters = l; B.classList.toggle('ondesk', d); desk.on = false; desk.show(d);
+    if (first && s.id === 'surface') { words(); return; } swim(d ? pick.scene : s.dataset.scene, d ? (pick.scene === 'open' ? 20 : undefined) : +s.dataset.at, d ? pick.hour : +s.dataset.hour);
+  };
+  const look = () => {
+    gauge(); if (B.classList.contains('full')) return; const mid = innerHeight * .55; let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < mid) cur = s; enter(cur);
+    const f = facts.getBoundingClientRect(); L.see(f.top > 0 || f.bottom < innerHeight); B.classList.toggle('onfacts', f.top < innerHeight * .5 && f.bottom > innerHeight * .5); title.see($('#surface').getBoundingClientRect().bottom > 0);
+    clearTimeout(lay); lay = setTimeout(words, 160);
+  };
+  let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; look(); }); } }, { passive: true }); addEventListener('resize', look); look();
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) L.point(e.clientX, e.clientY); B.classList.add('moving'); clearTimeout(calm); calm = setTimeout(() => B.classList.remove('moving'), 2200); });
+  document.documentElement.addEventListener('pointerleave', () => L.leave()); addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && setTimeout(() => L.leave(), 1200));
+  addEventListener('click', (e) => { if (free(e)) L.poke(e.clientX, e.clientY); });
+  $$('[data-call]').forEach((b) => b.addEventListener('click', () => { const w = b.dataset.call; if (w === 'feed') L.S.feed(); else if (w === 'whale') swim('whale', 25, 12); else if (w === 'jellies') swim('bloom', 28, 12); else { if (w === 'shark' && L.id !== 'school') swim('school', 21, 12); L.call(w); } }));
+  $('#snd').addEventListener('click', (e) => { const on = !L.loud; L.hear(on); e.target.setAttribute('aria-pressed', on); e.target.textContent = on ? 'Sound on' : 'Sound off'; });
+  const on = (id, f) => $(id).addEventListener('input', (e) => f(e.target));
+  on('#c-world', (t) => { pick.scene = t.value; swim(t.value, undefined, pick.hour); }); on('#c-hour', (t) => { pick.hour = t.value === 'live' ? null : +t.value; L.hour(pick.hour); }); on('#c-size', (t) => { pick.letters = +t.value; L.size1(pick.letters); desk.tell(); });
+  fullscreen([$('#c-full')], (f) => { $('#c-full').textContent = f ? 'Back to the page' : 'Fill my screen'; L.roam = f; enter($('#desk')); L.see(true); setTimeout(() => desk.place(true), 350); if (!f) setTimeout(look, 80); });
+  window.__live = L;
+}
 </script>
 </body>
 </html>

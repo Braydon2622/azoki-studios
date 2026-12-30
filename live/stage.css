@@ -1,0 +1,19 @@
+/* The mock desktop, the download buttons and the framed demo. Colours come from each page: --hi (accent), --on (text on it), --ink, --text, --mute, --line */
+.go { display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer; text-decoration: none; font: 500 15px/1.2 var(--mono); padding: 16px 24px; border-radius: var(--r, 4px); background: var(--hi); color: var(--on); transition: background .2s; }
+.go:hover { background: var(--hi2); }
+.alt { max-width: 48ch; font-size: 13px; color: var(--mute); margin-top: 12px; }
+.alt a { color: var(--text); text-underline-offset: 3px; }
+.dk { position: absolute; inset: 0; display: flex; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.dk[data-os="win"] { flex-direction: column-reverse; }
+.dk-bar { flex: none; display: flex; align-items: center; gap: 16px; padding: 0 14px; font-size: 13px; color: #fff; background: rgba(10, 12, 16, .62); }
+.dk[data-os="mac"] .dk-bar { height: 28px; } .dk[data-os="win"] .dk-bar { height: 46px; }
+.dk-l { display: flex; gap: 16px; margin-right: auto; } .dk-l i { font-style: normal; opacity: .85; } .dk-l b { font-weight: 600; }
+.dk[data-os="win"] .dk-l { gap: 10px; } .dk-l .sq { width: 22px; height: 22px; border-radius: 4px; background: rgba(255, 255, 255, .22); } .dk-l b.sq { background: var(--hi); }
+.dk time { font-variant-numeric: tabular-nums; white-space: pre; }
+.dk-os { background: none; border: 0; color: inherit; opacity: .8; font: inherit; font-size: 12px; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; } .dk-os:hover { opacity: 1; }
+.dk-field { position: relative; flex: 1; min-height: 0; }
+.dk-i { position: absolute; left: 0; top: 0; width: 80px; padding: 6px 2px 5px; display: grid; justify-items: center; gap: 5px; background: none; border: 1px solid transparent; border-radius: 6px; color: #fff; font: 500 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 2; }
+.dk-i svg { width: 52px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); } .dk-i span { text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+.dk-i:hover, .dk-i.held { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .22); } .dk-i.held { cursor: grabbing; }
+.demo-cv { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s; z-index: 1; }
+[data-azoki] { touch-action: pan-y; cursor: crosshair; } [data-azoki] > img { opacity: 1 !important; }

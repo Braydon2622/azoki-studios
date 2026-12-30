@@ -1,355 +1,283 @@
 <!doctype html>
 <!-- Code Realm landing page. Hand-made: tools/build.js leaves this file alone (landing: true in js/works.js).
-     The live scene at the top is an original preview written for this page (realm.js); it shares no
-     code with the app. The pictures in "Ten realms" are screenshots of the app itself. -->
+     The picture behind the page is the real wallpaper, running live (../live/realm.js, a compiled build). Scrolling drives it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code Realm: cinematic paintings drawn in code, alive on your desktop | Azoki Studios</title>
-<meta name="description" content="Code Realm is a live wallpaper of ten cinematic paintings, each one redrawn in thousands of coloured letters and brought to life behind your desktop icons. Knights, a dragon, a white stag, a pirate broadside. Free for Windows.">
+<title>Code Realm: ten living paintings for your desktop, drawn in letters | Azoki Studios</title>
+<meta name="description" content="Code Realm is a free live wallpaper for your desktop: ten cinematic paintings, each drawn live in thousands of coloured letters behind your desktop icons. Try the real thing right on this page.">
 <link rel="canonical" href="https://azokistudios.com/coderealm/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/coderealm/">
-<meta property="og:title" content="Code Realm: cinematic paintings drawn in code, alive on your desktop">
-<meta property="og:description" content="Ten scenes, each a painting redrawn in thousands of coloured letters. Banners ripple, fires flicker, storms roll in, and the light follows your clock.">
+<meta property="og:title" content="Code Realm: ten living paintings for your desktop, drawn in letters">
+<meta property="og:description" content="Knights, a dragon, a white stag, a pirate broadside. The real wallpaper runs live on this page. Free for your desktop.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-coderealm.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Realm","description":"A live wallpaper of ten cinematic paintings, each redrawn in thousands of coloured letters and brought to life behind your desktop icons.","url":"https://azokistudios.com/coderealm/","image":"https://azokistudios.com/assets/share-coderealm.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"1","priceCurrency":"USD","url":"https://braydon262.itch.io/code-realm"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Code Realm","description":"A live wallpaper of ten cinematic paintings, each drawn live in thousands of coloured letters behind your desktop icons.","url":"https://azokistudios.com/coderealm/","image":"https://azokistudios.com/assets/share-coderealm.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"}}</script>
 <meta name="theme-color" content="#0c0a08">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="../live/stage.js?v=230">
+<link rel="stylesheet" href="../live/stage.css?v=230">
 <style>
-:root {
-  --ink: #0c0a08;
-  --soot: #16120d;
-  --vellum: #efe3c8;
-  --gold: #f0b25a;
-  --ember: #e0603a;
-  --mute: rgba(239, 227, 200, .64);
-  --line: rgba(240, 178, 90, .22);
-  --pad: clamp(18px, 4.5vw, 72px);
-  --fell: "IM Fell English", Georgia, "Times New Roman", serif;
-  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-}
+:root { --ink: #0c0a08; --soot: #14110d; --text: #efe3c8; --mute: rgba(239, 227, 200, .72); --hi: #f0b25a; --hi2: #f7c57d; --on: #1a1108; --line: rgba(239, 227, 200, .16); --pad: clamp(20px, 5vw, 80px); --r: 3px;
+  --fell: "IM Fell English", Georgia, "Times New Roman", serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ink); color: var(--vellum); font-family: var(--mono); font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-img, video, canvas { display: block; max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
-::selection { background: var(--gold); color: var(--ink); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; color: var(--text); font: 400 15px/1.65 var(--mono); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, canvas { display: block; } a { color: inherit; } h1, h2, h3, p, dl, dd { margin: 0; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; border-radius: 3px; } ::selection { background: var(--hi); color: var(--on); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2 { font-family: var(--fell); font-weight: 400; letter-spacing: -.015em; line-height: .92; text-wrap: balance; }
+h2 { font-size: clamp(46px, 6.6vw, 108px); }
 
-/* ---------- top ---------- */
-.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 22px; padding: 14px var(--pad); transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-.top.stuck { background: rgba(12, 10, 8, .84); backdrop-filter: blur(10px); border-color: var(--line); }
-.logo { font-family: system-ui, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
-.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--gold); margin: 0 .06em; box-shadow: 0 0 14px rgba(240, 178, 90, .6); }
-.logo em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: var(--mute); margin-left: 10px; }
-.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 12.5px; }
-.top nav a { text-decoration: none; color: var(--mute); }
-.top nav a:hover { color: var(--vellum); }
-.get { display: inline-flex; align-items: center; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 16px; border-radius: 3px; background: var(--gold); color: var(--ink); white-space: nowrap; }
-.get:hover { background: #ffc677; }
+/* the wallpaper, behind everything */
+.stage { position: fixed; inset: 0 0 auto 0; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: var(--ink) url(../assets/coderealm-vigil.jpg) 70% 50% / cover; cursor: none; }
+.stage canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 1s; transform-origin: 50% 50%; }
+.live .stage canvas { opacity: 1; } .live .stage { background-image: none; }
+main, footer { position: relative; z-index: 1; pointer-events: none; }
+main a, main button, main input, main select, .panel, .plate, .facts, footer { pointer-events: auto; }
 
-/* ---------- the live realm ---------- */
-.hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: var(--ink); display: flex; flex-direction: column; justify-content: flex-end; }
-#realm, .hero .fallback { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-.hero .fallback { object-fit: cover; }
-#realm { cursor: none; touch-action: pan-y; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(70% 60% at 18% 88%, rgba(12, 10, 8, .82), rgba(12, 10, 8, 0) 70%), linear-gradient(0deg, rgba(12, 10, 8, .9) 0%, rgba(12, 10, 8, .35) 26%, rgba(12, 10, 8, 0) 50%), linear-gradient(180deg, rgba(12, 10, 8, .7) 0%, rgba(12, 10, 8, 0) 16%); }
-.title { padding: 0 var(--pad) clamp(22px, 4vh, 40px); pointer-events: none; }
-.title h1 { font-family: var(--fell); font-weight: 400; font-size: clamp(64px, 11vw, 176px); line-height: .82; letter-spacing: -.02em; text-shadow: 0 6px 40px rgba(0, 0, 0, .6); }
-.title h1 i { color: var(--gold); }
-.title p { margin-top: 16px; max-width: 54ch; font-size: 14.5px; color: rgba(239, 227, 200, .92); text-shadow: 0 1px 2px #000, 0 2px 14px rgba(0, 0, 0, .9); }
-input[type=range] { accent-color: var(--gold); }
-.deck { padding: 16px var(--pad) 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; border-top: 1px solid var(--line); background: rgba(12, 10, 8, .55); backdrop-filter: blur(10px); }
-.ctas { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
-.buy { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 14px; padding: 14px 22px; border-radius: 3px; background: var(--gold); color: var(--ink); box-shadow: 0 10px 34px -12px rgba(240, 178, 90, .9); transition: transform .2s; }
-.buy:hover { transform: translateY(-2px); background: #ffc677; }
-.watch { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 4px 0; cursor: pointer; font-size: 13.5px; }
-.watch .seal { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(240, 178, 90, .6); background: rgba(12, 10, 8, .4); transition: background .2s; }
-.watch .seal::after { content: ""; border-left: 11px solid var(--gold); border-top: 6.5px solid transparent; border-bottom: 6.5px solid transparent; margin-left: 3px; }
-.watch:hover .seal { background: rgba(240, 178, 90, .18); }
-.controls { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; font-size: 12px; color: var(--mute); }
-.ctl { display: flex; align-items: center; gap: 10px; }
-.realm-pick { display: flex; align-items: center; gap: 2px; border: 1px solid var(--line); border-radius: 3px; }
-.realm-pick button { background: none; border: 0; cursor: pointer; padding: 8px 10px; color: var(--vellum); }
-.realm-pick button:hover { color: var(--gold); }
-.realm-pick output { min-width: 15ch; text-align: center; font-family: var(--fell); font-size: 17px; color: var(--vellum); }
-.hours { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
-.hours button, .toggle { background: none; border: 0; cursor: pointer; padding: 8px 11px; color: var(--mute); font-size: 12px; }
-.hours button + button { border-left: 1px solid var(--line); }
-.hours button[aria-pressed="true"] { background: rgba(240, 178, 90, .18); color: var(--vellum); }
-.toggle { border: 1px solid var(--line); border-radius: 3px; }
-.toggle[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-.tip { position: absolute; top: 80px; right: var(--pad); font-size: 12px; color: var(--mute); background: rgba(12, 10, 8, .5); border: 1px solid var(--line); padding: 7px 13px; border-radius: 3px; backdrop-filter: blur(6px); transition: opacity .6s; max-width: calc(100% - 2 * var(--pad)); }
-.tip.gone { opacity: 0; }
+.top { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 24px; padding: 14px var(--pad); background: linear-gradient(rgba(12, 10, 8, .8), rgba(12, 10, 8, 0)); }
+.logo { font-family: system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; text-decoration: none; display: inline-flex; align-items: center; }
+.logo .o { width: .74em; height: .74em; border-radius: 50%; border: .17em solid var(--hi); margin: 0 .06em; }
+.top nav { margin-left: auto; display: flex; gap: 24px; font-size: 13px; } .top nav a { text-decoration: none; color: var(--mute); } .top nav a:hover { color: var(--text); }
+.top .go { padding: 11px 16px; font-size: 13px; }
 
-/* ---------- ten realms ---------- */
-.realms { padding: clamp(90px, 12vw, 170px) 0 clamp(60px, 8vw, 110px); }
-.head { padding: 0 var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
-.head h2, .moves h2, .how h2, .claim h2 { font-family: var(--fell); font-weight: 400; font-size: clamp(46px, 6.4vw, 104px); line-height: .9; letter-spacing: -.015em; }
-.head h2 i, .moves h2 i, .claim h2 i { color: var(--gold); }
-.head p { max-width: 46ch; color: var(--mute); }
-.strip { scroll-padding-inline: var(--pad); margin-top: clamp(30px, 4vw, 54px); display: flex; gap: 18px; overflow-x: auto; padding: 0 var(--pad) 20px; scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; }
-.card { flex: 0 0 min(78vw, 560px); scroll-snap-align: start; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
-.card figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--soot); }
-.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.card:hover img { transform: scale(1.04); }
-.card .go { position: absolute; right: 12px; bottom: 12px; font-size: 11.5px; padding: 6px 10px; border-radius: 3px; background: rgba(12, 10, 8, .72); color: var(--gold); opacity: 0; transition: opacity .25s; }
-.card:hover .go, .card:focus-visible .go { opacity: 1; }
-.card h3 { margin-top: 14px; font-family: var(--fell); font-weight: 400; font-size: 28px; line-height: 1.1; }
-.card p { color: var(--mute); font-size: 13.5px; margin-top: 4px; }
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 120px var(--pad) clamp(30px, 6vh, 64px); background: linear-gradient(0deg, rgba(12, 10, 8, .92), rgba(12, 10, 8, .5) 34%, rgba(12, 10, 8, 0) 60%); }
+.hero h1 { font-size: clamp(74px, 10.8vw, 184px); line-height: .8; margin-left: -.04em; text-shadow: 0 4px 30px rgba(12, 10, 8, .5); }
+.hero .lead { margin: 24px 0 28px; max-width: 46ch; font-size: 16px; text-shadow: 0 1px 10px var(--ink), 0 0 2px var(--ink); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.quiet { background: none; border: 0; padding: 14px 0; cursor: pointer; color: var(--text); text-decoration: underline; text-decoration-color: var(--hi); text-underline-offset: 6px; font-size: 14px; } .quiet:hover { color: var(--hi); }
+.tip { margin-top: 26px; font-size: 13px; }
+.hero .alt, .tip, .claim .alt, .claim .lead, .when, .cap p { color: var(--text); text-shadow: 0 1px 8px var(--ink), 0 0 2px var(--ink); }
 
-/* ---------- everything moves ---------- */
-.moves { padding: clamp(80px, 11vw, 150px) var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 6vw, 100px); }
-.moves dl { display: grid; gap: 0; border-top: 1px solid var(--line); }
-.moves dl div { display: grid; grid-template-columns: 15ch minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.moves dt { font-family: var(--fell); font-size: 22px; line-height: 1.2; color: var(--gold); }
-.moves dd { color: rgba(239, 227, 200, .84); }
+/* one night, ten paintings */
+.realm { position: relative; min-height: 150svh; }
+.realm .shot { display: none; }
+.cap { position: sticky; top: calc(100svh - 330px); max-width: 560px; margin: 0 var(--pad); padding: 26px 30px 26px 0; }
+.realm::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(12, 10, 8, .72), rgba(12, 10, 8, .3) 34%, rgba(12, 10, 8, 0) 56%); -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.realm.r::before { transform: scaleX(-1); } .realm.r .cap { margin-left: auto; padding: 26px 0 26px 30px; }
+.realm.hi .cap { top: 15svh; margin-bottom: 40svh; }
+.when { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; } .when b { font: 400 22px/1 var(--fell); color: var(--hi); margin-right: 14px; }
+.cap h2 { margin: 10px 0 16px; text-shadow: 0 2px 24px rgba(12, 10, 8, .6); } .cap p:last-child { max-width: 40ch; }
+.rail { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 30; display: grid; gap: 2px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.rail.on { opacity: 1; pointer-events: auto; } .rail a { font: 400 15px/1 var(--fell); text-decoration: none; color: var(--mute); padding: 7px 10px; text-align: right; } .rail a:hover { color: var(--text); } .rail a[aria-current] { color: var(--hi); }
 
-/* ---------- how it becomes letters ---------- */
-.how { padding: clamp(80px, 11vw, 150px) var(--pad); background: var(--soot); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
-.lens { position: relative; border-radius: 3px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; aspect-ratio: 16 / 9; background: var(--ink); }
-.lens img { width: 100%; height: 100%; object-fit: cover; }
-.lens .glass { position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 6px rgba(12, 10, 8, .5), 0 20px 50px rgba(0, 0, 0, .6); background-repeat: no-repeat; pointer-events: none; opacity: 0; transition: opacity .2s; transform: translate(-50%, -50%); }
-.lens:hover .glass, .lens.on .glass { opacity: 1; }
-.how p { color: rgba(239, 227, 200, .84); margin-top: 18px; max-width: 52ch; }
-.how p.small { font-size: 13px; color: var(--mute); }
+/* look closer */
+.closer { height: 420vh; position: relative; }
+.pin { position: sticky; top: 0; height: 100svh; }
+.pin > div { position: absolute; transition: opacity .35s; }
+.pin .a { left: var(--pad); bottom: 12vh; } .pin .a h2 { font-size: clamp(60px, 9vw, 150px); text-shadow: 0 2px 30px rgba(12, 10, 8, .8); }
+.plate { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 40px)); padding: 34px 38px 36px; background: var(--ink); border-radius: 3px; opacity: 0; pointer-events: none; }
+.plate h2 { font-size: clamp(38px, 4.6vw, 62px); } .plate p { margin-top: 16px; color: var(--mute); } .plate b { color: var(--hi); font-weight: 500; font-variant-numeric: tabular-nums; }
+.closer .plate.on { opacity: 1; pointer-events: auto; } .pin .a.off { opacity: 0; }
 
-/* ---------- claim ---------- */
-.claim { position: relative; text-align: center; padding: clamp(110px, 15vw, 210px) var(--pad) clamp(80px, 10vw, 130px); overflow: hidden; isolation: isolate; }
-.claim::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(../assets/coderealm-vigil.jpg) center / cover; opacity: .28; }
-.claim::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 70% at 50% 50%, rgba(12, 10, 8, .2), var(--ink) 92%); }
-.claim .price { font-family: var(--mono); font-weight: 700; letter-spacing: -.06em; font-size: clamp(90px, 13vw, 190px); line-height: .9; color: var(--gold); margin: 26px 0 12px; text-shadow: 0 0 60px rgba(240, 178, 90, .35); }
-.claim p.lead { max-width: 48ch; margin: 0 auto 30px; color: rgba(239, 227, 200, .86); }
-.claim .ctas { justify-content: center; }
-.notes { margin: 44px auto 0; max-width: 64ch; font-size: 12.5px; color: var(--mute); text-align: left; display: grid; gap: 10px; }
-.foot { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 12.5px; color: var(--mute); border-top: 1px solid var(--line); }
-.foot a { text-decoration: none; }
-.foot a:hover { color: var(--vellum); }
+/* on your desktop */
+.desk { position: relative; height: 100svh; min-height: 620px; margin-top: 40vh; }
+.desk .say { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 3; width: min(880px, calc(100% - 32px)); padding: 22px 26px 20px; background: rgba(12, 10, 8, .93); border-radius: 4px; pointer-events: auto; }
+.desk .say h2 { font-size: clamp(30px, 3.2vw, 46px); } .desk .say > p { color: var(--mute); font-size: 13.5px; margin-top: 8px; }
+.ctl { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; margin-top: 18px; }
+.ctl label, .ctl .f { display: grid; gap: 6px; font-size: 12px; color: var(--mute); } .ctl select { font: 400 13px/1.2 var(--mono); color: var(--text); background: var(--soot); border: 1px solid var(--line); border-radius: 3px; padding: 10px 10px; height: 40px; }
+.ctl input[type=range] { width: 130px; height: 40px; margin: 0; accent-color: var(--hi); } .ctl .check { display: flex; align-items: center; gap: 8px; height: 40px; } .ctl .check input { accent-color: var(--hi); width: 17px; height: 17px; }
+.say .go { margin-left: auto; padding: 13px 18px; font-size: 13.5px; }
 
-dialog.reel { width: min(1200px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--ink); color: var(--vellum); overflow: hidden; }
-dialog.reel::backdrop { background: rgba(12, 10, 8, .9); backdrop-filter: blur(6px); }
-dialog.reel video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
-.reel-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12.5px; color: var(--mute); }
-.reel-bar button { background: none; border: 1px solid var(--line); border-radius: 3px; padding: 6px 14px; cursor: pointer; color: var(--vellum); }
+.facts { background: var(--ink); padding: clamp(80px, 11vw, 160px) var(--pad); margin-top: 30vh; }
+.facts dl { margin-top: clamp(34px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 80px); } .facts dt { font: 400 28px/1.1 var(--fell); } .facts dd { margin-top: 10px; color: var(--mute); }
+.facts .made { margin-top: clamp(50px, 6vw, 80px); padding-top: 26px; border-top: 1px solid var(--line); max-width: 78ch; color: var(--mute); font-size: 13.5px; }
 
-@media (max-width: 1100px) { .controls { margin-left: 0; width: 100%; } }
+.claim { min-height: 135svh; display: grid; align-items: end; padding: 0 var(--pad) 12vh; background: linear-gradient(var(--ink), rgba(12, 10, 8, 0) 26%, rgba(12, 10, 8, 0) 40%, rgba(12, 10, 8, .55) 72%, rgba(12, 10, 8, .92)); }
+.claim h2 { font-size: clamp(56px, 7.6vw, 124px); max-width: 11ch; } .claim .lead { margin: 22px 0 28px; }
+.notes { margin-top: 30px; max-width: 74ch; font-size: 13px; text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink); display: grid; gap: 8px; } .notes b { font-weight: 500; color: var(--text); }
+.foot { background: var(--ink); display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; padding: 26px var(--pad) 34px; font-size: 13px; color: var(--mute); } .foot nav { display: flex; gap: 22px; flex-wrap: wrap; } .foot a { text-decoration: none; } .foot a:hover { color: var(--text); }
+
+/* only the wallpaper and the desktop */
+.top { transition: transform .35s; } .ondesk .top { transform: translateY(-100%); }
+body.full { overflow: hidden; } body.full .top, body.full .rail, body.full footer, body.full main > *:not(.desk), body.full .say h2, body.full .say > p, body.full .ctl > *:not(.go) { display: none; }
+body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin: 0; z-index: 50; } body.full .desk .say { left: auto; right: 16px; bottom: 62px; transform: none; width: auto; padding: 0; background: none; opacity: .001; transition: opacity .3s; } body.full .ctl { margin: 0; } body.full.moving .desk .say, body.full .desk .say:focus-within { opacity: 1; }
+
+/* a browser that can't draw it: each painting's picture stands in */
+.nolive .stage { background-position: 70% 50%; } .nolive .realm { display: grid; align-items: end; min-height: 100svh; } .nolive .realm .shot { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .nolive .realm::before { z-index: 1; } .nolive .cap { position: relative; top: 0; z-index: 2; } .nolive .closer, .nolive .ctl > *:not(.go) { display: none; } .nolive .desk .ctl .go { display: none; }
+
 @media (max-width: 900px) {
-  .top nav { display: none; }
-  .get { margin-left: auto; }
-  .hero::after { background: linear-gradient(0deg, rgba(12, 10, 8, .96) 0%, rgba(12, 10, 8, .8) 45%, rgba(12, 10, 8, 0) 72%), linear-gradient(180deg, rgba(12, 10, 8, .6) 0%, rgba(12, 10, 8, 0) 14%); }
-  .title p { font-size: 13.5px; }
-  .deck { gap: 14px; }
-  .ctas { width: 100%; }
-  .buy { flex: 1 1 auto; justify-content: center; }
-  .controls { gap: 10px; }
-  .size-ctl { display: none; }
-  .moves, .how { grid-template-columns: minmax(0, 1fr); }
-  .moves dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .tip { top: 72px; left: var(--pad); right: var(--pad); text-align: center; }
+  .top nav { display: none; } .top [data-small] { margin-left: auto; } .rail { display: none; }
+  .hero { background: linear-gradient(0deg, rgba(12, 10, 8, .94), rgba(12, 10, 8, .62) 40%, rgba(12, 10, 8, 0) 66%); } .hero h1 { font-size: 25vw; }
+  .realm::before, .realm.r::before { background: linear-gradient(0deg, rgba(12, 10, 8, .2), rgba(12, 10, 8, .1)); }
+  .cap, .realm.r .cap, .realm.hi .cap { top: calc(100svh - 270px); margin: 0; max-width: none; margin-bottom: 0; padding: 60px var(--pad) 90px; min-height: 340px; background: linear-gradient(0deg, rgba(12, 10, 8, .92), rgba(12, 10, 8, .7) 60%, rgba(12, 10, 8, 0)); }
+  .facts dl { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .desk .say { bottom: 60px; padding: 18px; } .dk-l i:not(.sq) { display: none; } .ctl { gap: 10px 12px; margin-top: 12px; } .ctl .size, .ctl .check { display: none; } .ctl label { flex: 1 1 40%; } .ctl label:first-child { flex-basis: 100%; } .ctl select { width: 100%; font-size: 16px; } .say .go { margin: 4px 0 0; width: 100%; }
 }
-@media (max-width: 420px) { .realm-pick output { min-width: 12ch; font-size: 15px; } .hours button { padding: 8px 8px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .closer { height: 250vh; } }
 </style>
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
-<header class="top" id="top">
-  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav aria-label="Code Realm">
-    <a href="#realms">Ten realms</a>
-    <a href="#moves">Everything moves</a>
-    <a href="#how">How it is drawn</a>
-    <a href="../#work">All work</a>
-  </nav>
-  <a class="get" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get it · Free</a>
+<div class="stage" id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
+<header class="top">
+  <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI</a>
+  <nav aria-label="Code Realm"><a href="#caravan-road">The paintings</a><a href="#desk">On your desktop</a><a href="../codesea/">Code Sea</a></nav>
+  <div data-get="Code-Realm" data-small><a class="go" href="#get">Download</a></div>
 </header>
+<nav class="rail" id="rail" aria-label="The ten paintings">
+    <a href="#vigil" data-r="vigil" aria-label="The Vigil">I</a>
+    <a href="#caravan-road" data-r="caravan-road" aria-label="The Caravan Road">II</a>
+    <a href="#wanderer" data-r="wanderer" aria-label="The Wanderer">III</a>
+    <a href="#lantern-road" data-r="lantern-road" aria-label="The Lantern Road">IV</a>
+    <a href="#last-watch" data-r="last-watch" aria-label="The Last Watch">V</a>
+    <a href="#high-pass" data-r="high-pass" aria-label="The High Pass">VI</a>
+    <a href="#white-stag" data-r="white-stag" aria-label="The White Stag">VII</a>
+    <a href="#broadside" data-r="broadside" aria-label="The Broadside">VIII</a>
+    <a href="#last-stand" data-r="last-stand" aria-label="The Last Stand">IX</a>
+    <a href="#landfall" data-r="landfall" aria-label="The Landfall">X</a>
+</nav>
 
 <main id="main">
-<section class="hero" aria-labelledby="t">
-  <img class="fallback" id="fallback" src="../assets/coderealm-vigil.jpg" alt="" aria-hidden="true">
-  <canvas id="realm" aria-label="A live preview of Code Realm. The current scene is drawn in coloured letters." role="img"></canvas>
-  <p class="tip" id="tip">Move your cursor to carry a lantern. Click for a gust of wind.</p>
-  <div class="title">
-    <h1 id="t">Code <i>Realm</i></h1>
-    <p>Ten cinematic paintings, each redrawn in thousands of coloured letters and brought to life behind your desktop icons.</p>
+<section class="hero" id="vigil" data-scene="vigil" data-hour="16.9" data-weather="clear">
+  <h1>Code Realm</h1>
+  <p class="lead">Ten paintings that move, drawn live in thousands of coloured letters behind your desktop icons.</p>
+  <div class="row">
+    <div data-get="Code-Realm" data-mb="5,5"><a class="go" href="https://braydon262.itch.io/code-realm">Download for Windows</a></div>
   </div>
-  <div class="deck">
-    <div class="ctas">
-      <a class="buy" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get Code Realm · Free</a>
-      <button class="watch" data-reel><span class="seal" aria-hidden="true"></span>Watch the trailer</button>
-    </div>
-    <div class="controls" aria-label="Try the scene">
-      <div class="realm-pick">
-        <button id="prev" aria-label="Previous realm">&lsaquo;</button>
-        <output id="name" aria-live="polite">The Vigil</output>
-        <button id="next" aria-label="Next realm">&rsaquo;</button>
-      </div>
-      <div class="hours" role="group" aria-label="Time of day">
-        <button data-h="6.2">dawn</button><button data-h="12" aria-pressed="true">noon</button><button data-h="18">dusk</button><button data-h="23">night</button>
-      </div>
-      <button class="toggle" id="storm" aria-pressed="false">storm</button>
-      <div class="ctl size-ctl"><label for="size">letters</label><input id="size" type="range" min="7" max="16" step="1" value="10"></div>
+  <p class="tip" id="tip">This is the real wallpaper, running. Move to carry a lantern, click for a gust of wind.</p>
+</section>
+
+  <article class="realm l" id="caravan-road" data-scene="caravan-road" data-hour="18.0" data-weather="clear" aria-labelledby="t-caravan-road">
+    <img class="shot" src="../assets/coderealm-caravan-road.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>II</b>6:00 pm</p><h2 id="t-caravan-road">The Caravan Road</h2><p>A desert rider crests the last dune above the city, an hour before the light goes.</p></div>
+  </article>
+  <article class="realm l" id="wanderer" data-scene="wanderer" data-hour="18.9" data-weather="clear" aria-labelledby="t-wanderer">
+    <img class="shot" src="../assets/coderealm-wanderer.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>III</b>6:54 pm</p><h2 id="t-wanderer">The Wanderer</h2><p>A samurai stops in golden rice under a red maple. Every stalk leans with the wind.</p></div>
+  </article>
+  <article class="realm l" id="lantern-road" data-scene="lantern-road" data-hour="19.7" data-weather="rain" aria-labelledby="t-lantern-road">
+    <img class="shot" src="../assets/coderealm-lantern-road.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>IV</b>7:42 pm</p><h2 id="t-lantern-road">The Lantern Road</h2><p>A hooded traveller, a wet street, and lamps that flicker one by one.</p></div>
+  </article>
+  <article class="realm l" id="last-watch" data-scene="last-watch" data-hour="20.9" data-weather="cloudy" aria-labelledby="t-last-watch">
+    <img class="shot" src="../assets/coderealm-last-watch.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>V</b>8:54 pm</p><h2 id="t-last-watch">The Last Watch</h2><p>An archer alone on the battlements. The fires below are not friendly.</p></div>
+  </article>
+  <article class="realm l" id="high-pass" data-scene="high-pass" data-hour="23.6" data-weather="storm" aria-labelledby="t-high-pass">
+    <img class="shot" src="../assets/coderealm-high-pass.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>VI</b>11:36 pm</p><h2 id="t-high-pass">The High Pass</h2><p>A mounted knight in a blizzard, facing a dragon. The lightning is not on a loop.</p></div>
+  </article>
+  <article class="realm r hi" id="white-stag" data-scene="white-stag" data-hour="1.5" data-weather="clear" aria-labelledby="t-white-stag">
+    <img class="shot" src="../assets/coderealm-white-stag.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>VII</b>1:30 am</p><h2 id="t-white-stag">The White Stag</h2><p>It steps out by the falls, and the whole forest is lit by it.</p></div>
+  </article>
+  <article class="realm r" id="broadside" data-scene="broadside" data-hour="4" data-weather="storm" aria-labelledby="t-broadside">
+    <img class="shot" src="../assets/coderealm-broadside.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>VIII</b>4:00 am</p><h2 id="t-broadside">The Broadside</h2><p>A captain gives the word, and the sea turns to fire.</p></div>
+  </article>
+  <article class="realm l" id="last-stand" data-scene="last-stand" data-hour="6.9" data-weather="cloudy" aria-labelledby="t-last-stand">
+    <img class="shot" src="../assets/coderealm-last-stand.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>IX</b>6:54 am</p><h2 id="t-last-stand">The Last Stand</h2><p>First light. The field is lost and won, and one banner is still standing.</p></div>
+  </article>
+  <article class="realm l" id="landfall" data-scene="landfall" data-hour="10" data-weather="clear" aria-labelledby="t-landfall">
+    <img class="shot" src="../assets/coderealm-landfall.jpg" alt="" loading="lazy">
+    <div class="cap"><p class="when"><b>X</b>10:00 am</p><h2 id="t-landfall">The Landfall</h2><p>Morning. A Viking chieftain watches the longships come up the fjord.</p></div>
+  </article>
+
+<section class="closer" id="closer" data-scene="white-stag" data-hour="1.5" data-weather="clear">
+  <div class="pin">
+    <div class="a" id="ca"><h2>Look closer.</h2></div>
+    <div class="plate" id="cb"><h2>It was type all along.</h2><p>Your screen is showing <b id="count">thousands of</b> letters, drawn again 30 times a second. Each one is picked because its own shape fits that spot: a slash along an edge, a full stop in the dark, an @ where the light is.</p></div>
+  </div>
+</section>
+
+<section class="desk" id="desk" data-scene="wanderer" data-hour="live" data-weather="clear">
+  <div class="say">
+    <h2>It lives behind your icons.</h2>
+    <p>Drag them. Change the painting, the hour and the weather. The app has all of this and more.</p>
+    <div class="ctl">
+      <label>Painting<select id="c-world"></select></label>
+      <label>Time<select id="c-hour"><option value="live">My clock</option><option value="6.2">Dawn</option><option value="12">Noon</option><option value="17" selected>Golden hour</option><option value="19.2">Dusk</option><option value="23.5">Night</option></select></label>
+      <label>Weather<select id="c-sky"><option value="clear">Clear</option><option value="cloudy">Cloud</option><option value="rain">Rain or snow</option><option value="storm">Storm</option></select></label>
+      <label class="size">Letters<input id="c-size" type="range" min="7" max="22" step="1" value="10"></label>
+      <label class="check"><input id="c-fig" type="checkbox" checked>People</label>
+      <button class="go" id="c-full" type="button">Fill my screen</button>
     </div>
   </div>
 </section>
 
-<section class="realms" id="realms" aria-labelledby="r">
-  <div class="head">
-    <h2 id="r">Ten <i>realms.</i></h2>
-    <p>These are screenshots of the app on a desktop. Pick one to bring it to life at the top of the page.</p>
-  </div>
-  <div class="strip" id="strip"></div>
-</section>
-
-<section class="moves" id="moves" aria-labelledby="mv">
-  <div>
-    <h2 id="mv">Everything <i>moves.</i></h2>
-  </div>
+<section class="facts" id="facts">
+  <h2>Quiet when you need it to be.</h2>
   <dl>
-    <div><dt>The scene</dt><dd>Figures breathe, turn and shift their weight. Banners, cloaks and sails ripple. Fires flicker, cannons fire, lightning strikes, waterfalls run, clouds drift and ships ride the swell.</dd></div>
-    <div><dt>Your day</dt><dd>The light changes with the real clock, from dawn to noon to dusk to night, or you pick the hour yourself. Now and then a storm rolls in.</dd></div>
-    <div><dt>Your desktop</dt><dd>It sits behind your icons and never takes your clicks, and it pauses whenever a maximised or full screen window covers the desktop.</dd></div>
-    <div><dt>Your say</dt><dd>A small button on the desktop, or the tray icon: scene, time of day, weather, how much everything moves, letter size, mirror, pause, start with Windows.</dd></div>
+    <div><dt>While you work</dt><dd>It stops drawing when a window covers the desktop, and slows down on battery.</dd></div>
+    <div><dt>Your clock</dt><dd>Dawn, noon, dusk and night come when yours do. Or pick one hour and keep it.</dd></div>
+    <div><dt>Every screen</dt><dd>It fills each monitor you have, and keeps up when you plug one in.</dd></div>
+    <div><dt>Your icons</dt><dd>It sits behind them, never takes a click, and dims a little so their names stay easy to read.</dd></div>
+    <div><dt>Your say</dt><dd>Painting, hour, weather, movement, letter size, mirrored or not, with people or without.</dd></div>
+    <div><dt>Keep a moment</dt><dd>Save what you see as a full size picture or a short video.</dd></div>
   </dl>
+  <p class="made">The ten paintings were made with AI assistance for this project. What is sky, cloth, water or flame in each one was traced by hand, and the movement, light, weather and letters are all code.</p>
 </section>
 
-<section class="how" id="how" aria-labelledby="hw">
-  <div class="lens" id="lens">
-    <img src="../assets/coderealm-high-pass.jpg" alt="Code Realm, The High Pass: a mounted knight in a blizzard facing a dragon, drawn in coloured letters" loading="lazy">
-    <span class="glass" aria-hidden="true"></span>
-  </div>
+<section class="claim" id="get" data-scene="vigil" data-hour="18.7" data-weather="clear">
   <div>
-    <h2 id="hw">Look closer.</h2>
-    <p>Each scene starts as a painting, made with AI assistance for this project. It is drawn into a small picture with six points for every letter on screen, bent on the way by the scene's tracing so skies slide, grass leans and cloth ripples.</p>
-    <p>Then each letter cell looks at its six points and picks the character whose own shape matches them best, so an edge through a cell becomes a slash, an underscore or a bar rather than a grey blob.</p>
-    <p class="small">Hold the cursor over the picture to see the letters. On a phone, touch and drag.</p>
-  </div>
-</section>
-
-<section class="claim" id="claim" aria-labelledby="c">
-  <h2 id="c">Claim your <i>realm.</i></h2>
-  <p class="price">Free</p>
-  <p class="lead">Ten scenes for Windows 10 and 11. One download, no installer: unzip and double click.</p>
-  <div class="ctas">
-    <a class="buy" href="https://braydon262.itch.io/code-realm" data-link="coderealmBuy">Get Code Realm · Free</a>
-    <button class="watch" data-reel><span class="seal" aria-hidden="true"></span>Watch the trailer</button>
-  </div>
-  <div class="notes">
-    <p>Code Realm is an independent app without a paid code signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.</p>
+    <h2>Claim your realm.</h2>
+    <p class="lead">Free. No account and no payment: unzip it and open it.</p>
+    <div data-get="Code-Realm" data-mb="5,5"><a class="go" href="https://braydon262.itch.io/code-realm">Download for Windows</a></div>
+    <div class="notes">
+      <p><b>Windows 10 or 11.</b> The first time, Windows may say it protected your PC, because the app has no paid Windows certificate. Click More info, then Run anyway.</p>
+      <p data-mac><b>Mac.</b> In final testing: macOS 11 or later, Apple silicon and Intel.</p>
+    </div>
   </div>
 </section>
 </main>
 
-<footer class="foot">
-  <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
-  <nav aria-label="Footer" style="display:flex;gap:22px;flex-wrap:wrap">
-    <a href="../#work">All work</a>
-    <a href="../codesea/">Code Sea</a>
-    <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-  </nav>
-</footer>
+<footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../codesea/">Code Sea</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
-<dialog class="reel" id="reel" aria-label="Code Realm trailer">
-  <video src="media/trailer.mp4" poster="media/trailer.jpg" controls playsinline preload="none"></video>
-  <div class="reel-bar"><span>The ten scenes of Code Realm</span><button class="reel-x">close</button></div>
-</dialog>
-
-<script src="../js/works.js"></script>
-<script src="scenes.js"></script>
-<script src="realm.js"></script>
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const L = (window.AZOKI && AZOKI.links) || {};
-  $$('[data-link]').forEach((a) => { if (L[a.dataset.link]) a.href = L[a.dataset.link]; });
-  const top = $('#top');
-  addEventListener('scroll', () => top.classList.toggle('stuck', scrollY > 40), { passive: true });
-
-  /* the trailer */
-  const reel = $('#reel'), rv = $('video', reel);
-  $$('[data-reel]').forEach((b) => b.addEventListener('click', () => { reel.showModal(); rv.currentTime = 0; rv.muted = false; rv.play().catch(() => {}); }));
-  reel.addEventListener('close', () => rv.pause());
-  reel.addEventListener('click', (e) => { if (e.target === reel) reel.close(); });
-  $('.reel-x', reel).addEventListener('click', () => reel.close());
-
-  /* the ten realms strip */
-  const ids = Object.keys(REALMS), strip = $('#strip');
-  ids.forEach((id) => {
-    const s = REALMS[id], b = document.createElement('button');
-    b.className = 'card'; b.dataset.id = id;
-    b.innerHTML = `<figure><img src="${s.shot}" alt="" loading="lazy"><span class="go">bring it to life</span></figure><h3>${s.title}</h3><p>${s.line}</p>`;
-    b.setAttribute('aria-label', `${s.title}: ${s.line} Show it live at the top of the page.`);
-    strip.appendChild(b);
-  });
-
-  /* the loupe over a real screenshot */
-  const lens = $('#lens'), glass = $('.glass', lens), limg = $('img', lens);
-  const move = (x, y) => { const r = lens.getBoundingClientRect(), k = 4.5, px = x - r.left, py = y - r.top;
-    glass.style.left = px + 'px'; glass.style.top = py + 'px';
-    glass.style.backgroundImage = `url(${limg.currentSrc || limg.src})`; glass.style.backgroundSize = `${r.width * k}px ${r.height * k}px`;
-    glass.style.backgroundPosition = `${-(px * k - 115)}px ${-(py * k - 115)}px`; };
-  lens.addEventListener('pointermove', (e) => move(e.clientX, e.clientY));
-  lens.addEventListener('pointerdown', (e) => { lens.classList.add('on'); move(e.clientX, e.clientY); });
-  addEventListener('pointerup', () => lens.classList.remove('on'));
-
-  /* ---------- the live scene ---------- */
-  const cv = $('#realm');
-  let R = null, current = 'vigil', running = true, last = performance.now();
-  try {
-    const small = innerWidth < 700;
-    R = new Realm(cv, { scenes: REALMS, cell: small ? 8 : 10 });
-    $('#size').value = small ? 8 : 10;
-  } catch (e) { cv.remove(); return; }       // no WebGL: the screenshot stays
-  const show = (id, instant) => {
-    current = id; $('#name').value = REALMS[id].title; $('#name').textContent = REALMS[id].title;
-    R.scene(id, instant).then(() => { $('#fallback').style.visibility = 'hidden'; });
+<script type="module">
+import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=230';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage'), small = innerWidth < 700;
+downloads(); if (TOUCH) $('#tip').textContent = 'This is the real wallpaper, running. Tap it for a gust of wind.';
+const secs = $$('[data-scene]'), order = ['vigil', ...$$('.realm').map((r) => r.id)], LET = small ? 7 : 10;
+const L = await open('realm', $('#cv'), { box: stage, letters: LET, scene: location.hash.length > 1 && order.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'vigil', hour: 16.9 });
+if (!L) { B.classList.add('nolive'); $$('.desk .dk').forEach((d) => d.remove()); }
+else {
+  B.classList.add('live'); follow(L, stage); L.onlost = () => { B.classList.remove('live'); B.classList.add('nolive'); };
+  /* what the desktop part is set to */
+  const pick = { scene: 'wanderer', hour: 17, weather: 'clear', letters: LET, figure: true };
+  $('#c-world').innerHTML = L.scenes.map((s) => `<option value="${s.id}">${s.title}</option>`).join(''); $('#c-world').value = pick.scene; $('#c-size').value = LET;
+  const desk = new Desk($('#desk'), L), rail = $('#rail'), marks = $$('#rail a'), closer = $('#closer'), ca = $('#ca'), cb = $('#cb');
+  let now = null, calm = 0;
+  const enter = (s) => {
+    if (now === s) return; now = s; const d = s.id === 'desk';
+    L.scene(d ? pick.scene : s.dataset.scene); L.hour(d ? pick.hour : +s.dataset.hour); L.weather(d ? pick.weather : s.dataset.weather); L.figure(d ? pick.figure : true); if (L.letters !== (d ? pick.letters : LET)) L.size1(d ? pick.letters : LET);
+    if (s.id !== 'closer') L.zoom(1, [.5, .5]);
+    const i = secs.indexOf(s), n = [secs[i - 1], secs[i + 1]].filter(Boolean).map((x) => (x.id === 'desk' ? pick.scene : x.dataset.scene)); L.near(n); setTimeout(() => now === s && L.tidy(n), 3000);
+    rail.classList.toggle('on', order.includes(s.id)); marks.forEach((a) => (a.dataset.r === s.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    desk.show(d); B.classList.toggle('ondesk', d);
   };
-  show(current, true);
-  const step = (d) => show(ids[(ids.indexOf(current) + d + ids.length) % ids.length]);
-  $('#prev').addEventListener('click', () => step(-1));
-  $('#next').addEventListener('click', () => step(1));
-  strip.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (!c) return; show(c.dataset.id); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-  $$('.hours button').forEach((b) => b.addEventListener('click', () => {
-    $$('.hours button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    hourTarget = +b.dataset.h;
-  }));
-  $('#storm').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); R.storm(on); });
-  $('#size').addEventListener('input', (e) => R.size(+e.target.value));
-  // the hour glides rather than jumps
-  let hour = 12, hourTarget = 12;
-  const tip = $('#tip');
-  if (matchMedia('(hover: none)').matches) tip.textContent = 'Touch to carry a lantern. Tap for a gust of wind.';
-  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  cv.addEventListener('pointermove', (e) => { const [x, y] = pos(e); R.pointer(x, y, true); });
-  cv.addEventListener('pointerleave', () => R.pointer(.5, .5, false));
-  cv.addEventListener('pointerdown', (e) => { const [x, y] = pos(e); R.pointer(x, y, true); R.gust(x, y); tip.classList.add('gone'); });
-  cv.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') R.pointer(.5, .5, false); });
-  setTimeout(() => tip.classList.add('gone'), 9000);
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => R.resize(), 150); });
-  function tick(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    hour += (hourTarget - hour) * Math.min(1, dt * 2.2); R.hour(hour);
-    R.frame(dt);
-    if (running && !reduce) requestAnimationFrame(tick);
-  }
-  if (reduce) { R.tFixed = 4; const draw = () => R.frame(0); setInterval(draw, 400); }
-  else requestAnimationFrame(tick);
-  new IntersectionObserver(([e]) => { if (reduce) return; if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } else if (!e.isIntersecting) running = false; }).observe($('.hero'));
-})();
+  const ease = (x) => x * x * (3 - 2 * x), clamp = (x) => Math.min(1, Math.max(0, x));
+  const look = () => {
+    if (B.classList.contains('full')) return; const mid = innerHeight * .55; let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < mid) cur = s;
+    enter(cur); L.see($('#facts').getBoundingClientRect().top > 0 || $('#facts').getBoundingClientRect().bottom < innerHeight);
+    const r = closer.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight));
+    if (cur === closer) { const k = ease(clamp((p - .06) / .42)) * (1 - ease(clamp((p - .68) / .3))); L.zoom(Math.exp(k * Math.log(small ? 8 : 8.5)), [.38, .3]); ca.classList.toggle('off', p > .1); cb.classList.toggle('on', p > .46 && p < .72); }
+  };
+  let q = false; addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; look(); }); } }, { passive: true }); addEventListener('resize', look); look();
+  const count = () => { $('#count').textContent = Math.round(L.pw / (LET * .58) * L.ph / LET).toLocaleString('en-US'); }; count(); L.onsize = count;
+  /* the lantern and the wind */
+  const free = (e) => !e.target.closest('a, button, select, input, label, .plate, .facts, .say, .foot');
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) L.point(e.clientX, e.clientY); B.classList.add('moving'); clearTimeout(calm); calm = setTimeout(() => B.classList.remove('moving'), 2200); });
+  document.documentElement.addEventListener('pointerleave', () => L.leave()); addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && setTimeout(() => L.leave(), 1200));
+  addEventListener('click', (e) => { if (free(e)) { L.point(e.clientX, e.clientY); L.poke(e.clientX, e.clientY); } });
+  /* the controls */
+  const on = (id, f) => $(id).addEventListener('input', (e) => f(e.target));
+  on('#c-world', (t) => { pick.scene = t.value; L.scene(t.value); }); on('#c-hour', (t) => { pick.hour = t.value === 'live' ? null : +t.value; L.hour(pick.hour); }); on('#c-sky', (t) => { pick.weather = t.value; L.weather(t.value); });
+  on('#c-size', (t) => { pick.letters = +t.value; L.size1(pick.letters); desk.tell(); }); on('#c-fig', (t) => { pick.figure = t.checked; L.figure(t.checked); });
+  fullscreen([$('#c-full')], (f) => { $('#c-full').textContent = f ? 'Back to the page' : 'Fill my screen'; enter($('#desk')); L.see(true); setTimeout(() => desk.place(true), 350); if (!f) setTimeout(look, 80); });
+  window.__live = L;
+}
 </script>
 </body>
 </html>

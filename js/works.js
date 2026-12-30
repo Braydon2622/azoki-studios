@@ -5,8 +5,8 @@ window.AZOKI = {
   links: {
     wintervilleBuy: 'https://braydon262.itch.io/winterville',   // free download
     hyalineGet: 'https://braydon262.itch.io/hyaline',   // free download
-    codeseaBuy: 'https://braydon262.itch.io/code-sea',
-    coderealmBuy: 'https://braydon262.itch.io/code-realm',
+    codeseaBuy: 'https://azokistudios.com/codesea/#get',
+    coderealmBuy: 'https://azokistudios.com/coderealm/#get',
     reefBuy: 'https://braydon262.itch.io/desktop-reef',
     codedlens: 'https://codedlens.com',
     gremletsPlay: 'https://braydonhartai.com/gremlets/',
@@ -22,8 +22,8 @@ window.AZOKI = {
       title: 'Code Sea',
       kind: 'Live wallpaper',
       tagline: 'A living ocean behind your desktop icons, drawn entirely in text.',
-      status: 'Released', version: '1.0.0',
-      platform: 'Windows 10 & 11 · macOS coming soon',
+      status: 'Released', version: '1.0.0', /*v*/
+      platform: 'Windows 10 & 11 · macOS next',
       price: 'Free',
       accent: '#6fe7ff',
       cover: 'assets/codesea-whale-rise-day.jpg',
@@ -32,7 +32,7 @@ window.AZOKI = {
         ['240 × 77', 'characters on a 1080p screen, redrawn every frame'],
         ['6 min', 'for the sea to turn through all five waves'],
         ['25', 'automated tests the sea has to pass'],
-        ['Free', 'on itch.io, no payment']
+        ['Free', 'no account, no payment']
       ],
       groups: [
         { h: 'The sea comes in waves', items: [
@@ -74,7 +74,7 @@ window.AZOKI = {
         ['assets/codesea-dawn.jpg', 'Dawn']
       ],
       notes: [
-        'Windows 10 or 11. macOS 11 or later is coming soon.',
+        'Windows 10 or 11. A Mac version is in final testing.',
         'Code Sea is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
       cta: { label: 'Get Code Sea free', link: 'codeseaBuy' }
@@ -85,8 +85,8 @@ window.AZOKI = {
       title: 'Code Realm',
       kind: 'Live wallpaper',
       tagline: 'A live wallpaper of cinematic paintings, drawn entirely in code.',
-      status: 'Released', version: '1.0.0',
-      platform: 'Windows 10 & 11',
+      status: 'Released', version: '1.0.0', /*v*/
+      platform: 'Windows 10 & 11 · macOS next',
       price: 'Free',
       accent: '#f0b25a',
       cover: 'assets/coderealm-vigil.jpg',
@@ -95,7 +95,7 @@ window.AZOKI = {
         ['10', 'scenes, from a knight\'s vigil to a pirate broadside'],
         ['6', 'points of paint each letter is matched against'],
         ['30', 'frames a second'],
-        ['Free', 'on itch.io, no payment']
+        ['Free', 'no account, no payment']
       ],
       groups: [
         { h: 'Ten scenes', items: [
@@ -131,7 +131,7 @@ window.AZOKI = {
         ['assets/coderealm-broadside.jpg', 'The Broadside']
       ],
       notes: [
-        'Windows 10 or 11. One download, no installer: unzip and double-click.',
+        'Windows 10 or 11. A Mac version is in final testing. No installer: unzip it and open it.',
         'Code Realm is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
       cta: { label: 'Get Code Realm free', link: 'coderealmBuy' }

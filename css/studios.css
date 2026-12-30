@@ -303,3 +303,15 @@ section { padding: clamp(80px, 12vw, 170px) var(--pad); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* ---------- Code Realm and Code Sea, live ---------- */
+.duo { --hi: #f0b25a; --hi2: #f7c57d; --on: #1a1108; --r: 3px; position: relative; margin: clamp(30px, 5vw, 60px) calc(var(--pad) * -1) clamp(70px, 10vw, 140px); min-height: min(100svh, 1000px); display: flex; align-items: flex-end; overflow: hidden; background: #05080f; }
+.duo:has([data-now="sea"]) { --hi: #6fe7ff; --hi2: #a5f1ff; --on: #04202a; }
+.duo-stage { position: absolute; inset: 0; overflow: hidden; } .duo-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.duo-say { position: relative; z-index: 2; width: 100%; padding: 200px var(--pad) 30px; pointer-events: none; background: radial-gradient(64% 74% at 4% 82%, rgba(5, 8, 15, .92), rgba(5, 8, 15, .62) 52%, rgba(5, 8, 15, 0) 84%), linear-gradient(0deg, rgba(5, 8, 15, .92) 60px, rgba(5, 8, 15, 0) 150px); } .duo-say a, .duo-say button { pointer-events: auto; }
+.duo-switch { display: inline-flex; border-radius: 999px; background: rgba(5, 8, 15, .9); padding: 4px; margin-bottom: 26px; } .duo-switch button { border: 0; background: none; color: #dfe8ee; font: 500 15px/1 var(--mono); padding: 13px 20px; border-radius: 999px; cursor: pointer; } .duo-switch button[aria-pressed="true"] { background: var(--hi); color: var(--on); }
+.duo-text h3 { font-size: clamp(34px, 5vw, 76px); line-height: .98; letter-spacing: -.03em; font-weight: 500; max-width: 15ch; margin: 0; text-wrap: balance; color: #f3f6f8; } .duo-text p { margin: 18px 0 0; max-width: 46ch; color: #eef3f6; text-shadow: 0 0 8px #05080f, 0 0 2px #05080f; } .duo-text .whale-clock:empty { display: none; }
+.duo-cta { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 24px; font-size: 13.5px; color: #dfe8ee; } .duo .btn.solid { background: var(--hi); color: var(--on); border-color: transparent; box-shadow: none; } .duo .go { background: rgba(5, 8, 15, .9); color: #f3f6f8; padding: 16px 20px; font-size: 13.5px; } .duo .go:hover { background: #1b222c; }
+.duo-tabs { display: flex; gap: 4px 22px; flex-wrap: wrap; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(223, 232, 238, .2); } .duo-tabs button { background: none; border: 0; padding: 7px 0; font: 400 13.5px/1.2 var(--mono); color: rgba(223, 232, 238, .74); cursor: pointer; border-bottom: 2px solid transparent; } .duo-tabs button:hover { color: #fff; } .duo-tabs button[aria-selected="true"] { color: #fff; border-color: var(--hi); }
+.duo [hidden] { display: none; }
+@media (max-width: 700px) { .duo-say { padding: 180px var(--pad) 22px; background: linear-gradient(0deg, rgba(5, 8, 15, .95) 10%, rgba(5, 8, 15, .72) 60%, rgba(5, 8, 15, 0)); } .duo-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--pad) * -1); } .duo-tabs button { flex: none; } }
