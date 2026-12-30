@@ -80,6 +80,7 @@ main, footer { position: relative; z-index: 1; pointer-events: none; } main a, m
 body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full footer { display: none; } body.full .deskpart .isle { width: auto; left: auto; right: 16px; transform: none; padding: 10px; opacity: .001; transition: opacity .3s; } body.full .deskpart .say, body.full .deskpart .chip:not(.main) { display: none; } body.full.moving .deskpart .isle { opacity: 1; }
 .nolive h1 { font-size: clamp(46px, 7vw, 110px); } .nolive .part { height: auto; min-height: 100svh; display: grid; align-items: end; padding: 120px var(--pad) 60px; } .nolive .isle, .nolive .tip { position: static; opacity: 1; visibility: visible; transform: none; background: #f3e3c2; color: #12323c; border-radius: 28px; padding: 28px 32px; } .nolive .dark .isle p { color: inherit; } .nolive .tip, .nolive .deskpart, .nolive .sun, .nolive .guests .chips { display: none; }
 
+@media (min-width: 861px) { .part.first .isle { width: max-content; max-width: min(860px, 62vw); } }
 @media (max-width: 860px) {
   .top nav { display: none; } .top [data-small] { margin-left: auto; } body { font-size: 16px; } h1 { font-size: 21vw; } h2 { font-size: 42px; }
   .first .isle, .left .isle, .right .isle, .last .isle { left: 24px; right: 24px; bottom: 40px; width: auto; max-width: none; } .tip { display: none; }
@@ -99,7 +100,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
 
 <main id="main">
 <section class="part first left on" id="shore" data-hour="11">
-  <div class="isle"><h1>Desktop Reef</h1><p class="lead">A living lagoon that grows around your desktop icons.</p>
+  <div class="isle"><h1>Desktop <br>Reef</h1><p class="lead">A living lagoon that grows around your desktop icons.</p>
     <div data-get="Desktop-Reef" data-mb="3,4"><a class="go" href="../download/Desktop-Reef-Windows.zip">Download for Windows</a> <a class="alt" href="../download/Desktop-Reef-Mac.zip">Download for Mac</a></div></div>
   <p class="tip" id="tip">This is the real wallpaper, running. Click anyone to meet them. Double click the water to feed the fish.</p>
 </section>
