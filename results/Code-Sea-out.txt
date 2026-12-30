@@ -1,2 +1,0 @@
-attached behind icons: Windows 11 24H2+ layout (children of Progman), 1 window(s)
-[pane0] graphics: ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0, D3D11), 1024x768 at 1
