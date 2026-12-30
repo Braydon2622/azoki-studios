@@ -1,1 +1,1 @@
-Finished. This branch can be deleted.
+Finished with this branch, safe to delete.
