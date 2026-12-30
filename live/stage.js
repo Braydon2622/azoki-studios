@@ -19,7 +19,7 @@ export function follow(L, box) { // keeps a demo the right size and asleep when 
 
 /* ---------- downloads ---------- */
 // which of the new builds have passed their checks. Until then the button leads to the version that is out now
-const READY = { win: false, mac: false }, OUT = { 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
+const READY = { win: false, mac: true }, OUT = { 'Code-Realm': 'https://braydon262.itch.io/code-realm', 'Code-Sea': 'https://braydon262.itch.io/code-sea' };
 const file = (app, os) => (READY[os] ? new URL(`../download/${app}-${os === 'mac' ? 'Mac' : 'Windows'}.zip`, here).href : os === 'win' ? OUT[app] : new URL('../#bench', here).href);
 const link = (app, os, cls, text) => `<a ${cls ? `class="${cls}"` : ''} href="${file(app, os)}"${READY[os] ? ' download' : os === 'win' ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 export function downloads(root = document) {
@@ -30,7 +30,7 @@ export function downloads(root = document) {
       b.innerHTML = `<button class="go" type="button">${small ? 'Get it' : 'Send this page to my computer'}</button>${small ? '' : `<p class="alt">It runs on a computer: ${link(app, 'win', '', 'Windows')}${READY.mac ? ' or ' + link(app, 'mac', '', 'Mac') : ' now, Mac next'}.</p>`}`;
       b.querySelector('.go').addEventListener('click', async (e) => { const url = location.href.split('#')[0]; try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } } catch (x) { /* closed again */ } });
     } else if (small) b.innerHTML = main;
-    else b.innerHTML = main + `<p class="alt">${READY[a] ? `Free, ${a === 'mac' ? mac : win} MB. ` : a === 'win' ? 'Free. This gives you version 1. Version 2, the one running here, is in final testing. ' : 'Free. It is in final testing. '}${READY[z] ? `Also for ${link(app, z, '', name[z])}.` : z === 'win' ? `Out now for ${link(app, 'win', '', 'Windows')}.` : 'Mac is next.'}</p>`;
+    else b.innerHTML = main + `<p class="alt">${READY[a] ? `Free, ${a === 'mac' ? mac : win} MB. ` : a === 'win' ? `Free. This gives you version 1. Version 2, the one running here, is ${READY.mac ? `out for ${link(app, 'mac', '', 'Mac')} and in final testing for Windows` : 'in final testing'}. ` : 'Free. It is in final testing. '}${a === 'win' && !READY.win && READY.mac ? '' : READY[z] ? `Also for ${link(app, z, '', name[z])}.` : z === 'win' ? `Out now for ${link(app, 'win', '', 'Windows')}.` : 'Mac is next.'}</p>`;
   });
 }
 

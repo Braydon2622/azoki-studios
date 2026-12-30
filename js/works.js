@@ -22,8 +22,8 @@ window.AZOKI = {
       title: 'Code Sea',
       kind: 'Live wallpaper',
       tagline: 'A living ocean behind your desktop icons, drawn entirely in text.',
-      status: 'Released', version: '1.0.0', /*v*/
-      platform: 'Windows 10 & 11 · macOS next',
+      status: 'Released', version: '2.3.0', /*v*/
+      platform: 'Windows 10 & 11 · macOS 11 or newer',
       price: 'Free',
       accent: '#6fe7ff',
       cover: 'assets/codesea-whale-rise-day.jpg',
@@ -74,7 +74,7 @@ window.AZOKI = {
         ['assets/codesea-dawn.jpg', 'Dawn']
       ],
       notes: [
-        'Windows 10 or 11. A Mac version is in final testing.',
+        'Windows 10 or 11, or macOS 11 or later.',
         'Code Sea is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
       cta: { label: 'Get Code Sea free', link: 'codeseaBuy' }
@@ -85,8 +85,8 @@ window.AZOKI = {
       title: 'Code Realm',
       kind: 'Live wallpaper',
       tagline: 'A live wallpaper of cinematic paintings, drawn entirely in code.',
-      status: 'Released', version: '1.0.0', /*v*/
-      platform: 'Windows 10 & 11 · macOS next',
+      status: 'Released', version: '2.3.0', /*v*/
+      platform: 'Windows 10 & 11 · macOS 11 or newer',
       price: 'Free',
       accent: '#f0b25a',
       cover: 'assets/coderealm-vigil.jpg',
@@ -131,7 +131,7 @@ window.AZOKI = {
         ['assets/coderealm-broadside.jpg', 'The Broadside']
       ],
       notes: [
-        'Windows 10 or 11. A Mac version is in final testing. No installer: unzip it and open it.',
+        'Windows 10 or 11, or macOS 11 or later. No installer: unzip it and open it.',
         'Code Realm is an independent app without a paid code-signing certificate, so the first time you run it Windows may say "Windows protected your PC". Click More info, then Run anyway.'
       ],
       cta: { label: 'Get Code Realm free', link: 'coderealmBuy' }
