@@ -179,7 +179,7 @@ window.AZOKI = {
       {
         title: 'ASCII posters', price: 'from $34', shipping: 'free US shipping',
         text: 'The Great Wave, Starry Night and seven more, drawn in type with Coded Lens.', url: 'https://azokimarket.com/#posters',
-        image: { src: 'assets/codedlens-wave.jpg', w: 1000, h: 750, alt: 'The Great Wave redrawn in thousands of coloured letters' }
+        image: { src: 'assets/codedlens-wave.jpg', w: 1000, h: 750, alt: 'The Great Wave redrawn in thousands of colored letters' }
       }
     ]
   },
@@ -194,7 +194,7 @@ window.AZOKI = {
       id: 'coderealm',
       title: 'Code Realm',
       kind: 'Live wallpaper',
-      line: 'Ten paintings that move behind your desktop icons, drawn live in coloured letters.',
+      line: 'Ten paintings that move behind your desktop icons, drawn live in colored letters.',
       solved: 'Moving letters flicker. Each one now keeps its place until another fits clearly better.',
       stage: 'out',
       feature: 1,
@@ -206,7 +206,7 @@ window.AZOKI = {
       accent: '#c9ab5c',   /* lamp light, The Lantern Road */
       cover: { src: 'assets/coderealm-high-pass.jpg', w: 1600, h: 900, alt: 'The High Pass: a rider on a black horse in the snow, facing a dragon that breathes fire, all drawn in letters' },
       lead: [
-        'Ten scenes, from a knight kneeling in wildflowers to a pirate captain firing on a burning ship. Each one began as a painting made with AI assistance, was traced by hand, and is redrawn many times a second in coloured letters.',
+        'Ten scenes, from a knight kneeling in wildflowers to a pirate captain firing on a burning ship. Each one began as a painting made with AI assistance, was traced by hand, and is redrawn many times a second in colored letters.',
         'The light follows your clock, the wind follows your mouse, and now and then a storm rolls in.'
       ],
       live: {
@@ -259,7 +259,7 @@ window.AZOKI = {
         result: 'Ten moving paintings drawn in live text, out and free for Windows and Mac, and running in your browser on this site.',
         role: 'Designed, directed and shipped by me, built with Claude Code',
         tools: ['WebGL2', 'GLSL', 'JavaScript', 'Rust', 'Tauri'],
-        problem: 'A painting made of letters has a habit of turning into grey noise. Make it move and the noise starts to crawl. I wanted a knight you can recognise from across the room, and a page of type when you lean in, and I wanted both while the grass was blowing.',
+        problem: 'A painting made of letters has a habit of turning into gray noise. Make it move and the noise starts to crawl. I wanted a knight you can recognize from across the room, and a page of type when you lean in, and I wanted both while the grass was blowing.',
         hard: {
           title: 'Letters flickered until each one had to be clearly beaten',
           broke: [
@@ -267,7 +267,7 @@ window.AZOKI = {
             'Then things move. Two letters score almost the same, and the spot flips between them many times a second. The whole picture itches.'
           ],
           fix: [
-            'So every letter is measured once, in six zones: how much ink falls in the top left, the top right, and so on down. Each spot on the screen takes six samples of the scene in the same places and looks for the letter whose six numbers sit closest. Where there is an edge, the samples are stretched to full contrast first, so the edge becomes a slash or a bar instead of a mid grey blob.',
+            'So every letter is measured once, in six zones: how much ink falls in the top left, the top right, and so on down. Each spot on the screen takes six samples of the scene in the same places and looks for the letter whose six numbers sit closest. Where there is an edge, the samples are stretched to full contrast first, so the edge becomes a slash or a bar instead of a mid gray blob.',
             'The itch needed a different fix: a little stubbornness. Each spot remembers its last letter and keeps it unless another one is better by a clear margin. A few are allowed to change their mind anyway, on purpose, so the picture still feels typed and not printed.'
           ],
           proof: 'On a 1080p screen with 10 pixel type that is 34,560 spots, choosing from 148 letters and symbols.'
@@ -283,7 +283,7 @@ window.AZOKI = {
           ['Bend', 'Skies slide, grass leans, chests breathe. Hour, weather and your mouse add light.'],
           ['Sample', 'Six points of the moving picture for every letter on the screen.'],
           ['Match', 'The letter with the nearest shape wins. The old one stays unless it is clearly beaten.'],
-          ['Print', 'Each letter gets its own ink and paper colour, a trace of the fine paint and some glow.']
+          ['Print', 'Each letter gets its own ink and paper color, a trace of the fine paint and some glow.']
         ],
         code: {
           title: 'Choosing a letter, and being stubborn about it',
@@ -368,7 +368,7 @@ window.AZOKI = {
           ['Scatter them', 'Move it through a school and they bolt, then form up again.'],
           ['Get hunted', 'Hold still near the great white and it stalks the cursor and lunges.'],
           ['Hear a song', 'Rest it by the whale\'s eye and it sings.'],
-          ['And the rest', 'The turtle circles it, dolphins blow bubble rings at it, the squid flashes its colours and the barracuda just stare.']
+          ['And the rest', 'The turtle circles it, dolphins blow bubble rings at it, the squid flashes its colors and the barracuda just stare.']
         ]},
         { title: 'Made to live on your desktop', items: [
           ['Every monitor', 'Each screen gets its own sea, grown from its own seed, so no two are twins.'],
@@ -476,13 +476,13 @@ window.AZOKI = {
           { id: 'day', title: 'Midday', line: 'A whale shark passes between the islands.', still: 'assets/reef-wide.jpg' },
           { id: 'gold', title: 'Golden hour', line: 'Long shadows and warm sand.', still: 'assets/reef-gold.jpg' },
           { id: 'night', title: 'Night', line: 'The coral glows and the lighthouse turns.', still: 'assets/reef-night.jpg' },
-          { id: 'storm', title: 'Storm', line: 'Grey water and rain on the lagoon.', still: 'assets/reef-storm.jpg' }
+          { id: 'storm', title: 'Storm', line: 'Gray water and rain on the lagoon.', still: 'assets/reef-storm.jpg' }
         ]
       },
       stills: [
         { src: 'assets/reef-gold.jpg', w: 1920, h: 1080, alt: 'The lagoon in warm evening light', caption: 'Golden hour' },
         { src: 'assets/reef-night.jpg', w: 1920, h: 1080, alt: 'The lagoon at night with glowing coral and a lighthouse beam', caption: 'Night: the coral glows and the lighthouse turns' },
-        { src: 'assets/reef-storm.jpg', w: 1920, h: 1080, alt: 'The lagoon under grey rain', caption: 'A storm' }
+        { src: 'assets/reef-storm.jpg', w: 1920, h: 1080, alt: 'The lagoon under gray rain', caption: 'A storm' }
       ],
       stats: [
         ['24', 'hours of light, following your clock'],
@@ -544,8 +544,8 @@ window.AZOKI = {
         steps: [
           ['Read', 'Where your icons are, what kind they are, how big and how old.'],
           ['Raise', 'Each icon lifts an island out of the water. Noise shapes the shore.'],
-          ['Plant', 'Coral takes its colour from the icons nearby.'],
-          ['Draw', 'The sea floor becomes three pictures: colour, height and glow.'],
+          ['Plant', 'Coral takes its color from the icons nearby.'],
+          ['Draw', 'The sea floor becomes three pictures: color, height and glow.'],
           ['Light', 'Shade and sun shadows, one strip per frame, ten strips in all.'],
           ['Flood', 'Waves, ripples, tide, and light dancing on the sand.'],
           ['Fill', 'Fish below, boats above, weather over all of it.']
@@ -638,7 +638,7 @@ light(s, i=0, a=1){
       notes: [
         'macOS 13 or newer on Apple silicon. Signed and notarized by Apple. Unzip it, drag it to Applications, and look for the little Gremlet in your menu bar.',
         'There is an early Windows build in the same release. It was made and tested on a Mac, so expect surprises.',
-        'The code is open under the MIT licence. The characters and their art are mine, all rights reserved.'
+        'The code is open under the MIT license. The characters and their art are mine, all rights reserved.'
       ],
       case: {
         title: 'A window is only a ledge where you can see it',
@@ -738,7 +738,7 @@ light(s, i=0, a=1){
         { src: 'assets/hearthside-fill-noon.jpg', w: 1600, h: 900, alt: 'A desktop full of icons, each on its own square of lawn', caption: 'Fill the desktop and the village turns into lawns and lanes' }
       ],
       stats: [
-        ['28', 'colours in the one palette every sprite shares'],
+        ['28', 'colors in the one palette every sprite shares'],
         ['1,100+', 'bushes, flowers and fences placed by code'],
         ['5 to 9%', 'of one CPU core while it moves, on my laptop'],
         ['Under 1%', 'when a window covers the desktop']
@@ -746,7 +746,7 @@ light(s, i=0, a=1){
       groups: [
         { title: 'How the village thinks', items: [
           ['One light', 'No sprite carries its own shadow. The engine casts them all from the same sun, so everything sits in the same scene.'],
-          ['One palette', 'Every painted sprite is snapped to the same 28 colours, so art from different sheets looks like one set.'],
+          ['One palette', 'Every painted sprite is snapped to the same 28 colors, so art from different sheets looks like one set.'],
           ['Quiet near icons', 'Detail fades out close to an icon, so its name stays easy to read.'],
           ['Room for a mess', 'Crowd the screen and the village becomes a district of lawns and cobbled lanes.']
         ]}
@@ -797,7 +797,7 @@ light(s, i=0, a=1){
           ['Outline', 'The sum becomes a distance map: how far every point is from the edge of a clearing.'],
           ['Ripple', 'The graphics card blends the old land into the new, starting where you let go.'],
           ['Build', 'Houses, trees and fences go wherever there is room, all in one draw.'],
-          ['Light', 'One sun, one set of shadows, and a colour grade for the hour.']
+          ['Light', 'One sun, one set of shadows, and a color grade for the hour.']
         ],
         code: {
           title: 'A ripple that costs the processor nothing',
@@ -1033,13 +1033,13 @@ light(s, i=0, a=1){
       platform: ['Any modern browser, best in Chrome or Edge'],
       price: 'Free, with a Pro version',
       accent: '#dcd46f',   /* the moon in the Starry Night poster */
-      cover: { src: 'assets/codedlens-starry.jpg', w: 1000, h: 750, alt: 'The Starry Night redrawn in thousands of coloured letters with Coded Lens' },
-      lead: 'Give it a clip or a photo and every frame is rebuilt from coloured letters. Then download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clip never leaves your device.',
+      cover: { src: 'assets/codedlens-starry.jpg', w: 1000, h: 750, alt: 'The Starry Night redrawn in thousands of colored letters with Coded Lens' },
+      lead: 'Give it a clip or a photo and every frame is rebuilt from colored letters. Then download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clip never leaves your device.',
       embed: { url: 'https://codedlens.com/', title: 'Coded Lens, running in the page', w: 1180, h: 664, still: 'assets/codedlens-wave.jpg' },
       stills: [
         { src: 'assets/codedlens-starry-zoom.jpg', w: 900, h: 900, alt: 'A close up of the sky: blue and yellow letters, stars and plus signs', caption: 'Starry Night, close enough to read' },
         { src: 'assets/codedlens-wave.jpg', w: 1000, h: 750, alt: 'The Great Wave drawn in white characters on blueprint blue', caption: 'The Great Wave, in the Blueprint look' },
-        { src: 'assets/codedlens-scream.jpg', w: 1000, h: 1333, alt: 'The Scream drawn in characters in heat camera colours', caption: 'The Scream, in the Thermal look' },
+        { src: 'assets/codedlens-scream.jpg', w: 1000, h: 1333, alt: 'The Scream drawn in characters in heat camera colors', caption: 'The Scream, in the Thermal look' },
         { src: 'assets/codedlens-jelly.jpg', w: 1000, h: 1333, alt: 'Jellyfish rising through dark water, drawn in characters', caption: 'Jellyfish, in the Sea Night look' }
       ],
       stats: [
@@ -1051,7 +1051,7 @@ light(s, i=0, a=1){
       groups: [
         { title: 'How it works', items: [
           ['Drop', 'Pick a video or a photo, or drag one onto the page.'],
-          ['Tune', 'How many letters cross the frame, which characters stand for light and dark, the colours, edges, glow and sparkle.'],
+          ['Tune', 'How many letters cross the frame, which characters stand for light and dark, the colors, edges, glow and sparkle.'],
           ['Record', 'It plays the clip once in real time and hands you a video to download.']
         ]},
         { title: 'On paper', items: [
@@ -1081,8 +1081,8 @@ light(s, i=0, a=1){
         },
         steps: [
           ['Drop', 'A clip or a photo, opened by your browser.'],
-          ['Choose', 'Letters across, which characters, colours, edges and glow.'],
-          ['Draw', 'Every frame is rebuilt in coloured characters.'],
+          ['Choose', 'Letters across, which characters, colors, edges and glow.'],
+          ['Draw', 'Every frame is rebuilt in colored characters.'],
           ['Record', 'The clip plays once, in real time.'],
           ['Keep', 'A video to post, or a picture big enough to print.']
         ],

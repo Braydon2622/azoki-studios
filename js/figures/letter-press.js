@@ -13,7 +13,7 @@ export default function mount(el, { reduced } = {}) {
   const panel = node(`<div class="fx"><div class="fx-row"><div class="fx-seg" role="group" aria-label="Picture">${PICTURES.map((p, i) => `<button type="button" aria-pressed="${!i}" data-p="${i}">${p[0]}</button>`).join('')}</div>
     <label class="btn quiet lp-own">Use your own<input type="file" accept="image/*,video/*"></label></div>
     <div class="fx-row"><label class="lp-size"><span>Letters across</span><input type="range" min="30" max="200" step="2" value="160"><output>160</output></label>
-    <div class="fx-seg" role="group" aria-label="Colour"><button type="button" aria-pressed="true" data-c="1">Its colours</button><button type="button" aria-pressed="false" data-c="0">One colour</button></div>
+    <div class="fx-seg" role="group" aria-label="Color"><button type="button" aria-pressed="true" data-c="1">Its colors</button><button type="button" aria-pressed="false" data-c="0">One colour</button></div>
     ${canRecord ? '<button type="button" class="btn lp-rec">Record it</button>' : ''}</div><p class="lp-say" role="status">Every letter here was picked by how light the picture is at that spot.</p></div>`);
   stage.append(cv); stage.after(panel);
   const g = cv.getContext('2d', { alpha: false }), tiny = document.createElement('canvas'), tg = tiny.getContext('2d', { willReadFrequently: true });
