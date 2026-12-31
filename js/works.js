@@ -463,12 +463,12 @@ window.AZOKI = {
       feature: 3,
       landing: true,
       date: '2026-11-23', updated: '2026-12-30',
-      version: '2.0.1',
+      version: '2.1.0',
       platform: ['Windows 10 and 11', 'macOS 11 or newer, Apple silicon'],
       price: 'Free',
       accent: '#88eadc',   /* shallow water at midday */
       cover: { src: 'assets/reef-wide.jpg', w: 1920, h: 1080, alt: 'A bright lagoon from above, with desktop icons on two sandy islands and a whale shark passing between them' },
-      lead: 'The bright one. A shallow lagoon seen from above, where your icons sit on islands of sand and coral grows in the water between them. Your folders get jetties. Your biggest file gets the lighthouse.',
+      lead: 'The bright one. A shallow lagoon seen from above, where your icons sit on islands of sand and coral grows in the water between them. Fish, turtles, rays and sharks live around it, and whale sharks pass through.',
       live: {
         engine: 'reef', first: 'day',
         inline: 'This is the real wallpaper, running on this page. Drag an icon and the beach moves with it. Drop one in the whirlpool and it is gone.',
@@ -493,9 +493,9 @@ window.AZOKI = {
       groups: [
         { title: 'Your files shape the island', items: [
           ['Islands under your icons', 'Every icon sits on sand and the reef grows around it. Move an icon and the beach moves too.'],
-          ['Jetties', 'Every folder gets one. The fuller the folder, the more boats are tied up.'],
-          ['The lighthouse', 'It stands beside the biggest file on your desktop.'],
-          ['Lamps and flags', 'A lamp for anything changed today. A flag goes up the moment you save.'],
+          ['The reef', 'New in 2.1 for Windows: a natural look with plate, brain and branching corals.'],
+          ['Sizes', 'In 2.1 for Windows, the sea animals are close to real-life size next to each other.'],
+          ['Weather button', 'In 2.1 for Windows, switch between live, clear, rain and storm from the desktop.'],
           ['The tide', 'The fuller your disk, the higher the sea.'],
           ['The whirlpool', 'On Windows, drag a file into it and the file goes to the Recycle Bin.']
         ]},
