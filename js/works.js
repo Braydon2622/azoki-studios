@@ -493,9 +493,9 @@ window.AZOKI = {
       groups: [
         { title: 'Your files shape the island', items: [
           ['Islands under your icons', 'Every icon sits on sand and the reef grows around it. Move an icon and the beach moves too.'],
-          ['The reef', 'New in 2.1 for Windows: a natural look with plate, brain and branching corals.'],
-          ['Sizes', 'In 2.1 for Windows, the sea animals are close to real-life size next to each other.'],
-          ['Weather button', 'In 2.1 for Windows, switch between live, clear, rain and storm from the desktop.'],
+          ['The reef', 'New in 2.1: a natural look with plate, brain and branching corals.'],
+          ['Sizes', 'In 2.1, the sea animals are close to real-life size next to each other.'],
+          ['Weather control', 'Switch between live, clear, rain and storm: from the desktop on Windows, or the menu bar icon on a Mac.'],
           ['The tide', 'The fuller your disk, the higher the sea.'],
           ['The whirlpool', 'On Windows, drag a file into it and the file goes to the Recycle Bin.']
         ]},
