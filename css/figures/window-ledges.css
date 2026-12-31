@@ -17,7 +17,7 @@
 .wl-win.front header { background: #f2c48b; }
 .wl-win button { position: relative; z-index: 1; width: 28px; height: 28px; border: 0; border-radius: 6px; background: none; }
 .wl-win button::before { content: ""; position: absolute; inset: 8px; background: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%); }
-.wl-win button::after { content: ""; position: absolute; inset: -8px -8px -8px; }
+.wl-win button::after { content: ""; position: absolute; inset: -4px -4px -12px -12px; }   /* 44 by 44, kept inside the window so nothing cuts it off */
 .wl-win button:hover { background: rgba(60, 20, 10, .16); }
 .wl-body { flex: 1; min-height: 0; padding: calc(12px * var(--wl, 1)) calc(14px * var(--wl, 1)); overflow: hidden; }
 .wl-bar { background: #efe3d2; border-radius: 99px; padding: 5px 13px 6px; margin-bottom: .6em; white-space: nowrap; overflow: hidden; }

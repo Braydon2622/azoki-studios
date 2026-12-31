@@ -45,7 +45,7 @@
 .ls-chart { display: grid; gap: 8px; }
 .ls-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 2.1em; font-variant-numeric: tabular-nums; }
 .ls-read b { min-width: 3.3em; font: 700 30px/1.1 RecD, sans-serif; color: var(--lamp2); }
-.ls-read.over b { color: #ff8a6b; }
+.ls-read.missed b { color: #ff8a6b; }
 .ls-plot { height: 96px; }
 .ls-key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; line-height: 1.35; color: var(--soft); }
 .ls-key span { position: relative; padding-left: 30px; }

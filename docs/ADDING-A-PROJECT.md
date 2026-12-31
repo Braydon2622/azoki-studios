@@ -51,7 +51,15 @@ and list on the site follows. This is a good moment to fill in what people need 
 Out, but you are still working on it? Keep `stage: 'out'` and add
 `bench: 'What you are doing to it now.'` It shows in both places.
 
-Want it big on the home page? Add `feature: 6`. Lower numbers come first.
+Want it big on the home page? Add `feature: 6`. Lower numbers come first. The rest share a row of
+two columns.
+
+Add a `solved` line too: one or two plain sentences with the problem and the answer. The home page prints it
+next to the project under "The hard part". It is the line people hiring read, so write it so that a
+stranger understands it.
+
+A bench entry with only the five fields has no page of its own, so its name is not a link. It gets a
+page as soon as there is a picture, a lead, a demo or a case study to put on it.
 
 Pictures go in `assets/`, loops in `assets/loops/`. Aim for 1600 by 900 pictures and silent
 8 second clips at 1280 by 720, under 2 MB. For the picture people see when they paste the
@@ -79,6 +87,14 @@ simply does not appear.
         next: 'What is next.'
       }
 ```
+
+Nothing broke on this one? Do not invent it. Put `labels: ['What makes it hard', 'How it works now']`
+inside `hard` and the two columns get those names in place of "What broke" and "What fixed it".
+
+A figure people can play with goes in `case`, next to `hard`, as `figure: { id: 'my-figure', do: 'What to try.',
+still: 'assets/figures/my-figure.jpg' }`. It needs `js/figures/my-figure.js` and `css/figures/my-figure.css`.
+`js/figures/click-through.js` is a short one to copy. With `home: true` it runs on the home page as well.
+It then starts when you come near and stops when you leave, so the page never holds too many at once.
 
 There is more if you want it (a diagram from `steps`, a real piece of `code`, a before and
 after with `compare`). The full list of fields is at the top of `js/works.js`, and Code Realm
@@ -113,6 +129,12 @@ original with its folders joined by hyphens. The build finds it by itself. Witho
 `my-thing-small.mp4`, 640 pixels wide, next to `my-thing.mp4` and phones get the light one.
 
 One wallpaper runs live in the page itself, Desktop Reef. That is the `inline` line in its `live` block.
+
+The resume link is on hold: `person.links.resume` in `js/works.js` has a `hold` line. While it is there
+no button points at the PDF, and /hire/ offers "Print or save as PDF" instead. Replace the PDF, delete the
+`hold` line, build, and the buttons come back.
+
+`winterville/index.html` and `desktop-reef/index.html` are made by hand. The build leaves them alone.
 
 If the build stops with an error, it is nearly always a missing comma, or an apostrophe inside
 a text: write `it\'s`, or put the text in "double quotes".

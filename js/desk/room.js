@@ -29,7 +29,7 @@ float crisp(vec2 u){                                                    // depth
   vec2 n = vec2(textureSize(uDeep,0)), p = uvOf(u)*n-.5, f = fract(p); ivec2 i = ivec2(floor(p)), m = ivec2(n)-1;
   vec4 d = vec4(texelFetch(uDeep,clamp(i,ivec2(0),m),0).r, texelFetch(uDeep,clamp(i+ivec2(1,0),ivec2(0),m),0).r, texelFetch(uDeep,clamp(i+ivec2(0,1),ivec2(0),m),0).r, texelFetch(uDeep,clamp(i+1,ivec2(0),m),0).r);
   vec4 w = vec4((1.-f.x)*(1.-f.y), f.x*(1.-f.y), (1.-f.x)*f.y, f.x*f.y); float lo = min(min(d.x,d.y),min(d.z,d.w)), hi = max(max(d.x,d.y),max(d.z,d.w));
-  if(hi-lo > .035){ vec4 near = step(vec4((lo+hi)*.5),d); float c = dot(near,w); w *= c > .5 ? near : 1.-near; w /= max(dot(w,vec4(1.)),1e-4); }
+  if(hi-lo > .035){ float mid = (lo+hi)*.5; vec4 near = step(vec4(mid),d); w *= dot(d,w) > mid ? near : 1.-near; w /= max(dot(w,vec4(1.)),1e-4); }   // the edge runs where the smoothed depth crosses the middle: a curve, not steps
   return 1./mix(1./F,1./N,dot(d,w)); }
 float soft(vec2 u){ return 1./mix(1./F,1./N,textureLod(uDeep,uvOf(u),4.5).r); }
 vec2 at(vec2 u, float z){ return (u*(z-uT.z)+uT.xy)/z; }              // where the picture from the chair shows the point this ray reaches at z
@@ -48,7 +48,7 @@ vec3 lit(vec2 u){
   c = c*ink + un(texture(uLamp,uv).rgb,KL)*uLampK;
   float r = length((uv-uHot.xy)*vec2(uLay.w,1.)); c *= 1.+uHot.z*1.5*exp(-r*r*46.);
   c = pow(1.-exp(-c), vec3(1./2.2));
-  return c*(1.-smoothstep(.97,1.3,uv.y)*.9*step(.5,uMove));
+  return mix(c, vec3(.055,.039,.035), smoothstep(.78,.96,uv.y)*clamp(uT.z*5.,0.,1.));   // leaning in, the picture ends before the page does: it runs into the dark of the controls, and never past its own edge
 }
 // walk along the ray from za to zb. Finds a front face, or the last clear spot before something was in the way
 bool walk(vec2 u1, float za, float zb, int n, bool nomon, inout bool behind, inout vec2 side, out vec2 q0){
@@ -67,11 +67,10 @@ bool walk(vec2 u1, float za, float zb, int n, bool nomon, inout bool behind, ino
   }
   q0 = behind ? side : at(u1,zb); return behind;
 }
-void main(){
-  vec2 px = vec2(gl_FragCoord.x, uPx.y*uRatio-gl_FragCoord.y)/uRatio;
+vec4 view(vec2 px, out vec2 q){                                        // colour, and how much of the monitor's own picture shows through
   vec2 u1 = uVC + vec2(px.x-uPx.x*.5, uPx.y*.5-px.y)*uK, u0 = u1, mq = at(u1,M);
   float fw = max(uK*(M-uT.z)/uRatio, 1e-5), on = clamp(.5-frame(mq)/fw,0.,1.), hole = clamp(.5-glass(mq)/fw,0.,1.);
-  vec3 c = vec3(0.); float a = 0.; bool near = false, behind = false; vec2 q, side = at(u1,F);
+  vec3 c = vec3(0.); float a = 0.; bool near = false, behind = false; vec2 side = at(u1,F);
   if(uMove > .5){
     near = walk(u1,N,1.335,uSteps/2,false,behind,side,q) && crisp(q) < 1.33;
     if(!near && on < 1.){ walk(u1,1.336,F,uSteps/2,true,behind,side,q); }
@@ -88,6 +87,13 @@ void main(){
       vec3 f = g < -.004 ? lit(mq) : lit((e+vec2(0.,uMon.x))/M); c = mix(c,f,on); a = hole*on;
     }
   }
+  return vec4(c,a);
+}
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, uPx.y*uRatio-gl_FragCoord.y)/uRatio, q, w; vec4 v = view(px,q);
+  if(uMove > .5 && uSteps > 40 && abs(textureLod(uDeep,uvOf(q),2.2).r-textureLod(uDeep,uvOf(q),0.).r) > .03)   // beside the outline of a thing: take four looks and mix them, so the outline is not made of steps
+    v = (v + view(px+vec2(.95,.35),w) + view(px+vec2(-.35,.95),w) + view(px+vec2(-.95,-.35),w) + view(px+vec2(.35,-.95),w))/5.;
+  vec3 c = v.rgb; float a = v.a;
   vec2 e = px/uPx-.5; c *= 1.-dot(e,e)*.34; c += (h(gl_FragCoord.xy+uTime)-.5)*.016;
   float f = uFade.y > 0. ? 1.-smoothstep(uFade.x,uFade.y,px.y) : 1.;                    // on project pages the desk runs out into the page
   o = vec4(clamp(c,0.,1.)*(1.-a), 1.-a)*f;

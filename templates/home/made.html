@@ -1,0 +1,13 @@
+<section class="cards" data-lit="#8f9fe0" aria-labelledby="cards-h">
+  <h2 id="cards-h">What was hard about the letters</h2>
+  {{#cards}}
+  <article class="card" id="{{id}}" style="--accent:{{accent}}">
+    <a class="card-pic" href="{{madeUrl}}" tabindex="-1" aria-hidden="true">{{{pic}}}</a>
+    <div>
+      <h3><a href="{{url}}">{{title}}</a></h3>
+      <p>{{solved}}</p>
+      <p class="doors"><a class="link" href="{{madeUrl}}">How it was made<span class="vh">: {{title}}</span></a></p>
+    </div>
+  </article>
+  {{/cards}}
+</section>

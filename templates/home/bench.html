@@ -5,7 +5,12 @@
   </div>
   <ul>
     {{#bench}}
+    {{#hasPage}}
     <li><a href="{{url}}"><b class="tape">{{title}}</b><span>{{says}}</span></a></li>
+    {{/hasPage}}
+    {{^hasPage}}
+    <li><p><b class="tape">{{title}}</b><span>{{says}}</span></p></li>
+    {{/hasPage}}
     {{/bench}}
   </ul>
 </section>

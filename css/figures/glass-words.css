@@ -1,0 +1,39 @@
+/* Hyaline: glass that bends the words behind it */
+[data-figure="glass-words"] { container-type: inline-size; }   /* laid out by its own width, wherever it is put */
+[data-figure="glass-words"] .fig-stage { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #101116; }
+[data-figure="glass-words"] .fig-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; pointer-events: none; }
+.gw-on .fig-stage > img { visibility: hidden; }
+.gw-page { position: absolute; inset: 0; padding: 3.4cqi 6cqi; color: #d5d8e2; font: 400 clamp(15px, 1.92cqi, 25px)/1.62 Rec, sans-serif; opacity: 0; }
+.gw-on .gw-page { opacity: 1; }
+.paper .gw-page h4, .gw-page h4 { margin: 1.05em 0 .3em; font: 700 1.5em/1.15 RecD, sans-serif; letter-spacing: -.015em; color: #fff; }
+.gw-page h4:first-child { margin-top: 0; }
+::highlight(gw-eaten) { color: transparent; }
+.gw-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.gw-on .gw-cv { opacity: 1; }
+.gw-grip { position: absolute; left: 0; top: 0; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: grab; touch-action: none; }
+.gw-held .gw-grip { cursor: grabbing; }
+.gw-grip:focus-visible { outline: 3px solid #fff6e6; outline-offset: -2px; }
+.gw-say { min-height: 1.5em; font-size: 17px; }
+@container (max-width: 599.9px) {
+  [data-figure="glass-words"] .fig-stage { aspect-ratio: 4 / 5; }
+  .gw-more { display: none; }
+  .fx-seg { width: 100%; } .fx-seg button { flex: 1; padding-inline: 8px; }
+  .gw-heal { width: 100%; }
+}
+@container (min-width: 600px) and (max-width: 859.9px) { .gw-more { display: none; } }
+@container (min-width: 860px) { [data-figure="glass-words"] .fx-row { justify-content: space-between; } }
+
+/* controls: shared by the figures, written out in each file so that each can load alone */
+.fx { padding: 14px 6px 0; display: grid; gap: 14px; font-size: 16px; line-height: 1.4; }
+.fx-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.fx-seg { display: inline-flex; background: #1d1614; border-radius: 8px; padding: 3px; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .16); }
+.fx-seg button { min-height: 44px; padding: 8px 15px 10px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; line-height: 1.2; }
+.fx-seg button:hover { color: #fff; }
+.fx-seg button[aria-pressed="true"] { background: var(--lamp); color: var(--ink); font-weight: 600; }
+.fx-switch { min-height: 44px; padding: 8px 14px 10px 62px; position: relative; border: 0; border-radius: 8px; background: none; font-weight: 500; line-height: 1.2; text-align: left; }
+.fx-switch::before { content: ""; position: absolute; left: 6px; top: 50%; width: 46px; height: 26px; margin-top: -13px; border-radius: 13px; background: #2a201c; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .4); transition: background .2s; }
+.fx-switch::after { content: ""; position: absolute; left: 10px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--soft); transition: transform .2s, background .2s; }
+.fx-switch[aria-pressed="true"]::before { background: var(--lamp); }
+.fx-switch[aria-pressed="true"]::after { transform: translateX(20px); background: var(--ink); }
+[data-figure="glass-words"] .fx :focus-visible { outline-color: var(--lamp); }   /* the plate is dark, whatever page it lies on */
+.fx-note { font-size: 15px; line-height: 1.45; color: var(--soft); max-width: 76ch; text-wrap: pretty; }

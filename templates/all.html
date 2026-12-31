@@ -1,11 +1,21 @@
 <div class="hire-room">
 <div class="plain">
-  <h1>Everything I have made</h1>
+  <h1>Every release</h1>
   <ul class="all-list">
-    {{#rows}}
-    <li><a href="{{url}}"><b>{{title}}</b><span>{{line}}</span><small>{{statusLine}}{{#when}}. First out {{when}}{{/when}}</small></a></li>
-    {{/rows}}
+    {{#outRows}}
+    <li><a href="{{url}}">{{{pic}}}<span><b>{{title}}</b><span>{{line}}</span><small>{{facts}}</small></span></a></li>
+    {{/outRows}}
   </ul>
+  {{#benchRows}}
+  {{#_first}}
+  <h2>On the bench</h2>
+  <ul class="all-list bare">
+  {{/_first}}
+    <li>{{#hasPage}}<a href="{{url}}"><span><b>{{title}}</b><span>{{says}}</span></span></a>{{/hasPage}}{{^hasPage}}<div><span><b>{{title}}</b><span>{{says}}</span></span></div>{{/hasPage}}</li>
+  {{#_last}}
+  </ul>
+  {{/_last}}
+  {{/benchRows}}
 </div>
 </div>
 <script>

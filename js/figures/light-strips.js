@@ -118,7 +118,12 @@ const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload =
 const node = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
 const nice = (h) => { const m = Math.round(h * 60 / 5) * 5, H12 = floor(m / 60); return `${(H12 + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${H12 < 12 ? 'am' : 'pm'}`; };
 
+const able = () => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const ok = g.getExtension('EXT_color_buffer_float') || g.getExtension('EXT_color_buffer_half_float'), end = g.getExtension('WEBGL_lose_context'); if (end) end.loseContext(); return !!ok; };
+
 export default function mount(el, { reduced } = {}) {
+  if (!able()) { // the still picture stays, and the words under it stop asking for things that are not there
+    const words = el.querySelector('figcaption'); if (words) words.textContent = 'This figure needs WebGL 2, and this browser does not have it. The picture shows the finished light at ten to five.'; return {};
+  }
   const stage = el.querySelector('.fig-stage') || el, still = stage.querySelector('img');
   let gl = null, dead = false, seen = false, raf = 0, P = {}, T = {}, shadeFb = null, ready = false;
   let hour = 16.9, shown = 16.9, touched = false, slow = !reduced, once = false, crop = [0, 0, 1, 1], cw = 0, ch = 0;
@@ -201,7 +206,7 @@ export default function mount(el, { reduced } = {}) {
     g.fillStyle = '#0b0808'; g.fillRect(0, 0, 30, h - 1); g.strokeStyle = 'rgba(255,214,166,.8)'; g.setLineDash([3, 3]); g.beginPath(); g.roundRect(4.5, oy + .5, 11, h - 1 - oy, [3, 3, 0, 0]); g.stroke(); g.setLineDash([]);
     const ly = Math.round(y(FRAME)) + .5; g.strokeStyle = 'rgba(255,243,230,.75)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(0, ly); g.lineTo(w, ly); g.stroke(); g.setLineDash([]);
     const k = hover >= 0 && b[hover] ? b[hover] : b.slice(-9).reverse().find((x) => x[1]) || b[b.length - 1], missed = Math.round(max(1, Math.ceil(k[0] / FRAME - .001)) - 1);
-    read.classList.toggle('over', k[0] > FRAME); read.firstChild.textContent = `${Math.round(k[0])} ms`;
+    read.classList.toggle('missed', k[0] > FRAME); read.firstChild.textContent = `${Math.round(k[0])} ms`;
     read.lastChild.textContent = k[1] ? `${Math.round(lit(k[1])).toLocaleString('en-US')} pixels lit in this frame.${missed ? ` The next ${missed} frames never happen.` : ' In time.'}` : 'No new light needed. Only the water and the fish.';
   }
   function gaugeSet() { ticks.forEach((t, i) => { const c = !mark ? '' : mark[3] === 1 ? 'now' : i === mark[2] ? 'now' : i < mark[2] ? 'done' : ''; if (t.className !== c) t.className = c; }); }

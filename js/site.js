@@ -25,7 +25,7 @@ if (nav) {
   const f = () => {
     const y = scrollY;
     nav.classList.toggle('down', y > 30);
-    if (Math.abs(y - last) > 6) { nav.classList.toggle('up', y > last && y > 500); last = y; }
+    if (Math.abs(y - last) > 6) { nav.classList.toggle('up', y > last && y > Math.min(500, innerHeight * .8)); last = y; }
   };
   f();
   addEventListener('scroll', f, { passive: true });
@@ -37,10 +37,18 @@ const css = (href) => new Promise((ok) => {
   l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = ok;
   document.head.append(l);
 });
+/* data-far: on a long page a figure gives everything back when it is far away and starts again when it is near,
+   because a page may hold two drawings at once and the home page has more than two */
 for (const el of $$('[data-figure]')) near(el, '600px', async () => {
   const id = el.dataset.figure;
   try {
     const [mod] = await Promise.all([import(`/js/figures/${id}.js`), css(`/css/figures/${id}.css`)]);
+    if ('far' in el.dataset) {
+      let f = null, seen = false;
+      watch(el, (v) => { if (v && !f) { f = mod.default(el, { reduced }) || {}; if (f.see) f.see(seen); } else if (!v && f) { if (f.destroy) f.destroy(); f = null; } }, '600px');
+      watch(el, (v) => { seen = v; if (f && f.see) f.see(v); });
+      el.classList.add('on'); return;
+    }
     const f = mod.default(el, { reduced }) || {}, room = f.gpu && $('[data-desk*=\'"live"\']');
     el.classList.add('on');
     if (f.see) watch(el, f.see);
@@ -101,17 +109,30 @@ for (const el of $$('.clip')) {
 for (const el of $$('.piece-lagoon')) near(el, '700px', () => import('/js/lagoon.js').then((m) => m.default(el)).catch((e) => console.warn('lagoon', e)));
 
 /* ---------- another site in a frame, only once someone asks for it ---------- */
-for (const el of $$('.frame[data-embed]')) {
-  const w = +el.dataset.w || 1180, h = +el.dataset.h || 664, go = $('.btn', el);
-  go.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || el.clientWidth < 560) return;          // a phone gets the whole page to itself
-    e.preventDefault();
-    const f = Object.assign(document.createElement('iframe'), { src: el.dataset.embed, title: el.dataset.title || 'Live demo', width: w, height: h });
-    f.allow = 'autoplay; fullscreen';
-    const fit = () => { f.style.transform = `scale(${el.clientWidth / w})`; };
-    el.append(f); fit(); new ResizeObserver(fit).observe(el); go.remove(); f.focus();
-  });
+const roomy = (el) => el.clientWidth >= 560;                             // a phone gets the whole page to itself
+function frame(box, o) {
+  const w = +o.w || 1180, h = +o.h || 664, f = Object.assign(document.createElement('iframe'), { src: o.embed, title: o.title || 'Live demo', width: w, height: h });
+  f.allow = 'autoplay; fullscreen';
+  const fit = () => { f.style.transform = `scale(${box.clientWidth / w})`; };
+  box.append(f); fit(); new ResizeObserver(fit).observe(box); f.focus({ preventScroll: true });
 }
+for (const el of $$('.frame[data-embed]')) {
+  const go = $('.btn', el), start = () => { frame(el, el.dataset); go.remove(); };
+  go.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || !roomy(el)) return; e.preventDefault(); start(); });
+  /* you pressed Run it somewhere else on this site: do not ask again */
+  if (location.hash === '#run' && document.referrer.startsWith(location.origin) && roomy(el)) start();
+  addEventListener('hashchange', () => { if (location.hash === '#run' && go.isConnected && roomy(el)) start(); });
+}
+/* on the home page it opens where you pressed the button */
+for (const el of $$('.in-place')) {
+  const go = $('[data-run]', el.parentElement), box = $('.frame', el);
+  if (!go) continue;
+  go.setAttribute('aria-expanded', 'false');
+  const open = (on) => { el.hidden = !on; go.setAttribute('aria-expanded', on); if (on) { frame(box, el.dataset); el.scrollIntoView({ block: 'center', behavior: reduced ? 'instant' : 'smooth' }); } else box.replaceChildren(); };
+  go.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || innerWidth < 700) return; e.preventDefault(); if (el.hidden) open(true); else el.scrollIntoView({ block: 'center' }); });
+  $('.in-place-row .btn', el).addEventListener('click', () => { open(false); go.focus(); });
+}
+for (const b of $$('.js-print')) { b.hidden = false; b.addEventListener('click', () => print()); }
 
 /* ---------- before and after ---------- */
 for (const el of $$('.compare')) {

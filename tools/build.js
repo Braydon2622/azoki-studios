@@ -42,13 +42,16 @@ if (secret) {
   const w = load(f), more = w.AZOKI_PRIVATE || w.AZOKI || [];
   A.works.push(...(Array.isArray(more) ? more : more.works || []));
 }
+/* a link on hold stays off the site until somebody deletes the hold in js/works.js */
+for (const [who, l] of [['person', A.person.links], ...A.works.map((p) => [p.id, p.links])]) for (const k in l || {}) if (l[k] && l[k].hold) { console.log(`On hold: ${who}.links.${k}, because ${l[k].hold}.`); delete l[k]; }
 const drawings = require('../templates/drawings.js');
 
 /* ---------- small helpers ---------- */
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const list = (v) => (v == null || v === '' ? [] : Array.isArray(v) ? v : [v]);
 const paras = (v) => list(v).map((t) => `<p>${esc(t)}</p>`).join('\n');
-const clip = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 3)).replace(/[,.;:]$/, '') + '...');
+/* whole sentences only, as many as fit. One very long sentence is cut at a word */
+const clip = (s, n) => { if (s.length <= n) return s; const e = Math.max(...['. ', '? ', '! '].map((x) => s.lastIndexOf(x, n - 1))); return e > 40 ? s.slice(0, e + 1) : s.slice(0, s.lastIndexOf(' ', n - 3)).replace(/[,.;:]$/, '') + '...'; };
 const abs = (u) => (/^(https?:|mailto:|\/|#)/.test(u) ? u : '/' + u);
 const off = (u) => /^https?:/.test(u);
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
@@ -140,6 +143,7 @@ for (const p of all) {
   p.out = p.stage !== 'bench';
   p.accent = p.accent || hsl(hue(p.id), .45, .72);
   p.url = `/${p.id}/`;
+  p.hasPage = !!(p.out || p.landing || p.case || p.cover || list(p.lead).length || L.demo || p.embed);   // on the bench with nothing to show yet: a line on the home page, no page of its own
   p.madeUrl = p.case ? (p.landing ? `/${p.id}/making/` : `/${p.id}/#made`) : '';
   p.live = p.live || null;
   p.media = list(p.media); p.stills = list(p.stills); p.stats = list(p.stats); p.groups = list(p.groups); p.notes = list(p.notes);
@@ -152,7 +156,6 @@ for (const p of all) {
   const g = link(L.get, 'Get it');
   p.getLink = D.length || (g && p.landing) ? { label: 'Get it', url: g ? abs(g.url) : `${p.url}#get` } : g ? { label: 'Get it', url: abs(g.url) } : null;
   p.statusLine = p.status || (p.out ? 'Out now' : 'On the bench');
-  p.hardLine = p.case && p.case.hard && p.case.hard.title ? p.case.hard.title : '';
   p.leads = list(p.lead);
 }
 const outs = order.filter((p) => p.out), benches = [...order.filter((p) => !p.out), ...outs.filter((p) => p.bench)];
@@ -217,7 +220,7 @@ function story(p) {
     ...p, c, facts, h: p.landing ? 2 : 3, h2: p.landing ? 3 : 4, storyHead: c.title || p.title, storyTitle: p.landing ? '' : c.title || `How I made ${p.title}`, storyId: p.landing ? 'title' : 'story',
     hasAbout: !!(p.leads.length || p.stats.length), hasLead: !!p.leads.length, hasStats: !!p.stats.length, proofs: !!list(c.proof).length,
     result: c.result || '', problem: paras(c.problem), broke: paras(hd.broke), fix: paras(hd.fix), hardTitle: hd.title || '', hardProof: hd.proof || '',
-    hard: !!(hd.title || hd.broke || hd.fix),
+    hard: !!(hd.title || hd.broke || hd.fix), brokeName: list(hd.labels)[0] || 'What broke', fixName: list(hd.labels)[1] || 'What fixed it',
     figure: f && f.id ? { id: f.id, act: f.do || '', still: img(own, { sizes: '(min-width: 1300px) 1160px, 92vw' }) } : null,
     compare: c.compare ? { ...c.compare, a: img({ ...c.compare.before, alt: `${c.compare.before.label}. ${c.compare.alt}` }, { sizes: '(min-width: 1300px) 1160px, 92vw' }), b: img({ ...c.compare.after, alt: `${c.compare.after.label}. ${c.compare.alt}` }, { sizes: '(min-width: 1300px) 1160px, 92vw' }), la: c.compare.before.label, lb: c.compare.after.label } : null,
     steps: list(c.steps).map(([label, text], i, l) => ({ label, text, art: drawings(label, i, text), last: i === l.length - 1 })), stepCount: list(c.steps).length,
@@ -246,7 +249,7 @@ function page(url, o) {
   pages.push({ url, html: render('base.html', head).replace('<!doctype html>', '<!doctype html>\n' + NOTE), list: !o.robots });
 }
 /* the same project as a door to walk through next */
-const after = (p) => { const l = order.filter((x) => x.out || !p.out), i = l.indexOf(p); return l[(i + 1) % l.length]; };
+const after = (p) => { const l = order.filter((x) => x.hasPage && (x.out || !p.out)), i = l.indexOf(p); return l[(i + 1) % l.length]; };
 const nextUp = (p) => { const n = after(p); return { title: n.title, made: n.made, line: n.line, url: n.landing && p.case && n.case ? n.madeUrl : n.url, accent: n.accent, pic: img(n.media[0] ? { src: n.media[0].poster, alt: '' } : { ...n.cover, alt: '' }, { sizes: '100vw' }) }; };
 
 /* what js/desk puts on the monitor of a project page */
@@ -274,22 +277,35 @@ const app = (p) => {
   return o;
 };
 
-/* ---------- home ---------- */
-const LOOKS = ['full', 'right', 'left', 'low'];
+/* ---------- home ----------
+   Three kinds of place. A wallpaper that runs in the gallery at the top gets a short card under it (cards).
+   Everything with a feature number gets a full section (work). The rest share one row of two uneven columns (row). */
+const mover = (p, sizes) => { const mv = moving(p); return clips(mv.length ? mv : [p.cover], { sizes, label: `${p.title}: choose a clip` }); };
+const frame = (p) => (p.embed ? { url: p.embed.url, title: p.embed.title || p.title, w: p.embed.w || 1180, h: p.embed.h || 664, note: p.embed.note || '', p: p.title, page: p.url } : null);
+const still = (f) => (exists(`assets/figures/${f.id}.jpg`) ? { src: `assets/figures/${f.id}.jpg` } : { src: f.still });
+const figureOf = (p, sizes) => { const f = p.case && p.case.figure; return f && f.id ? { id: f.id, act: f.do || '', still: img({ ...still(f), alt: `A still of the working figure for ${p.title}` }, { sizes }) } : null; };
+const homely = (p) => ({ ...p, solved: p.solved || '', embedded: frame(p) });
+const inGallery = (p) => p.live && !p.live.inline && p.feature;
+const cards = outs.filter(inGallery).map((p) => ({ ...homely(p), pic: img({ ...(p.case && p.case.figure ? still(p.case.figure) : p.cover), alt: '' }, { sizes: '(min-width: 1000px) 26vw, 100vw' }) }));
+const LOOKS = ['right', 'left', 'full'];
 let turn = 0;
-const work = outs.map((p) => {
-  const mv = moving(p), wide = (mv[0] ? (mv[0].w || 16) / (mv[0].h || 9) : p.cover.w / p.cover.h) > 2.6, walk = !!p.walkers;
-  const tall = !mv.length && !walk && p.stills.length > 2 ? [p.cover, ...p.stills.filter((s) => s.h > s.w)].slice(0, 3) : null;
-  const look = p.live && p.live.inline ? (turn++, 'lagoon') : walk ? 'walk' : wide ? 'strip' : tall && tall.length === 3 ? 'wall' : LOOKS[turn++ % LOOKS.length];
-  const sizesOf = { full: '100vw', strip: '100vw', lagoon: '100vw', right: '(min-width: 1000px) 66vw, 100vw', left: '(min-width: 1000px) 62vw, 100vw', low: '(min-width: 1000px) 72vw, 100vw' }[look];
+const work = outs.filter((p) => p.feature && !inGallery(p)).map((p) => {
+  const fig = p.case && p.case.figure && p.case.figure.home ? figureOf(p, '(min-width: 1000px) 62vw, 100vw') : null;
+  const look = p.live && p.live.inline ? 'lagoon' : p.walkers ? 'walk' : fig ? 'fig' : LOOKS[turn++ % LOOKS.length];
   return {
-    ...p, look, walk: walk ? list(p.walkers).map((name) => ({ name, file: name.toLowerCase() })) : null,
-    pics: look === 'wall' ? tall.map((s) => img(s, { sizes: '(min-width: 1000px) 30vw, 50vw' })) : null,
+    ...homely(p), look, fig, walk: look === 'walk' ? list(p.walkers).map((name) => ({ name, file: name.toLowerCase() })) : null,
     lagoon: look === 'lagoon' ? { pic: img(p.cover, { sizes: '100vw' }), scenes: p.live.scenes, say: p.live.inline, wade: link((p.links || {}).product, 'See it') } : null,
-    clip: look === 'wall' || look === 'lagoon' || walk ? '' : clips(mv.length ? mv : [p.cover], { sizes: sizesOf, label: `${p.title}: choose a clip` })
+    clip: ['lagoon', 'walk', 'fig'].includes(look) ? '' : mover(p, look === 'full' ? '100vw' : '(min-width: 1000px) 62vw, 100vw')
   };
 });
-const newest = outs.filter((p) => p.date).sort((a, b) => (a.updated || a.date) < (b.updated || b.date) ? 1 : -1);
+/* the row: a tall picture goes in the narrow column, the others in whichever column is shorter so far */
+const row = (() => {
+  const cols = [{ side: 'broad', w: 7, h: 0, items: [] }, { side: 'slim', w: 5, h: 0, items: [] }], put = (c, p, pic, ratio) => { c.h += c.w / ratio + 1.7; c.items.push({ ...homely(p), pic }); };
+  const rest = outs.filter((p) => !p.feature), tall = (p) => (!moving(p).length ? [p.cover, ...p.stills].find((x) => x.h > x.w) : null);
+  for (const p of rest) { const t = tall(p); if (t) put(cols[1], p, `<div class="clip"><div class="clip-screen" style="aspect-ratio:4/5">${img(t, { sizes: '(min-width: 1000px) 38vw, 100vw' })}</div></div>`, 4 / 5); }
+  for (const p of rest) if (!tall(p)) { const c = cols[0].h <= cols[1].h ? cols[0] : cols[1], m = moving(p)[0] || p.cover; put(c, p, clips([m], { sizes: c.w > 5 ? '(min-width: 1000px) 54vw, 100vw' : '(min-width: 1000px) 38vw, 100vw' }), (m.w || 16) / (m.h || 9)); }
+  return cols.filter((c) => c.items.length);
+})();
 const names = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]);
 const homeHire = {
   offers: A.hire.offers.filter((o, i, l) => i === 0 || i === l.length - 1), shipped: `${count(outs.length)} things are out and you can use them today: ${names(outs.map((p) => p.title))}.`,
@@ -305,16 +321,16 @@ page('/', {
   ld: graph({ '@type': 'WebSite', '@id': SITE + '/#site', name: A.studio.name, url: SITE + '/', description: A.studio.about, publisher: { '@id': studio['@id'] } }, person, studio,
     { '@type': 'ItemList', name: 'Projects', itemListElement: outs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: SITE + p.url })) }),
   realm: by('coderealm'), sea: by('codesea'), reef: by('desktop-reef'), projects: outs, json: { realm: json(by('coderealm').live), sea: json(by('codesea').live), reef: json(by('desktop-reef').live) },
-  work, outCount: count(outs.length), outCountLow: count(outs.length).toLowerCase(),
-  bench: benches.map((p) => ({ ...p, says: p.bench || p.line, has: !!(p.out) })),
+  cards, work, row, hasRow: !!row.length, outCount: count(outs.length), workSay: (A.home || {}).work || '', resumeUrl: links.resume ? links.resume.url : '/hire/',
+  bench: benches.map((p) => ({ ...p, says: p.bench || p.line })),
   home: homeHire, dayJob: list(P.about)[0] || '',
   shopItems: A.shop.items.map((i) => ({ ...i, link: i.url || A.shop.url, pic: img(i.image, { sizes: '(min-width: 800px) 36vw, 80vw' }) }))
 });
 
 /* ---------- one page per project, and a making page for those that have a product page already ---------- */
-for (const p of order) {
+for (const p of order.filter((x) => x.hasPage)) {
   const s = story(p), next = nextUp(p), D = list(p.downloads), L = p.links || {};
-  const wrap = { person: P, p: s, room: room(p), nextUp: next, openLabel: p.live ? 'Run it live' : 'See it running', hasPrints: !!p.stills.length, prints: p.stills.map((x) => ({ ...x, caption: x.caption || '', pic: img(x, { sizes: '(min-width: 900px) 60vw, 100vw' }), shape: x.w / x.h > 2.6 ? 'wide' : x.h > x.w ? 'tall' : '' })) };
+  const wrap = { person: P, p: s, room: room(p), nextUp: next, openLabel: p.live ? 'Run it live' : 'See it running', hasPrints: !!p.stills.length, even: p.stills.length > 3 && p.stills.every((x) => Math.abs(x.w / x.h - p.stills[0].w / p.stills[0].h) < .02) ? ' even' : '', prints: p.stills.map((x) => ({ ...x, caption: x.caption || '', pic: img(x, { sizes: '(min-width: 900px) 60vw, 100vw' }), shape: x.w / x.h > 2.6 ? 'wide' : x.h > x.w ? 'tall' : '' })) };
   if (p.landing) {
     if (!p.case) continue;
     page(p.madeUrl, {
@@ -333,8 +349,8 @@ for (const p of order) {
   page(p.url, {
     ...wrap, template: 'project.html', here: '/#work', cls: 'project', accent: p.accent, share: share(p.id), doors,
     title: `${p.title}: ${p.line.replace(/\.$/, '')} | ${A.studio.name}`, ogTitle: `${p.title}: ${p.line}`, description: clip(`${p.line} ${p.leads.join(' ')}`.trim(), 200),
-    head: '<link rel="stylesheet" href="/css/desk.css">', clip: p.media.length > 1 && !p.embed ? clips(p.media, { sizes: '(min-width: 1300px) 1200px, 100vw', label: 'Choose a clip' }) : '',
-    embed: p.embed ? { ...p.embed, note: p.embed.note || '', pic: img(p.embed.still ? { src: p.embed.still, w: 1280, h: 720, pixel: true, alt: '' } : { ...p.cover, alt: '' }, { sizes: '(min-width: 1300px) 1200px, 100vw' }) } : null,
+    head: '<link rel="stylesheet" href="/css/desk.css">', clip: p.media.length > 1 && !p.embed ? clips([...p.media.slice(1), p.media[0]], { sizes: '(min-width: 1300px) 1200px, 100vw', label: 'Choose a clip' }) : '',
+    embed: p.embed ? { ...p.embed, note: p.embed.note || '', pic: img(p.embed.still ? { src: p.embed.still, pixel: p.embed.pixel, alt: '' } : { ...p.cover, alt: '' }, { sizes: '(min-width: 1300px) 1200px, 100vw' }) } : null,
     getting: !!(g || D.length || p.notes.length || product), downloads: D, getDoors: [g && !D.length ? { ...g, cls: '' } : null, src ? { ...src, cls: 'quiet' } : null, !g && product ? { ...product, cls: '' } : null].filter(Boolean).map((d) => ({ ...d, url: abs(d.url) })),
     getFacts: [p.price, p.version && `Version ${p.version}`, p.platform.join('. ')].filter(Boolean).join('. ') + '.',
     long: p.title.length > 15, soonMail: p.out ? 'Hear about the next one' : 'Email me when it is out',
@@ -357,8 +373,9 @@ page('/hire/', {
 
 /* ---------- the old "all work" address, and the page for addresses that do not exist ---------- */
 page('/work.html', {
-  template: 'all.html', here: '/#work', cls: 'all', robots: 'noindex', title: `Everything I have made | ${A.studio.name}`, description: 'A plain list of every project.',
-  rows: order.map((p) => ({ ...p, when: month(p.date) }))
+  template: 'all.html', here: '/#work', cls: 'all', robots: 'noindex', title: `Every ${A.studio.name} release`, description: 'Every app, wallpaper and tool, in a plain list.',
+  outRows: outs.map((p) => ({ ...p, pic: img({ ...p.cover, alt: '' }, { sizes: '(min-width: 900px) 24vw, 40vw' }), facts: [p.platform.join('. '), p.price].filter(Boolean).join('. ') + '.' })),
+  benchRows: order.filter((p) => !p.out).map((p) => ({ ...p, says: p.bench || p.line }))
 });
 page('/404.html', { template: '404.html', cls: 'lost', robots: 'noindex', title: `Nothing down here | ${A.studio.name}`, description: 'This page does not exist.', accent: '#6fb7c9' });
 
@@ -375,7 +392,7 @@ if (out !== root) {
   for (const p of all.filter((x) => x.landing)) for (const n of fs.readdirSync(path.join(root, p.id))) if (n !== 'making') place(path.join(root, p.id, n), path.join(out, p.id, n));
 }
 for (const p of pages) put(p.url.endsWith('/') ? p.url + 'index.html' : p.url, p.html);
-for (const p of all.filter((x) => x.made)) put(`${p.id}/cover.svg`, lettering(p));
+for (const p of all.filter((x) => x.made && x.hasPage)) put(`${p.id}/cover.svg`, lettering(p));
 const urls = pages.filter((p) => p.list).map((p) => p.url).concat(all.filter((p) => p.landing).map((p) => p.url));
 put('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...new Set(urls)].sort((a, b) => (a.length - b.length) || (a < b ? -1 : 1)).map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n') + '\n</urlset>\n');
 console.log(`Wrote ${pages.length} pages for ${all.length} projects (${outs.length} out, ${all.length - outs.length} on the bench)${secret ? ', private ones included,' : ''} to ${path.relative(process.cwd(), out) || '.'}`);

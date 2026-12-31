@@ -5,7 +5,7 @@
     <h1>{{person.name}}</h1>
     <p class="cv-role">{{person.role}}, {{person.place}}</p>
     <p class="cv-open">{{person.availability}}</p>
-    <p class="cta"><a class="btn ink" href="mailto:{{person.email}}">{{person.email}}</a><a class="btn line" href="{{resume.url}}">{{resume.label}}</a></p>
+    <p class="cta"><a class="btn ink" href="mailto:{{person.email}}">{{person.email}}</a>{{#resume}}<a class="btn line" href="{{url}}">{{label}}</a>{{/resume}}{{^resume}}<button type="button" class="btn line js-print" hidden>Print or save as PDF</button>{{/resume}}</p>
     <p class="else">{{#links}}<a href="{{url}}">{{label}}</a>{{/links}}</p>
   </header>
 

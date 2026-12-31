@@ -99,7 +99,7 @@ class NightDesk {
     let k = Math.min(C.V / H, C.V * C.asp / W); // the picture covers the page
     if (page && this.slot) {
       const a = this.pin.getBoundingClientRect(), b = this.slot.getBoundingClientRect(); this.box = { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, w: b.width, h: b.height }; k = Math.max(k, C.sw / b.width / Z / .98);
-      const words = this.el.querySelector('.desk-words'), end = b.bottom - a.top; this.fade = words && words.getBoundingClientRect().top > b.bottom - 8 ? [end + 24, end + 170] : [H * .72, H]; // words under the monitor lie on plain dark
+      const words = this.el.querySelector('.desk-words'), end = b.bottom - a.top; this.fade = words && words.getBoundingClientRect().top > b.bottom - 8 ? [end + 24, end + 170] : [H * .8, H]; // words under the monitor lie on plain dark
       this.end = { d: C.sw / (b.width * k) }; this.mon.style.width = b.width + 'px'; this.mon.style.height = b.width * C.sh / C.sw + 'px';
     } else {
       const slack = (C.V * C.asp - W * k) / 2; this.vx = C.cx; if (n === 'wide' && W * k < 1) this.vx = clamp(C.sw / 2 / Z + .03 - W * k / 2, C.cx - slack, C.cx + slack);

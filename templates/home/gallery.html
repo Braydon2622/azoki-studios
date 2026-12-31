@@ -7,6 +7,7 @@
       <button type="button" data-kind="sea" aria-pressed="false">{{sea.title}}</button>
       <button type="button" data-kind="reef" aria-pressed="false">{{reef.title}}</button>
     </div>
+    <p class="gal-now">{{realm.title}}</p>
     <div class="gal-cap" aria-live="polite"><h3>The High Pass</h3><p>A dragon wakes above the snow. One rider keeps going.</p></div>
 
     <div class="gal-world" data-for="realm">
@@ -40,6 +41,7 @@
       </ul>
     </div>
 
+    <button type="button" class="btn quiet gal-more" data-do="more">Controls</button>
     <div class="gal-play">
       <label class="hour"><span>Time of day</span><input type="range" min="0" max="24" step="0.1" value="23.6"><output>23:36</output></label>
       <div class="acts" data-for="realm" role="group" aria-label="Weather"><button type="button" data-sky="clear" aria-pressed="true">Clear</button><button type="button" data-sky="rain" aria-pressed="false">Rain</button><button type="button" data-sky="storm" aria-pressed="false">Storm</button></div>
@@ -51,5 +53,5 @@
   </div>
   <button type="button" class="btn gal-back" hidden>Back to the page</button>
 </section>
-<script type="application/json" id="desk-data">{"realm":{{{json.realm}}},"sea":{{{json.sea}}},"reef":{{{json.reef}}},"projects":[{{#projects}}{"id":"{{id}}","title":"{{title}}","kind":"{{kind}}","line":"{{line}}","url":"{{url}}","pic":"{{cover.src}}","alt":"{{cover.alt}}"{{#pixelCover}},"pixel":1{{/pixelCover}}{{#cover.pixel}},"pixel":1{{/cover.pixel}},"get":"{{#getLink}}{{url}}{{/getLink}}","getLabel":"{{#getLink}}{{label}}{{/getLink}}","downloads":[{{#downloads}}{"os":"{{os}}","url":"{{url}}"}{{^_last}},{{/_last}}{{/downloads}}]}{{^_last}},{{/_last}}{{/projects}}]}</script>
+<script type="application/json" id="desk-data">{"resume":"{{resumeUrl}}","realm":{{{json.realm}}},"sea":{{{json.sea}}},"reef":{{{json.reef}}},"projects":[{{#projects}}{"id":"{{id}}","title":"{{title}}","kind":"{{kind}}","line":"{{line}}","url":"{{url}}","pic":"{{cover.src}}","alt":"{{cover.alt}}"{{#pixelCover}},"pixel":1{{/pixelCover}}{{#cover.pixel}},"pixel":1{{/cover.pixel}},"get":"{{#getLink}}{{url}}{{/getLink}}","getLabel":"{{#getLink}}{{label}}{{/getLink}}","downloads":[{{#downloads}}{"os":"{{os}}","url":"{{url}}"}{{^_last}},{{/_last}}{{/downloads}}]}{{^_last}},{{/_last}}{{/projects}}]}</script>
 <script type="module" src="/js/desk/home.js"></script>

@@ -15,7 +15,7 @@ export class Lens {
   move(dt) { const k = reduce ? 1 : 1 - Math.exp(-dt * 13); this.x += (this.tx - this.x) * k; this.y += (this.ty - this.y) * k; this.cv.style.transform = `translate(${(this.x - this.S / 2).toFixed(1)}px,${(this.y - this.S / 2).toFixed(1)}px)`; }
   draw(now) {
     const A = this.L && this.L.R && this.L.R.L; if (!A || !A.cols || !A.F['cell' + A.flip] || A.gl.isContextLost()) return; if (reduce) this.move(1); if (now - (this.last || 0) < 40 && now < 1e8) return; this.last = now;
-    const S = this.S, d = Math.min(devicePixelRatio || 1, 2), px = Math.round(S * d); if (this.cv.width !== px) this.cv.width = this.cv.height = px;
+    const S = this.S, d = Math.min(devicePixelRatio || 1, 2), px = Math.round(S * d); if (this.cv.width !== px || this.cv.height !== px) this.cv.width = this.cv.height = px;
     const cw = A.cw / A.dpr, ch = A.ch / A.dpr, cx = this.x / cw, cy = this.y / ch, nx = Math.ceil(S / ZOOM / cw / 2) + 1, ny = Math.ceil(S / ZOOM / ch / 2) + 1, c0 = Math.floor(cx) - nx, r0 = Math.floor(cy) - ny, n = nx * 2 + 1, m = ny * 2 + 1, gl = A.gl, ink = new Uint8Array(n * m * 4), pap = new Uint8Array(n * m * 4);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, A.F['cell' + A.flip]); gl.readBuffer(gl.COLOR_ATTACHMENT0); gl.readPixels(c0, r0, n, m, gl.RGBA, gl.UNSIGNED_BYTE, ink); gl.readBuffer(gl.COLOR_ATTACHMENT1); gl.readPixels(c0, r0, n, m, gl.RGBA, gl.UNSIGNED_BYTE, pap); gl.readBuffer(gl.COLOR_ATTACHMENT0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const c = this.cv.getContext('2d'), w = cw * ZOOM, h = ch * ZOOM; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, S, S); c.save(); c.beginPath(); c.arc(S / 2, S / 2, S / 2 - 1, 0, 7); c.clip(); c.fillStyle = '#05030a'; c.fillRect(0, 0, S, S); c.textAlign = 'center';

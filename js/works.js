@@ -24,7 +24,11 @@
    status     a few words when 'out' or 'bench' is not the whole truth
    bench      an 'out' project that is still being worked on: one line. It then shows in
               the main list AND on the bench.
-   feature    1, 2, 3 ... gives it a big place on the home page, in that order
+   feature    1, 2, 3 ... gives it a big place on the home page, in that order. The others share
+              one row. (A wallpaper that already runs in the gallery at the top gets a short
+              card under it, so nothing is shown twice at full size)
+   solved     the home page line: what was hard and what came out of it, in plain words
+              somebody understands without reading the case study
    landing    true when a hand made product page already lives in its folder. The build
               leaves that page alone and puts the case study at /<id>/making/
    date       first release, 'YYYY-MM-DD'.   updated: last release
@@ -48,6 +52,7 @@
    groups     { title, items: [[name, text], ...] }
    downloads  files on this site: { os: 'Mac' or 'Windows', url }
    links      get, demo, source, product: { label, url }   (a plain address works too)
+              hold: 'why' on a link keeps it off the site until you take the hold away
    notes      small print: a list of texts
    case       the case study, see below
 
@@ -56,9 +61,12 @@
    result     one line
    role, tools (a list), status
    problem    text, or a list of paragraphs
-   hard       { title, broke, fix, proof }   broke, fix: text or a list of paragraphs
-   figure     { id, do, still }   id: a working figure in js/figures. do: what the visitor
-              should try. still: the picture shown when scripts are off
+   hard       { title, broke, fix, proof, labels }   broke, fix: text or a list of paragraphs.
+              Their headings are "What broke" and "What fixed it". Nothing really broke? Give
+              your own two in labels: ['What makes it hard', 'How it works now']
+   figure     { id, do, still, home }   id: a working figure in js/figures. do: what the visitor
+              should try. still: the picture shown when scripts are off. home: true puts the same
+              figure in the project's place on the home page
    compare    { before, after, alt, caption }   two pictures of the same size with a divider
    steps      [label, one line], in order. The build draws the diagram.
    code       { title, lang, file, url, note, text }   real code, copied, never tidied up
@@ -90,11 +98,13 @@ window.AZOKI = {
       'I am a loan officer in Metro Detroit who builds software and ships it: live wallpapers, desktop creatures, a glass thing that eats words, and one vinyl figure.',
       'I am looking for creative technologist work, where I can make things people want to play with and make AI useful for a team.'
     ],
-    how: 'I set the idea, the look and the rules, and I decide what gets thrown away. I build with Claude Code, and I say so.',
+    how: 'I set the idea, the look and the rules, and I decide what gets thrown away. I build with Claude Code, and most project pages say what it did.',
     email: 'hello@azokistudios.com',
     photo: { src: 'assets/braydon.jpg', w: 480, h: 480, alt: 'Braydon Hart, smiling, in a light blue shirt', round: true },
     links: {
-      resume: { label: 'Resume (PDF)', url: 'https://braydonhartai.com/Braydon-Hart-Creative-Resume.pdf' },
+      /* The PDF still says other things than this site: Director to the present day, wallpapers on sale, 68 creatures,
+         228 tests. Update it, then delete the hold and every Resume button comes back. Until then /hire/ prints as one. */
+      resume: { label: 'Resume (PDF)', url: 'https://braydonhartai.com/Braydon-Hart-Creative-Resume.pdf', hold: 'the PDF is older than this page' },
       linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/braydon-hart-392336209/' },
       github: { label: 'GitHub', url: 'https://github.com/Braydon2622' },
       portfolio: { label: 'Personal portfolio', url: 'https://braydonhartai.com' },
@@ -102,21 +112,26 @@ window.AZOKI = {
     }
   },
 
+  /* ---------- the home page: one line under the heading of the work ---------- */
+  home: {
+    work: 'For each of these I set the idea, the look and the rules, and decided what to cut.'
+  },
+
   /* ---------- the /hire/ page ---------- */
   hire: {
-    title: 'I can build the thing in the meeting notes.',
+    title: 'I build the thing everyone keeps describing in meetings.',
     line: 'Bring me an idea that is hard to explain in a slide. I will turn it into something people can touch, then finish it.',
     /* each offer names its evidence: project ids from below, or an outside page */
     offers: [
       {
         title: 'Working prototypes of odd ideas',
-        text: 'An ocean made of text. A village that moves out of the way of your files. I take a strange sentence and build the version you can click, so everyone can stop imagining it.',
+        text: 'An ocean made of text. A village that moves out of the way of your files. I take a strange sentence and build the version you can click, so everyone can argue about the real thing.',
         evidence: ['codesea', 'hearthside']
       },
       {
-        title: 'Real time graphics that run on ordinary computers',
-        text: 'WebGL2 shaders, creature movement, light and weather, in a browser or a desktop app. I measure what they cost, because a wallpaper that slows your computer down gets deleted.',
-        evidence: ['coderealm', 'desktop-reef', 'hearthside']
+        title: 'Real time graphics for the desktop and the browser',
+        text: 'Shaders, creature movement, light and weather, in a browser or a desktop app. On Hearthside I measured every step and cut the CPU use by about half, on my own laptop.',
+        evidence: ['hearthside', 'coderealm', 'desktop-reef']
       },
       {
         title: 'Characters and small products, finished',
@@ -124,8 +139,8 @@ window.AZOKI = {
         evidence: ['gremlets', 'winterville']
       },
       {
-        title: 'AI tools that people keep using',
-        text: 'I built a text message coach that all nine loan officers on the team I led used every day. Then I built one that follows a sales call and suggests the next line, with a test suite you can read.',
+        title: 'AI tools that people actually used',
+        text: 'I built a text message coach that all nine loan officers on the team I led used every day. Then I built a call coach that suggests the next line. It is tested on 45 practice calls and has not been used on a real one yet. The tests are public.',
         evidence: [
           { label: 'Sales Text Cheat Code', url: 'https://braydonhartai.com/#text-coach' },
           { label: 'Sales Call Cheat Code on GitHub', url: 'https://github.com/Braydon2622/sales-cheat-code-live' }
@@ -140,7 +155,7 @@ window.AZOKI = {
       { when: '2022 to 2024', what: 'Loan officer', text: 'Top closer in the company in 2023. 84 loans in under two years.' },
       { when: '2022 to 2024', what: 'Physical products', text: 'Drew a character, modeled it in Blender, designed the box and had it made by a factory. No AI touched it.' }
     ],
-    straight: 'My job title has never been creative technologist. The work on this site is the argument.',
+    straight: 'I did all of this around a day job in lending. I would like it to be the day job.',
     tools: [
       ['Graphics', ['WebGL2', 'GLSL', 'JavaScript', 'Web Audio']],
       ['Apps', ['Rust', 'Tauri', 'Swift', 'AppKit', 'TypeScript']],
@@ -180,6 +195,7 @@ window.AZOKI = {
       title: 'Code Realm',
       kind: 'Live wallpaper',
       line: 'Ten paintings that move behind your desktop icons, drawn live in coloured letters.',
+      solved: 'Moving letters flicker. Each one now keeps its place until another fits clearly better.',
       stage: 'out',
       feature: 1,
       landing: true,
@@ -245,7 +261,7 @@ window.AZOKI = {
         tools: ['WebGL2', 'GLSL', 'JavaScript', 'Rust', 'Tauri'],
         problem: 'A painting made of letters has a habit of turning into grey noise. Make it move and the noise starts to crawl. I wanted a knight you can recognise from across the room, and a page of type when you lean in, and I wanted both while the grass was blowing.',
         hard: {
-          title: 'Match the shape, then hold on to it',
+          title: 'Letters flickered until each one had to be clearly beaten',
           broke: [
             'The usual way to draw with text is to line letters up from light to heavy, then give each spot the one with the right amount of ink. That works for fog. It does not work for a sword. The blade and the sky behind it are both fairly bright, so the edge between them melts.',
             'Then things move. Two letters score almost the same, and the spot flips between them many times a second. The whole picture itches.'
@@ -302,6 +318,7 @@ window.AZOKI = {
       title: 'Code Sea',
       kind: 'Live wallpaper',
       line: 'A living ocean behind your desktop icons, drawn entirely in text.',
+      solved: 'A whale made of letters looks flat. So every letter blocks the light, and the whale casts a shadow on the reef.',
       stage: 'out',
       feature: 2,
       landing: true,
@@ -380,19 +397,20 @@ window.AZOKI = {
         problem: 'An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a humpback that fills the screen and reads as a body, not as a spilled keyboard. Every part of it has to be one character in one box of a grid.',
         hard: {
           title: 'A whale made of letters starts out flat',
+          labels: ['What makes it hard', 'How it works now'],
           broke: [
             'Each animal is a 3D shape broken into points, and the points fall into the grid. When the whale comes through that is up to 53,290 points in one frame. It puts letters in the right places and gives you a sticker of a whale.',
             'Two things are missing. The outline is a mess, because a box can hold only one letter and the line runs through it at any angle. Averaging the angles makes it worse: a line going left and a line going right are the same line, but add them up and they cancel to nothing. And text does not cast shadows.'
           ],
           fix: [
             'For the outline, every direction is doubled before it is added and halved after. Left and right now agree, so the box knows which way its line runs and picks a dash, a bar or a slash. Boxes inside the body take a letter tied to the skin, so the pattern swims with the animal.',
-            'For the shadow, the light treats letters as solid. Every box walks up its own ray of sun, looks at twelve boxes on the way, and gets darker for each one that is full. Now the whale swims over the reef and the reef goes dim. That is the difference between a whale and a sticker.'
+            'For the shadow, the light treats letters as solid. Every box walks up its own ray of sun, looks at twelve boxes on the way, and gets darker for each one that is full. Now the whale swims over the reef and the reef goes dim. That dark patch is what gives it weight.'
           ],
           proof: 'It runs live on this site. Send the whale through and watch the sunlight under it.'
         },
         figure: {
           id: 'letter-shadows',
-          do: 'Drag the whale across the light. Then switch the shadows off, and see how fast it turns back into a sticker.',
+          do: 'Drag the whale across the light. Then switch the shadows off, and see how fast it goes flat again.',
           still: 'assets/sea-whale.jpg'
         },
         steps: [
@@ -440,6 +458,7 @@ window.AZOKI = {
       title: 'Desktop Reef',
       kind: 'Live wallpaper',
       line: 'A tropical lagoon that grows around your desktop icons.',
+      solved: 'Lighting the whole sea floor is too much work for one frame. It is redone in ten strips, one per frame, and the fish keep swimming.',
       stage: 'out',
       feature: 3,
       landing: true,
@@ -506,7 +525,7 @@ window.AZOKI = {
         tools: ['WebGL2', 'GLSL', 'JavaScript', 'Rust', 'Tauri'],
         problem: 'Most wallpapers would look the same on anybody\'s computer. I wanted one that is about yours, where the mess on your desktop is the map. That means the whole sea floor has to be rebuilt when you move an icon, and lit again every time the sun moves, which is always.',
         hard: {
-          title: 'Ten thin strips instead of one long frame',
+          title: 'Lighting the whole sea floor at once stops the fish',
           broke: [
             'Your icons become a height map. Each one raises an island, and coral, rock and sand are drawn on top. To light that, every pixel looks around itself 14 times for soft shade, then takes 26 steps toward the sun to see if something is in the way.',
             'Do all of it in one frame and that frame runs long. The fish stop, then jump. On a page you might forgive that. On a wallpaper you see it all day.'
@@ -527,7 +546,7 @@ window.AZOKI = {
           ['Raise', 'Each icon lifts an island out of the water. Noise shapes the shore.'],
           ['Plant', 'Coral takes its colour from the icons nearby.'],
           ['Draw', 'The sea floor becomes three pictures: colour, height and glow.'],
-          ['Light', 'Shade and sun shadows, ten strips at a time, as the sun moves.'],
+          ['Light', 'Shade and sun shadows, one strip per frame, ten strips in all.'],
           ['Flood', 'Waves, ripples, tide, and light dancing on the sand.'],
           ['Fill', 'Fish below, boats above, weather over all of it.']
         ],
@@ -559,8 +578,8 @@ light(s, i=0, a=1){
           'The lagoon on this site is the real wallpaper. Drag an icon and the beach moves.',
           'All 94 pictures, from palms and boats to the little file icons, travel in two files, 821 KB together.',
           'The app can reach two addresses, both at open-meteo.com, and only for the weather.'
-        ],
-        ai: 'Designed, directed and shipped by me, built with Claude Code.'
+        ]
+        /* ai: missing on purpose. Say here who or what made the 94 pictures, and what Claude Code did */
       }
     },
 
@@ -570,9 +589,10 @@ light(s, i=0, a=1){
       title: 'Gremlets',
       kind: 'Desktop companions',
       line: 'Fifty tiny pixel creatures that walk on your windows and garden while you work.',
+      solved: 'A clear sheet over your screen takes every click or none. Mine wakes up only when the pointer is on a creature, so every other click goes to your apps.',
       stage: 'out',
-      status: 'Out for Mac, with a redesign in TestFlight',
-      bench: 'Version 2.3.0 is out for Mac. A redesign is in TestFlight now.',
+      status: 'Out for Mac',
+      bench: 'Version 2.3.0 is out for Mac. An iPhone app is in TestFlight.',
       feature: 4,
       date: '2026-11-06', updated: '2026-12-28',
       version: '2.3.0',
@@ -588,7 +608,7 @@ light(s, i=0, a=1){
         { src: 'assets/site/gremlets-evening.mp4', poster: 'assets/site/gremlets-evening.png', w: 1280, h: 720, pixel: true, alt: 'Eight Gremlets at dusk: a rabbit strolls along the top of a window, a potato sleeps next to it, a small flame jumps up to join them and the rest are on the moss below', caption: 'An evening scene, put together from the real sprites' }
       ],
       walkers: ['Mossfawn', 'Flurrie', 'Kindlet', 'Lilypip', 'Capyzen', 'Dandelet', 'Alpocco', 'Swirlby'],
-      embed: { url: 'https://braydonhartai.com/gremlets/web/', title: 'Gremlets, the web version', w: 1180, h: 664, still: 'assets/site/gremlets-evening.png', note: 'This is the earlier web version, a small habitat with some of the creatures. The Mac app lives on your real desktop and has all fifty.' },
+      embed: { url: 'https://braydonhartai.com/gremlets/web/', title: 'Gremlets, the web version', w: 1180, h: 664, still: 'assets/site/gremlets-web.jpg', note: 'This is the earlier web version, from before I cut the cast down. It still has some creatures that are not in the Mac app. The Mac app lives on your real desktop and has fifty.' },
       stills: [
         { src: 'assets/gremlets-bonsai.png', w: 1365, h: 114, pixel: true, alt: 'Seven stages of a small pixel bonsai, from a sprout to a full tree', caption: 'If you use Claude Code, each project can grow its own bonsai' },
         { src: 'assets/gremlets-homes.png', w: 1150, h: 208, pixel: true, alt: 'A toadstool cottage and a garden shed, each by day and by night', caption: 'The toadstool cottage and the shed, by day and by night' }
@@ -622,13 +642,13 @@ light(s, i=0, a=1){
       ],
       case: {
         title: 'A window is only a ledge where you can see it',
-        result: 'A signed Mac app with fifty original characters, 448 automated tests, and a redesign in TestFlight.',
+        result: 'A signed Mac app with fifty original characters and 448 automated tests.',
         role: 'I designed every creature and built the app, working with Claude',
         tools: ['Swift', 'AppKit', 'Core Animation', 'Swift Testing', 'Go'],
-        status: 'Version 2.3.0 is out for Mac. A redesign is in TestFlight.',
+        status: 'Version 2.3.0 is out for Mac. An iPhone app is in TestFlight.',
         problem: 'Focus apps like to punish you. Miss a day and the tree dies. I wanted the opposite: company, not a scoreboard. Small creatures that share your screen, get on with their own jobs, and treat the windows you already have open as the scenery.',
         hard: {
-          title: 'Real windows, solid ground, and not one stolen click',
+          title: 'Creatures that stand on your real windows and leave your clicks alone',
           broke: [
             'The Mac will tell you where every window is. It will not tell you which parts you can see. Treat every top edge as a ledge and you get a frog standing on nothing, because its window is hidden behind your browser.',
             'Clicks are worse. The creatures live on a clear sheet over your whole screen. A sheet like that takes every click or it takes none. You can write code that says "not for me", but the click is not passed on to the app underneath. It is just gone.'
@@ -676,14 +696,14 @@ light(s, i=0, a=1){
           title: 'The game of tag that would not end',
           text: 'In one test, two Gremlets spent 45 minutes out of 60 playing tag. Every time the runner landed from a jump, the game quietly started over. They were having a lovely time. Now landing only uses up the time that is left, and there is a test that makes sure the game ends.'
         },
-        cut: 'In December I went through the app one feature at a time and asked what it was for. The answer was company that grows with your work, so a lot of things that were not that came out. The estimate was around 25,000 lines.',
+        cut: 'In December I had every feature reviewed against one question: does it help company that grows with your work? I cut what did not. The estimate was around 25,000 lines.',
         proof: [
           'The code is public, tests included.',
           'It is signed and notarized by Apple, so it opens like any other Mac app.',
           'The basics need no Accessibility or screen recording permission. The extras that need one ask first.'
         ],
         ai: 'I designed every creature and built the app working with Claude. The sprites are not from an image model: a program in the same repo draws them from parts and poses.',
-        next: 'A redesign, in TestFlight now.'
+        next: 'The iPhone app, which is in TestFlight now.'
       }
     },
 
@@ -693,6 +713,7 @@ light(s, i=0, a=1){
       title: 'Hearthside',
       kind: 'Live wallpaper',
       line: 'A painted village that rearranges itself around your desktop icons.',
+      solved: 'Drop an icon and the whole village is worked out again in 24 milliseconds, on about half the CPU of my first version. Try it here.',
       stage: 'out',
       status: 'Early version out for Windows, still being built',
       bench: 'An early Windows version is out and the demo runs in your browser. I am still building the village.',
@@ -705,7 +726,7 @@ light(s, i=0, a=1){
       light: '#e59a5c',
       cover: { src: 'assets/hearthside-sunset.jpg', w: 1600, h: 900, alt: 'A village of tiled roofs in a forest at sunset, seen from above, with clearings around the desktop icons' },
       lead: 'A small village seen from high above, living behind your icons. Icons get open ground under them, houses and trees step aside, and paths link the groups. Villagers, a cat and a dog stroll the lanes. Drop an icon somewhere new and the ground ripples out from where it landed.',
-      embed: { url: 'https://braydon2622.github.io/hearthside/?hour=18.6', title: 'Hearthside, running in the page', w: 1280, h: 720 },
+      embed: { url: 'https://braydon2622.github.io/hearthside/?hour=18.6', title: 'Hearthside, running in the page', w: 1280, h: 720, still: 'assets/hearthside-night.jpg' },
       media: [
         { src: 'assets/loops/hearthside-sunset.mp4', poster: 'assets/loops/hearthside-sunset.jpg', w: 1280, h: 720, secs: 10, caption: 'Sunset', alt: 'The village from above in warm evening light. A hand moves one desktop icon, and houses and paths rebuild around it' },
         { src: 'assets/loops/hearthside-noon.mp4', poster: 'assets/loops/hearthside-noon.jpg', w: 1280, h: 720, secs: 10, caption: 'Noon', alt: 'The same desktop at noon. An icon is dropped between the houses and a clearing opens under it' },
@@ -741,8 +762,8 @@ light(s, i=0, a=1){
         'It reads where your icons are, never what they are called.'
       ],
       case: {
-        title: 'The clever part was cheap. The plumbing was not',
-        result: 'A village that rebuilds itself around your icons in 24 milliseconds, using about half the CPU of the version I started with.',
+        title: 'The village was cheap to rebuild. Drawing it was not',
+        result: 'It works out the whole village again in 24 milliseconds when you drop an icon, on about half the CPU of the version I started with.',
         role: 'Designed, directed and shipped by me, built with Claude Code',
         tools: ['Rust', 'Tauri', 'JavaScript', 'WebGL2', 'GLSL', 'PowerShell'],
         status: 'Windows installer 0.1.0 is out. I am still working on it.',
@@ -762,7 +783,7 @@ light(s, i=0, a=1){
         figure: {
           id: 'land-field',
           do: 'Drag an icon and let go. Switch to Hills to see what decides where the houses can stand.',
-          still: 'assets/hearthside-noon.jpg'
+          still: 'assets/hearthside-noon.jpg', home: true
         },
         compare: {
           before: { src: 'assets/hearthside-before.jpg', w: 1600, h: 900, label: 'Squares' },
@@ -809,6 +830,7 @@ light(s, i=0, a=1){
       title: 'Winterville',
       kind: 'Desktop game',
       line: 'A snowy pixel town along the bottom of your screen that grows a little every day you visit.',
+      solved: 'It covers your screen and still lets clicks through. Only a click on the town itself belongs to the town.',
       stage: 'out',
       landing: true,
       date: '2026-11-27', updated: '2026-12-16',
@@ -868,15 +890,21 @@ light(s, i=0, a=1){
         'Stills are from a test build, taken over a plain backdrop.'
       ],
       case: {
-        title: 'The town gets your desktop. You keep your clicks',
+        title: 'A desktop game that lets your clicks through',
         result: 'A desktop game you can leave running all day, out and free for Mac.',
         role: 'Made by me at Azoki Studios',
         problem: 'A game wants your attention. A desktop is where you are trying to give it to something else. I wanted a place that feels alive in winter and rewards you for coming back once a day, and that has the manners to leave you alone the rest of the time.',
         hard: {
-          title: 'On top of everything, in the way of nothing',
+          title: 'It covers your screen and still lets every click through',
+          labels: ['What makes it hard', 'How it works now'],
           broke: 'The town has to sit in front of your windows, or snow could never land on them. But anything in front of your windows is also in front of your work. One stolen click in the middle of an email and the whole town gets deleted.',
           fix: 'The game is a see through window over your desktop. A click passes straight through it to your app, unless it lands on something in the town: a villager, a visitor, a building. It looks at where your windows are so snow can settle on them, and it looks at nothing inside them. When you are in a call the town goes quiet, and it asks how it went afterwards.',
           proof: 'The clips on the Winterville page were filmed with a phone on a real MacBook, with a browser and a music player open behind the snow.'
+        },
+        figure: {
+          id: 'click-through',
+          do: 'Click around. Snow passes the click to the window behind it, a villager or a building keeps it. Then switch to One solid sheet and try to finish the list. This is a small model made for this page, not the game itself.',
+          still: 'assets/figures/click-through.jpg'
         },
         steps: [
           ['Notice', 'Where your windows are, how long you have been away, whether a call is on.'],
@@ -898,6 +926,7 @@ light(s, i=0, a=1){
       title: 'Hyaline',
       kind: 'Browser extension',
       line: 'A glass creature that crawls across your web pages and eats words.',
+      solved: 'The glass bends the live words behind it, and it eats some of them. One click puts every word back.',
       stage: 'out',
       date: '2026-11-30',
       version: '4.4.0',
@@ -913,12 +942,12 @@ light(s, i=0, a=1){
         { src: 'assets/loops/hyaline-maglev.mp4', poster: 'assets/loops/hyaline-maglev.jpg', w: 1280, h: 720, secs: 9, caption: 'Maglev, laying its own rail', alt: 'A train of glass capsules glides down a white page on a thin rail' }
       ],
       stills: [
-        { src: 'assets/hyaline-crystal.jpg', w: 1600, h: 1000, alt: 'Crystal, a centipede of clear glass beads', caption: 'Crystal' },
-        { src: 'assets/hyaline-lattice.jpg', w: 1600, h: 1000, alt: 'Lattice, glass beads with a wireframe solid inside each one', caption: 'Lattice' },
-        { src: 'assets/hyaline-spider.jpg', w: 1600, h: 1000, alt: 'Spider, a glass body on eight long legs', caption: 'Spider' },
-        { src: 'assets/hyaline-walker.jpg', w: 1600, h: 1000, alt: 'Walker, a four legged robot of glass panes', caption: 'Walker' },
-        { src: 'assets/hyaline-maglev.jpg', w: 1600, h: 1000, alt: 'Maglev, a train of glass capsules', caption: 'Maglev' },
-        { src: 'assets/hyaline-koi.jpg', w: 1600, h: 1000, alt: 'Koi, a glass fish with red markings', caption: 'Koi' }
+        { src: 'assets/hyaline-near-crystal.jpg', w: 820, h: 512, alt: 'Crystal, a centipede of clear glass beads', caption: 'Crystal' },
+        { src: 'assets/hyaline-near-lattice.jpg', w: 800, h: 500, alt: 'Lattice, glass beads with a wireframe solid inside each one', caption: 'Lattice' },
+        { src: 'assets/hyaline-near-spider.jpg', w: 640, h: 400, alt: 'Spider, a glass body on eight long legs', caption: 'Spider' },
+        { src: 'assets/hyaline-near-walker.jpg', w: 636, h: 398, alt: 'Walker, a four legged robot of glass panes', caption: 'Walker' },
+        { src: 'assets/hyaline-near-maglev.jpg', w: 880, h: 550, alt: 'Maglev, a train of glass capsules', caption: 'Maglev' },
+        { src: 'assets/hyaline-near-koi.jpg', w: 840, h: 525, alt: 'Koi, a glass fish with red markings', caption: 'Koi' }
       ],
       stats: [
         ['6', 'glass bodies, from a centipede to a koi'],
@@ -956,15 +985,21 @@ light(s, i=0, a=1){
         'Nothing it does is permanent. Switch it off or reload and the page is back. It never touches anything you can type in.'
       ],
       case: {
-        title: 'It can eat your page as long as it gives it back',
+        title: 'A glass creature that bends real words and puts every one back',
         result: 'A creature of clear glass that walks on any web page, out and free for Chrome and Edge.',
         role: 'Made by me at Azoki Studios',
         problem: 'The web is full of things that sit on top of the page and want something from you. I wanted a creature that lives in the page, touches the actual words, and wants nothing except a noun now and then.',
         hard: {
-          title: 'Real glass over live text, and no mess afterwards',
-          broke: 'A picture of glass on top of a page looks like a sticker. Real glass bends whatever is behind it, and here that is somebody else\'s article, which you are halfway through reading and would like to have back.',
+          title: 'Bending real text without damaging the page',
+          labels: ['What makes it hard', 'How it works now'],
+          broke: 'A picture of glass on top of a page looks stuck on. Real glass bends whatever is behind it, and here that is somebody else\'s article, which you are halfway through reading and would like to have back.',
           fix: 'The body is a chain of glass beads, and each bead is a small window that bends the page behind it through a refraction map, so the words really do warp as it walks over them. The marks its feet leave use the browser\'s own highlight layer. One click on Heal page puts every word back, and so does a reload.',
           proof: 'Watch the text under the koi in the clip. Those are the page\'s own letters, bending.'
+        },
+        figure: {
+          id: 'glass-words',
+          do: 'Drag the creature over the words, then press Heal page. The words are ordinary text on this page. The figure is a small model I made for this page, not the extension itself.',
+          still: 'assets/figures/glass-words.jpg'
         },
         steps: [
           ['Find', 'The words on the page.'],
@@ -991,6 +1026,7 @@ light(s, i=0, a=1){
       title: 'Coded Lens',
       kind: 'Web tool',
       line: 'Drop in a video or a photo and get it back as moving ASCII art.',
+      solved: 'Giving people a video usually takes a server. Here your own browser draws every frame and records it, so the file never leaves you.',
       stage: 'out',
       status: 'Live at codedlens.com',
       date: '2026-11-20',
@@ -999,7 +1035,7 @@ light(s, i=0, a=1){
       accent: '#dcd46f',   /* the moon in the Starry Night poster */
       cover: { src: 'assets/codedlens-starry.jpg', w: 1000, h: 750, alt: 'The Starry Night redrawn in thousands of coloured letters with Coded Lens' },
       lead: 'Give it a clip or a photo and every frame is rebuilt from coloured letters. Then download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clip never leaves your device.',
-      embed: { url: 'https://codedlens.com/', title: 'Coded Lens, running in the page', w: 1180, h: 664 },
+      embed: { url: 'https://codedlens.com/', title: 'Coded Lens, running in the page', w: 1180, h: 664, still: 'assets/codedlens-wave.jpg' },
       stills: [
         { src: 'assets/codedlens-starry-zoom.jpg', w: 900, h: 900, alt: 'A close up of the sky: blue and yellow letters, stars and plus signs', caption: 'Starry Night, close enough to read' },
         { src: 'assets/codedlens-wave.jpg', w: 1000, h: 750, alt: 'The Great Wave drawn in white characters on blueprint blue', caption: 'The Great Wave, in the Blueprint look' },
@@ -1027,15 +1063,21 @@ light(s, i=0, a=1){
       },
       notes: ['Free looks carry a small codedlens.com mark on what you export. Pro unlocks every look, clean exports and 4K.'],
       case: {
-        title: 'You can make video without a server if you let it play once',
+        title: 'A browser can make the video itself if you let it play once',
         result: 'A free tool that is live on the web, and the press behind nine posters that are for sale.',
         role: 'Made by me at Azoki Studios',
         problem: 'ASCII art looks great and is a chore to make, especially if it has to move. I wanted something you can use without reading anything: drop a clip in, choose the letters, get something you can post.',
         hard: {
-          title: 'Hand people a video without ever touching their file',
+          title: 'Making a video without ever receiving the file',
+          labels: ['What makes it hard', 'How it works now'],
           broke: 'The usual way is upload, wait in line, download. That means a server, a bill that grows with every visitor, and a pile of other people\'s videos I would rather not have.',
           fix: 'So there is no upload. Your own browser draws every frame. When you press record, it plays the clip once in real time and saves what it draws. A ten second clip takes ten seconds. It is not the fastest way to make a video, but it is private.',
           proof: 'The posters are the hard test. Print one at 32 by 24 inches and there is nowhere for a lazy letter to hide.'
+        },
+        figure: {
+          id: 'letter-press',
+          do: 'Pick a picture, or use one of your own: it stays on your device. Then record it and get a video back. This is a small model of the idea, made for this page. The real tool has ten looks and far more settings.',
+          still: 'assets/figures/letter-press.jpg'
         },
         steps: [
           ['Drop', 'A clip or a photo, opened by your browser.'],

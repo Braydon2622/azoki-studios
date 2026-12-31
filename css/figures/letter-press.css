@@ -1,0 +1,36 @@
+/* Coded Lens: a picture goes in, letters come out */
+[data-figure="letter-press"] { container-type: inline-size; }
+[data-figure="letter-press"] .fig-stage { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #0a0908; }
+[data-figure="letter-press"] .fig-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.lp-on .fig-stage > img { visibility: hidden; }
+.lp-cv { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.lp-on .lp-cv { opacity: 1; }
+.lp-own { position: relative; cursor: pointer; }
+.lp-own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.lp-own:focus-within { outline: 3px solid #fff6e6; outline-offset: 3px; }
+.lp-size { display: flex; flex: 1 1 280px; align-items: center; gap: 14px; min-height: 48px; font-size: 17px; }
+.lp-size input { flex: 1; min-width: 90px; height: 44px; accent-color: var(--lamp, #ffb268); cursor: pointer; }
+.lp-size output { min-width: 2.4em; font-variant-numeric: tabular-nums; }
+.lp-rec { min-width: 130px; justify-content: center; font-variant-numeric: tabular-nums; }
+.lp-say { min-height: 1.5em; font-size: 17px; }
+@container (max-width: 599.9px) {
+  [data-figure="letter-press"] .fig-stage { aspect-ratio: 4 / 5; }
+  .fx-seg { width: 100%; } .fx-seg button { flex: 1; padding-inline: 8px; }
+  .lp-own, .lp-rec { width: 100%; justify-content: center; } .lp-size { flex-basis: 100%; }
+}
+@container (min-width: 860px) { [data-figure="letter-press"] .fx-row { justify-content: space-between; } }
+
+/* controls: shared by the figures, written out in each file so that each can load alone */
+.fx { padding: 14px 6px 0; display: grid; gap: 14px; font-size: 16px; line-height: 1.4; }
+.fx-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.fx-seg { display: inline-flex; background: #1d1614; border-radius: 8px; padding: 3px; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .16); }
+.fx-seg button { min-height: 44px; padding: 8px 15px 10px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; line-height: 1.2; }
+.fx-seg button:hover { color: #fff; }
+.fx-seg button[aria-pressed="true"] { background: var(--lamp); color: var(--ink); font-weight: 600; }
+.fx-switch { min-height: 44px; padding: 8px 14px 10px 62px; position: relative; border: 0; border-radius: 8px; background: none; font-weight: 500; line-height: 1.2; text-align: left; }
+.fx-switch::before { content: ""; position: absolute; left: 6px; top: 50%; width: 46px; height: 26px; margin-top: -13px; border-radius: 13px; background: #2a201c; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .4); transition: background .2s; }
+.fx-switch::after { content: ""; position: absolute; left: 10px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--soft); transition: transform .2s, background .2s; }
+.fx-switch[aria-pressed="true"]::before { background: var(--lamp); }
+.fx-switch[aria-pressed="true"]::after { transform: translateX(20px); background: var(--ink); }
+[data-figure="letter-press"] .fx :focus-visible { outline-color: var(--lamp); }   /* the plate is dark, whatever page it lies on */
+.fx-note { font-size: 15px; line-height: 1.45; color: var(--soft); max-width: 76ch; text-wrap: pretty; }

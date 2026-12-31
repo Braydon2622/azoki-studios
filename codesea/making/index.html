@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Letters look solid once they block the light: how I made Code Sea | Braydon Hart</title>
-<meta name="description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a...">
+<meta name="description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it.">
 <link rel="canonical" href="https://azokistudios.com/codesea/making/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/codesea/making/">
 <meta property="og:title" content="How I made Code Sea: Letters look solid once they block the light">
-<meta property="og:description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a...">
+<meta property="og:description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-codesea.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -69,12 +69,12 @@
   <section class="leaf hard">
     <p class="over">The hard part</p>
     <h2 class="grand">A whale made of letters starts out flat</h2>
-        <figure class="fig" data-figure="letter-shadows"><div class="fig-stage"><img src="/assets/figures/letter-shadows.jpg" srcset="/assets/small/figures-letter-shadows.webp 880w, /assets/figures/letter-shadows.jpg 1512w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Code Sea" width="1512" height="1018" loading="lazy" decoding="async"></div><figcaption>Drag the whale across the light. Then switch the shadows off, and see how fast it turns back into a sticker.</figcaption></figure>
+        <figure class="fig" data-figure="letter-shadows"><div class="fig-stage"><img src="/assets/figures/letter-shadows.jpg" srcset="/assets/small/figures-letter-shadows.webp 880w, /assets/figures/letter-shadows.jpg 1512w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Code Sea" width="1512" height="1018" loading="lazy" decoding="async"></div><figcaption>Drag the whale across the light. Then switch the shadows off, and see how fast it goes flat again.</figcaption></figure>
         <div class="twain">
-      <div class="prose"><h3>What broke</h3><p>Each animal is a 3D shape broken into points, and the points fall into the grid. When the whale comes through that is up to 53,290 points in one frame. It puts letters in the right places and gives you a sticker of a whale.</p>
+      <div class="prose"><h3>What makes it hard</h3><p>Each animal is a 3D shape broken into points, and the points fall into the grid. When the whale comes through that is up to 53,290 points in one frame. It puts letters in the right places and gives you a sticker of a whale.</p>
 <p>Two things are missing. The outline is a mess, because a box can hold only one letter and the line runs through it at any angle. Averaging the angles makes it worse: a line going left and a line going right are the same line, but add them up and they cancel to nothing. And text does not cast shadows.</p></div>
-            <div class="prose"><h3>What fixed it</h3><p>For the outline, every direction is doubled before it is added and halved after. Left and right now agree, so the box knows which way its line runs and picks a dash, a bar or a slash. Boxes inside the body take a letter tied to the skin, so the pattern swims with the animal.</p>
-<p>For the shadow, the light treats letters as solid. Every box walks up its own ray of sun, looks at twelve boxes on the way, and gets darker for each one that is full. Now the whale swims over the reef and the reef goes dim. That is the difference between a whale and a sticker.</p></div>
+            <div class="prose"><h3>How it works now</h3><p>For the outline, every direction is doubled before it is added and halved after. Left and right now agree, so the box knows which way its line runs and picks a dash, a bar or a slash. Boxes inside the body take a letter tied to the skin, so the pattern swims with the animal.</p>
+<p>For the shadow, the light treats letters as solid. Every box walks up its own ray of sun, looks at twelve boxes on the way, and gets darker for each one that is full. Now the whale swims over the reef and the reef goes dim. That dark patch is what gives it weight.</p></div>
           </div>
     <p class="check">It runs live on this site. Send the whale through and watch the sunlight under it.</p>
       </section>
@@ -144,7 +144,7 @@
   <div class="foot-row">
     <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="/#work">Work</a>
+      <a href="/work.html">Every release</a>
       <a href="/hire/">Hire me</a>
       <a href="mailto:hello@azokistudios.com">Email</a>
       <a href="https://github.com/Braydon2622">GitHub</a>

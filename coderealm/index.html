@@ -116,9 +116,10 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .closer { height: 250vh; } }
 .mk { margin-top: clamp(44px, 5vw, 76px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; } .mk a { font: 400 clamp(26px, 2.8vw, 42px)/1.2 var(--fell); text-underline-offset: 7px; text-decoration-thickness: 2px; padding: 8px 0; } .mk span { max-width: 44ch; } .foot a { display: inline-block; padding: 12px 0; } .foot { align-items: center; }
+@media (max-width: 760px) { .top .logo, .top .go, .ctl .go, .dk-os { min-height: 44px; display: inline-flex; align-items: center; } }
 </style>
 </head>
-<body>
+<body class="nolive"><script>document.body.classList.remove("nolive")</script><!-- without scripts every part shows as a still page -->
 <a class="sr" href="#main">Skip to content</a>
 <div class="stage" id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
 <header class="top">

@@ -1,5 +1,8 @@
 <section class="work" id="work" aria-labelledby="work-h">
-  <h2 class="work-h" id="work-h">{{outCount}} things that are out, and the hard part of each one.</h2>
+  <div class="work-top">
+    <h2 class="work-h" id="work-h">{{outCount}} things that are out, and the hard part of each one.</h2>
+    <p class="work-say">{{workSay}}</p>
+  </div>
   {{#work}}
   <article class="piece piece-{{look}}" id="{{id}}" style="--accent:{{accent}}" data-lit="{{accent}}">
     {{#walk}}
@@ -14,15 +17,9 @@
     {{#clip}}
     <div class="piece-pic">{{{clip}}}</div>
     {{/clip}}
-    {{#pics}}
-    {{#_first}}
-    <div class="piece-pic hung">
-    {{/_first}}
-    {{{.}}}
-    {{#_last}}
-    </div>
-    {{/_last}}
-    {{/pics}}
+    {{#fig}}
+    <figure class="fig" data-figure="{{id}}" data-far="give back"><div class="fig-stage">{{{still}}}</div><figcaption>{{act}}</figcaption></figure>
+    {{/fig}}
     {{#lagoon}}
     <div class="lagoon-water">{{{pic}}}</div>
     <div class="piece-say lagoon-words">
@@ -34,11 +31,11 @@
         <button type="button" data-to="{{id}}" data-still="/{{still}}" aria-pressed="false">{{title}}</button>
         {{/scenes}}
       </div>
-      <p class="piece-hard"><b>The hard part</b> {{hardLine}}.</p>
+      <p class="piece-hard"><b>The hard part</b> {{solved}}</p>
       <p class="doors">
         {{#wade}}<a class="btn" href="{{url}}">{{label}}</a>{{/wade}}
-        {{#getLink}}<a class="btn quiet" href="{{url}}" aria-label="{{label}}: {{title}}">{{label}}</a>{{/getLink}}
-        <a class="link" href="{{madeUrl}}" aria-label="How {{title}} was made">How it was made</a>
+        {{#getLink}}<a class="btn quiet" href="{{url}}">{{label}}<span class="vh">: {{title}}</span></a>{{/getLink}}
+        <a class="link" href="{{madeUrl}}">How it was made<span class="vh">: {{title}}</span></a>
       </p>
     </div>
     {{/lagoon}}
@@ -47,18 +44,28 @@
       <h3><a href="{{url}}">{{title}}</a></h3>
       <p class="piece-line">{{line}}</p>
       <div class="piece-more">
-        {{#hardLine}}
-        <p class="piece-hard"><b>The hard part</b> {{hardLine}}.</p>
-        {{/hardLine}}
-        <p class="doors">
-          {{#runLink}}<a class="btn" href="{{url}}" aria-label="{{label}}: {{title}}">{{label}}</a>{{/runLink}}
-          {{#seeLink}}<a class="btn" href="{{url}}" aria-label="{{label}}: {{title}}">{{label}}</a>{{/seeLink}}
-          {{#getLink}}<a class="btn quiet" href="{{url}}" aria-label="{{label}}: {{title}}">{{label}}</a>{{/getLink}}
-          {{#madeUrl}}<a class="link" href="{{madeUrl}}" aria-label="How {{title}} was made">How it was made</a>{{/madeUrl}}
-        </p>
+        {{> home/more.html}}
       </div>
     </div>
+    {{> home/frame.html}}
     {{/lagoon}}
   </article>
   {{/work}}
+  {{#hasRow}}
+  <div class="row">
+    {{#row}}
+    <div class="row-{{side}}">
+      {{#items}}
+      <article class="small" id="{{id}}" style="--accent:{{accent}}" data-lit="{{accent}}">
+        <div class="small-pic">{{{pic}}}</div>
+        <h3><a href="{{url}}">{{title}}</a></h3>
+        <p class="small-line">{{line}}</p>
+        {{> home/more.html}}
+        {{> home/frame.html}}
+      </article>
+      {{/items}}
+    </div>
+    {{/row}}
+  </div>
+  {{/hasRow}}
 </section>

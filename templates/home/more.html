@@ -1,0 +1,9 @@
+{{#solved}}
+<p class="piece-hard"><b>The hard part</b> {{solved}}</p>
+{{/solved}}
+<p class="doors">
+  {{#runLink}}<a class="btn" href="{{url}}" data-run>{{label}}<span class="vh">: {{title}}</span></a>{{/runLink}}
+  {{#seeLink}}<a class="btn" href="{{url}}">{{label}}<span class="vh">: {{title}}</span></a>{{/seeLink}}
+  {{#getLink}}<a class="btn quiet" href="{{url}}">{{label}}<span class="vh">: {{title}}</span></a>{{/getLink}}
+  {{#madeUrl}}<a class="link" href="{{madeUrl}}">How it was made<span class="vh">: {{title}}</span></a>{{/madeUrl}}
+</p>
