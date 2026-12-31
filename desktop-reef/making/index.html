@@ -96,21 +96,21 @@
   <section class="leaf listing">
     <div class="listing-say">
       <h2>Late light, in strips</h2>
-      <p>This is the shipped file, squeezed small by a tool, with line breaks put back. The short names are the tool's. I is how far the sun has moved, V is how many strips, Jt is the strip we are on. The scissor makes the graphics card touch only that strip.</p>
+      <p>This is the shipped file, squeezed small by a tool, with line breaks put back. The short names are the tool's. I is how far the sun has moved, $ is how many strips, te is the strip we are on. The scissor makes the graphics card touch only that strip.</p>
             <p class="from"><a href="/live/reef.js">live/reef.js, the file that ships</a></p>
           </div>
-    <pre tabindex="0" role="region" aria-label="Code: Late light, in strips"><code><span class="ln"><i aria-hidden="true">1</i><b>function</b> F(){
-</span><span class="ln"><i aria-hidden="true">2</i>  <b>let</b> L=d.sunDir, I=It&amp;&amp;Math.hypot(L[<u>0</u>]-It[<u>0</u>], L[<u>1</u>]-It[<u>1</u>], L[<u>2</u>]-It[<u>2</u>]);
-</span><span class="ln"><i aria-hidden="true">3</i>  <b>if</b>(!Qt&amp;&amp;I&gt;.<u>012</u>&amp;&amp;(Qt=L.slice(), Jt=<u>0</u>, T.sun=Qt), !Qt) <b>return</b>;
-</span><span class="ln"><i aria-hidden="true">4</i>  <b>let</b> V=Mt||I&gt;.<u>2</u>?<u>3</u>:<u>10</u>;
-</span><span class="ln"><i aria-hidden="true">5</i>  T.light(M, Jt/V, (Jt+<u>1</u>)/V), ++Jt&gt;=V&amp;&amp;(It=Qt, Qt=null, Jt=<u>0</u>)
+    <pre tabindex="0" role="region" aria-label="Code: Late light, in strips"><code><span class="ln"><i aria-hidden="true">1</i><b>function</b> _(){
+</span><span class="ln"><i aria-hidden="true">2</i>  <b>let</b> L=d.sunDir, I=Ht&amp;&amp;Math.hypot(L[<u>0</u>]-Ht[<u>0</u>], L[<u>1</u>]-Ht[<u>1</u>], L[<u>2</u>]-Ht[<u>2</u>]);
+</span><span class="ln"><i aria-hidden="true">3</i>  <b>if</b>(!ee&amp;&amp;I&gt;.<u>012</u>&amp;&amp;(ee=L.slice(), te=<u>0</u>, k.sun=ee), !ee) <b>return</b>;
+</span><span class="ln"><i aria-hidden="true">4</i>  <b>let</b> $=Tt||I&gt;.<u>2</u>?<u>3</u>:<u>10</u>;
+</span><span class="ln"><i aria-hidden="true">5</i>  k.light(w, te/$, (te+<u>1</u>)/$), ++te&gt;=$&amp;&amp;(Ht=ee, ee=null, te=<u>0</u>)
 </span><span class="ln"><i aria-hidden="true">6</i>}
 </span><span class="ln"><i aria-hidden="true">7</i>
-</span><span class="ln"><i aria-hidden="true">8</i>light(s, i=<u>0</u>, a=<u>1</u>){
-</span><span class="ln"><i aria-hidden="true">9</i>  <b>let</b> n=<b>this</b>.gl, h=Math.floor(i*<b>this</b>.H), m=Math.ceil(a*<b>this</b>.H);
-</span><span class="ln"><i aria-hidden="true">10</i>  s.sf.bind(), n.enable(n.SCISSOR_TEST), n.scissor(<u>0</u>, h, <b>this</b>.W, m-h),
+</span><span class="ln"><i aria-hidden="true">8</i>light(s, o=<u>0</u>, a=<u>1</u>){
+</span><span class="ln"><i aria-hidden="true">9</i>  <b>let</b> n=<b>this</b>.gl, l=Math.floor(o*<b>this</b>.H), x=Math.ceil(a*<b>this</b>.H);
+</span><span class="ln"><i aria-hidden="true">10</i>  s.sf.bind(), n.enable(n.SCISSOR_TEST), n.scissor(<u>0</u>, l, <b>this</b>.W, x-l),
 </span><span class="ln"><i aria-hidden="true">11</i>  <b>this</b>.shade.use().set({uH:s.hei, uPx:[<u>1</u>/<b>this</b>.W, <u>1</u>/<b>this</b>.H], uSun:<b>this</b>.sun, uU:<b>this</b>.U}),
-</span><span class="ln"><i aria-hidden="true">12</i>  $t(n), n.disable(n.SCISSOR_TEST)
+</span><span class="ln"><i aria-hidden="true">12</i>  Yt(n), n.disable(n.SCISSOR_TEST)
 </span><span class="ln"><i aria-hidden="true">13</i>}
 </span></code></pre>
   </section>

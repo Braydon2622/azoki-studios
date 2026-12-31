@@ -21,7 +21,7 @@
 // d.show(screen)  put something else on the monitor        d.light('#hex')  set the light by hand (null: read the screen again)
 // d.see(bool)     tell it whether it can be seen            d.destroy()      give everything back
 // It watches itself, too: off the page it stops drawing, and soon after it hands its graphics contexts back.
-import { reduce } from '../../live/stage.js?v=235';
+import { reduce } from '../../live/stage.js?v=236';
 import { Room, LAYOUT, SCREEN_Z as Z } from './room.js';
 import { Screen } from './screen.js';
 

@@ -1,5 +1,5 @@
 // A reading glass for Code Realm. It asks the graphics card which letter each cell holds and sets it bigger.
-import { reduce } from '../../live/stage.js?v=235';
+import { reduce } from '../../live/stage.js?v=236';
 const ZOOM = 5.4;
 export class Lens {
   constructor(mon) {

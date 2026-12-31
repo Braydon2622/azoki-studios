@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="../live/stage.js?v=235">
-<link rel="stylesheet" href="../live/stage.css?v=235">
+<link rel="modulepreload" href="../live/stage.js?v=236">
+<link rel="stylesheet" href="../live/stage.css?v=236">
 <style>
 :root { --ink: #0c0a08; --soot: #14110d; --text: #efe3c8; --mute: rgba(239, 227, 200, .72); --hi: #f0b25a; --hi2: #f7c57d; --on: #1a1108; --line: rgba(239, 227, 200, .16); --pad: clamp(20px, 5vw, 80px); --r: 3px;
   --fell: "IM Fell English", Georgia, "Times New Roman", serif; --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -239,7 +239,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 <footer class="foot"><p>Made by me, Braydon Hart, with Claude Code. Azoki Studios, Metro Detroit.</p><nav aria-label="Footer"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a><a href="https://azokimarket.com/">Shop</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
-import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';
+import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=236';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage'), small = innerWidth < 700;
 downloads(); if (TOUCH) $('#tip').textContent = 'This is the real wallpaper, running. Tap it for a gust of wind.';
 const secs = $$('[data-scene]'), order = ['vigil', ...$$('.realm').map((r) => r.id)], LET = small ? 7 : 10;

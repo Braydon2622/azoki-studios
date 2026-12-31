@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="../live/stage.js?v=235">
-<link rel="stylesheet" href="../live/stage.css?v=235">
+<link rel="modulepreload" href="../live/stage.js?v=236">
+<link rel="stylesheet" href="../live/stage.css?v=236">
 <style>
 :root { --ink: #0c2f3a; --text: #12323c; --mute: rgba(18, 50, 60, .82); --hi: #0c2f3a; --hi2: #17505f; --on: #fff; --line: rgba(18, 50, 60, .22); --sea: #1a9bab; --pad: clamp(20px, 5vw, 84px); --r: 999px;
   --display: "Caprasimo", "Cooper Black", Georgia, serif; --mono: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -108,7 +108,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
 <section class="part first left on" id="shore" data-hour="11"><span id="day"></span><span id="storm"></span>
   <div class="isle"><h1>Desktop <br>Reef</h1><p class="lead">A living lagoon that grows around your desktop icons.</p>
     <div data-get="Desktop-Reef" data-mb="3,5"><a class="go" href="../download/Desktop-Reef-Windows.zip">Download for Windows</a> <a class="alt" href="../download/Desktop-Reef-Mac.zip">Download for Mac</a></div></div>
-  <p class="tip" id="tip">This is version 2.0.1, running live. The version you download, 2.1, has a new, more natural look. Click anyone to meet them. Double click the water to feed the fish.</p>
+  <p class="tip" id="tip">This is the real wallpaper, version 2.1, running live. Click anyone to meet them. Double click the water to feed the fish.</p>
 </section>
 
 <section class="part right dark" id="sun" data-hour="22.5" aria-labelledby="h-sun">
@@ -148,7 +148,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
 <footer class="foot"><p>Made by me, Braydon Hart, with Claude Code. Azoki Studios, Metro Detroit.</p><nav aria-label="Footer"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a><a href="https://azokimarket.com/">Shop</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
-import { open, downloads, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';
+import { open, downloads, fullscreen, reduce, TOUCH } from '../live/stage.js?v=236';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], B = document.body, stage = $('#stage');
 downloads(); if (TOUCH) $('#how').textContent = 'Drag one and the beach moves with it. Drop it in the whirlpool and it goes to the bin.';
 const parts = $$('.part'), clock = (h) => { const a = Math.floor(h) % 24, m = Math.floor((h % 1) * 60); return `${(a + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${a < 12 ? 'AM' : 'PM'}`; };

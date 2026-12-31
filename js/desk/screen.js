@@ -1,10 +1,10 @@
 // What is on the monitor: a live wallpaper, a loop video or a picture. One thing at a time, and never more
 // than one graphics context. When a wallpaper is put away its last frame stays, so the screen is never blank.
-import { reduce } from '../../live/stage.js?v=235';
+import { reduce } from '../../live/stage.js?v=236';
 const NIGHT = { school: 26, whale: 29 }; // seconds into a wave to drop in at: the shark as it swims in, the whale just before it rises
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function open(kind, canvas, opt) { // like open() in live/stage.js, without the spare context it makes to try the browser first
-  let L = null; try { const m = await import(new URL(`../../live/${kind}.js?v=235`, import.meta.url).href); L = new m.Live(canvas, { still: reduce, ...opt }); L.scenes = m.SCENES; await L.start(); return L; } catch (e) { console.warn('live wallpaper: ' + e.message); if (L && L.cv) L.cv.remove(); return null; }
+  let L = null; try { const m = await import(new URL(`../../live/${kind}.js?v=236`, import.meta.url).href); L = new m.Live(canvas, { still: reduce, ...opt }); L.scenes = m.SCENES; await L.start(); return L; } catch (e) { console.warn('live wallpaper: ' + e.message); if (L && L.cv) L.cv.remove(); return null; }
 }
 const canvasOf = (L) => (L.kind === 'reef' ? L.cv.querySelector('canvas') : L.cv);
 

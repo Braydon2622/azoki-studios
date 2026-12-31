@@ -1,6 +1,6 @@
 // The projects as icons on the monitor's desktop. Pick one up and move it: the island goes with it.
 // One click opens a small window with the picture, the line, Open and Download.
-import { OS } from '../../live/stage.js?v=235';
+import { OS } from '../../live/stage.js?v=236';
 const here = import.meta.url, make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 const PICS = ['codesea', 'coderealm', 'desktop-reef', 'hearthside', 'gremlets', 'codedlens', 'winterville', 'hyaline'], abs = (u) => (/^(https?:|\/)/.test(u) ? u : '/' + u);
 

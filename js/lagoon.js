@@ -1,7 +1,7 @@
 // Desktop Reef, running in the page itself: the words stand on an island of sand and the pretend desktop icons beside
 // them can be dragged. It is the same wallpaper as /desktop-reef/ (live/reef.js). It starts when it is close and gives
 // its graphics context back when it is far away, so the page never holds more than two.
-import { reduce } from '../live/stage.js?v=235';
+import { reduce } from '../live/stage.js?v=236';
 const $$ = (s, r) => [...r.querySelectorAll(s)];
 
 export default function lagoon(el) {
@@ -36,7 +36,7 @@ export default function lagoon(el) {
     c.className = 'lagoon-cv'; c.style.opacity = 0; pic.after(c);
     let n = null;
     try {
-      const m = await import('../live/reef.js?v=235');
+      const m = await import('../live/reef.js?v=236');
       w = box.clientWidth; h = box.clientHeight;
       n = new m.Live(c, { box, still: reduce, scene, icons: many(), words });
       await n.start();

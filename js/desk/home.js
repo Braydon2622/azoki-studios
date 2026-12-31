@@ -1,6 +1,6 @@
 // The home page: the desk you scroll into, and the three wallpapers you play with once you are there.
 import { desk, reduce, clamp, mix, ease } from './desk.js';
-import { OS } from '../../live/stage.js?v=235';
+import { OS } from '../../live/stage.js?v=236';
 import { Desktop } from './desktop.js';
 import { prompt } from './prompt.js';
 

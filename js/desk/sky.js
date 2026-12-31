@@ -1,6 +1,6 @@
 // Write in the sky. The word is painted into the wallpaper's own picture, before the picture is turned into letters,
 // and only where its sky is. So hills, riders and trees stand in front of it and the light treats it as part of the world.
-import { reduce } from '../../live/stage.js?v=235';
+import { reduce } from '../../live/stage.js?v=236';
 const W = 1376, H = 768, wait = (ms) => new Promise((r) => setTimeout(r, ms)), art = (n) => new URL(`../../live/art/${n}.webp`, import.meta.url);
 // from: where the open sky starts, on a wide screen. top: the gap over the word. room: how much of the height it may take. word and lit: its colour, and the light the scene throws on it
 const WORLDS = {

@@ -475,13 +475,13 @@ window.AZOKI = {
         scenes: [
           { id: 'day', title: 'Midday', line: 'A whale shark passes between the islands.', still: 'assets/reef-wide.jpg' },
           { id: 'gold', title: 'Golden hour', line: 'Long shadows and warm sand.', still: 'assets/reef-gold.jpg' },
-          { id: 'night', title: 'Night', line: 'The coral glows and the lighthouse turns.', still: 'assets/reef-night.jpg' },
+          { id: 'night', title: 'Night', line: 'The coral glows and lamplit boats come out.', still: 'assets/reef-night.jpg' },
           { id: 'storm', title: 'Storm', line: 'Gray water and rain on the lagoon.', still: 'assets/reef-storm.jpg' }
         ]
       },
       stills: [
         { src: 'assets/reef-gold.jpg', w: 1920, h: 1080, alt: 'The lagoon in warm evening light', caption: 'Golden hour' },
-        { src: 'assets/reef-night.jpg', w: 1920, h: 1080, alt: 'The lagoon at night with glowing coral and a lighthouse beam', caption: 'Night: the coral glows and the lighthouse turns' },
+        { src: 'assets/reef-night.jpg', w: 1920, h: 1080, alt: 'The lagoon at night with glowing coral and lamplit boats', caption: 'Night: the coral glows and lamplit boats come out' },
         { src: 'assets/reef-storm.jpg', w: 1920, h: 1080, alt: 'The lagoon under gray rain', caption: 'A storm' }
       ],
       stats: [

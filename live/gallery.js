@@ -1,6 +1,6 @@
 // The wallpaper gallery on the home page. One stage, two wallpapers, a picture for every scene.
 // Links: #codesea opens the sea, #white-stag (or any scene name) opens that scene.
-import { open, follow, Desk, OS, TOUCH, reduce } from './stage.js?v=235';
+import { open, follow, Desk, OS, TOUCH, reduce } from './stage.js?v=236';
 const G = document.querySelector('.gal'), $ = (s) => G.querySelector(s), $$ = (s) => [...G.querySelectorAll(s)];
 const stage = $('#galStage'), still = $('#galStill'), hour = $('#galHour'), play = $('#galPlay'), small = innerWidth < 700;
 const L = {}, now = { realm: 'high-pass', sea: 'school' }, time = { realm: 23.6, sea: 12 };
