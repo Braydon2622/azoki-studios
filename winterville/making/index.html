@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#90a3e0;--glow:#90a3e0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The town gets your desktop. You keep your clicks: how I made Winterville | Braydon Hart</title>
+<meta name="description" content="A desktop game you can leave running all day, out and free for Mac. A game wants your attention. A desktop is where you are trying to give it to something else. I wanted a place that feels alive in...">
+<link rel="canonical" href="https://azokistudios.com/winterville/making/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Azoki Studios">
+<meta property="og:url" content="https://azokistudios.com/winterville/making/">
+<meta property="og:title" content="How I made Winterville: The town gets your desktop. You keep your clicks">
+<meta property="og:description" content="A desktop game you can leave running all day, out and free for Mac. A game wants your attention. A desktop is where you are trying to give it to something else. I wanted a place that feels alive in...">
+<meta property="og:image" content="https://azokistudios.com/assets/share-winterville.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The town gets your desktop. You keep your clicks","about":{"@id":"https://azokistudios.com/winterville/#app"},"url":"https://azokistudios.com/winterville/making/","image":"https://azokistudios.com/assets/share-winterville.jpg","author":{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},"publisher":{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},"datePublished":"2026-11-27","dateModified":"2026-12-16"},{"@type":"SoftwareApplication","@id":"https://azokistudios.com/winterville/#app","name":"Winterville","description":"A snowy pixel town along the bottom of your screen that grows a little every day you visit.","url":"https://azokistudios.com/winterville/","image":"https://azokistudios.com/assets/share-winterville.jpg","applicationCategory":"GameApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"macOS 12 or newer, Apple silicon or Intel","softwareVersion":"1.2.1","datePublished":"2026-11-27","dateModified":"2026-12-16","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Winterville","item":"https://azokistudios.com/winterville/"},{"@type":"ListItem","position":3,"name":"How it was made","item":"https://azokistudios.com/winterville/making/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
+</head>
+<body class="case making">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
+  </nav>
+</header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;video&quot;:&quot;/winterville/media/village-strip.mp4&quot;,&quot;poster&quot;:&quot;/winterville/media/village-strip.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/winterville-media-village-strip.webp&quot;,&quot;video&quot;:&quot;/winterville/media/village-strip-small.mp4&quot;},&quot;glow&quot;:&quot;#90a3e0&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/winterville/media/village-strip.jpg" srcset="/assets/small/winterville-media-village-strip.webp 880w, /winterville/media/village-strip.jpg 1440w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="The pixel town in daylight with northern lights over the mountains and villagers walking about" width="1440" height="462" class="odd" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">The town gets your desktop. You keep your clicks</h1>
+    <p class="line">How I made Winterville. A snowy pixel town along the bottom of your screen that grows a little every day you visit.</p>
+    <p class="cta"><a class="btn" href="/winterville/">See it running</a><a class="btn quiet" href="https://braydon262.itch.io/winterville">Get it</a></p>
+  </div>
+</section>
+<div class="table">
+<article class="paper" id="made" aria-labelledby="title">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <p class="result">A desktop game you can leave running all day, out and free for Mac.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Made by me at Azoki Studios</dd></div>
+            <div><dt>Status</dt><dd>Out now</dd></div>
+            <div><dt>Runs on</dt><dd>macOS 12 or newer, Apple silicon or Intel</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>1.2.1</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h2>The problem</h2>
+      <div class="prose big"><p>A game wants your attention. A desktop is where you are trying to give it to something else. I wanted a place that feels alive in winter and rewards you for coming back once a day, and that has the manners to leave you alone the rest of the time.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h2 class="grand">On top of everything, in the way of nothing</h2>
+        <div class="twain">
+      <div class="prose"><h3>What broke</h3><p>The town has to sit in front of your windows, or snow could never land on them. But anything in front of your windows is also in front of your work. One stolen click in the middle of an email and the whole town gets deleted.</p></div>
+            <div class="prose"><h3>What fixed it</h3><p>The game is a see through window over your desktop. A click passes straight through it to your app, unless it lands on something in the town: a villager, a visitor, a building. It looks at where your windows are so snow can settle on them, and it looks at nothing inside them. When you are in a call the town goes quiet, and it asks how it went afterwards.</p></div>
+          </div>
+    <p class="check">The clips on the Winterville page were filmed with a phone on a real MacBook, with a browser and a music player open behind the snow.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h2>How it works</h2>
+    <ol class="route" style="--n:4">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M8 48c20-30 60-30 80 0-20 30-60 30-80 0z"/><path class="t" d="M34 48a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"/><path class="k" d="M34 48a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"/><path class="s" d="M43 48a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/></svg><b>Notice</b><span>Where your windows are, how long you have been away, whether a call is on.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M48 10v76M15 29l66 38M81 29L15 67"/><path class="k" d="M38 16l10 8 10-8M38 80l10-8 10 8M18 41l11-5-1-13M78 55l-11 5 1 13M78 41l-11-5 1-13M18 55l11 5-1 13"/><path class="t" d="M40 48a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg><b>React</b><span>Snow settles, frost creeps in, the town hushes.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M14 14h68q4 0 4 4v48q0 4 -4 4h-68q-4 0 -4 -4v-48q0 -4 4 -4z"/><path class="k" d="M34 82h28M48 70v12"/><path class="t" d="M10 58h12l6-8h8l6 8h10l8-12 10 12h16v12H10z"/><path class="k" d="M10 58h12l6-8h8l6 8h10l8-12 10 12h16"/><path class="k" stroke-dasharray="3 5" d="M22 26h26v16H22zM56 24h20v12H56z"/></svg><b>Draw</b><span>One see through window over the whole desktop.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M50 34l28 8-8 28-28-8z"/><path class="k" d="M50 34l28 8-8 28-28-8z"/><path class="s" d="M53.6 42a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M57.6 52a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M61.6 62a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="k" d="M17 18h20q5 0 5 5v20q0 5 -5 5h-20q-5 0 -5 -5v-20q0 -5 5 -5z"/><path class="s" d="M17.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M31.6 40a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M31.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M17.6 40a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="k" d="M14 78h68"/></svg><b>Decide</b><span>A click on the town goes to the town. Every other click is yours.</span></li>
+          </ol>
+  </section>
+  
+
+
+  <section class="leaf ends">
+    <div class="ends-proof"><h2>You can check</h2>
+      <ul>
+        <li>Signed and notarized by Apple, for Apple silicon and Intel.</li>
+                <li>Many of the small sprites are drawn by code from grids of letters, and the sound effects are made when the game starts.</li>
+              </ul>
+    </div>
+        <div><h2>What is next</h2><p>A Windows version.</p></div>
+      </section>
+  </article>
+</div>
+<a class="next" href="/hyaline/" style="--accent:#de5641">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/loops/hyaline-koi.jpg" srcset="/assets/small/loops-hyaline-koi.webp 880w, /assets/loops/hyaline-koi.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Hyaline</b><span>A glass creature that crawls across your web pages and eats words.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
+    <nav aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

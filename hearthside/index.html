@@ -1,66 +1,218 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="hearthside">
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#ee773b;--glow:#ee773b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Hearthside | Azoki Studios</title>
-<meta name="description" content="A hand-painted village that rearranges itself around your icons. A small hand-painted village seen from high above, living behind your desktop icons. Icons get open plazas under them, houses and...">
+<title>Hearthside: A painted village that rearranges itself around your desktop icons | Azoki Studios</title>
+<meta name="description" content="A painted village that rearranges itself around your desktop icons. A small village seen from high above, living behind your icons. Icons get open ground under them, houses and trees step aside...">
 <link rel="canonical" href="https://azokistudios.com/hearthside/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/hearthside/">
-<meta property="og:title" content="Hearthside: A hand-painted village that rearranges itself around your icons.">
-<meta property="og:description" content="A small hand-painted village seen from high above, living behind your desktop icons. Icons get open plazas under them, houses and trees step aside, paths link groups of icons, and villagers, a cat...">
+<meta property="og:title" content="Hearthside: A painted village that rearranges itself around your desktop icons.">
+<meta property="og:description" content="A painted village that rearranges itself around your desktop icons. A small village seen from high above, living behind your icons. Icons get open ground under them, houses and trees step aside...">
 <meta property="og:image" content="https://azokistudios.com/assets/share-hearthside.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hearthside","description":"A small hand-painted village seen from high above, living behind your desktop icons. Icons get open plazas under them, houses and trees step aside, paths link groups of icons, and villagers, a cat and a dog stroll the lanes. Drag an icon somewhere new and the ground ripples out from where you dropped it.","url":"https://azokistudios.com/hearthside/","image":"https://azokistudios.com/assets/share-hearthside.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Windows 10 & 11","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://azokistudios.com/hearthside/#app","name":"Hearthside","description":"A painted village that rearranges itself around your desktop icons.","url":"https://azokistudios.com/hearthside/","image":"https://azokistudios.com/assets/share-hearthside.jpg","applicationCategory":"DesktopEnhancementApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Windows 10 and 11, Demo in any modern browser","softwareVersion":"0.1.0","datePublished":"2026-11-21","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Hearthside","item":"https://azokistudios.com/hearthside/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
 </head>
-<body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<body class="project">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
 </header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;video&quot;:&quot;/assets/loops/hearthside-sunset.mp4&quot;,&quot;poster&quot;:&quot;/assets/loops/hearthside-sunset.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/loops-hearthside-sunset.webp&quot;,&quot;video&quot;:&quot;/assets/loops/hearthside-sunset-small.mp4&quot;},&quot;glow&quot;:&quot;#e59a5c&quot;}" data-light="#e59a5c" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/loops/hearthside-sunset.jpg" srcset="/assets/small/loops-hearthside-sunset.webp 880w, /assets/loops/hearthside-sunset.jpg 1280w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="The village from above in warm evening light. A hand moves one desktop icon, and houses and paths rebuild around it" width="1280" height="720" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">Hearthside</h1>
+    <p class="line">A painted village that rearranges itself around your desktop icons.</p>
+    <p class="cta">
+        <a class="btn " href="https://braydon2622.github.io/hearthside/">Play with the demo</a>
+        <a class="btn quiet" href="https://github.com/Braydon2622/hearthside/releases/latest">Download for Windows on GitHub</a>
+        <a class="btn quiet" href="https://github.com/Braydon2622/hearthside">Read the code</a>
+    </p>
+            <p class="stamp">Live wallpaper. Early version out for Windows, still being built.</p>
+  </div>
+</section>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Hearthside</h1><p>A hand-painted village that rearranges itself around your icons.</p><p>A small hand-painted village seen from high above, living behind your desktop icons. Icons get open plazas under them, houses and trees step aside, paths link groups of icons, and villagers, a cat and a dog stroll the lanes. Drag an icon somewhere new and the ground ripples out from where you dropped it.</p></section></main>
+<div class="table">
+<section class="about" aria-label="About Hearthside">
+  <div class="lead">
+    <p>A small village seen from high above, living behind your icons. Icons get open ground under them, houses and trees step aside, and paths link the groups. Villagers, a cat and a dog stroll the lanes. Drop an icon somewhere new and the ground ripples out from where it landed.</p>
+      </div>
+    <dl class="stats">
+    <div><dt>28</dt><dd>colours in the one palette every sprite shares</dd></div>
+        <div><dt>1,100+</dt><dd>bushes, flowers and fences placed by code</dd></div>
+        <div><dt>5 to 9%</dt><dd>of one CPU core while it moves, on my laptop</dd></div>
+        <div><dt>Under 1%</dt><dd>when a window covers the desktop</dd></div>
+      </dl>
+  </section>
 
-<footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+<section class="run" id="run" aria-label="Try Hearthside here">
+  <div class="frame" data-embed="https://braydon2622.github.io/hearthside/?hour=18.6" data-title="Hearthside, running in the page" data-w="1280" data-h="720" style="aspect-ratio:1280/720">
+    <img src="/assets/hearthside-sunset.jpg" srcset="/assets/small/hearthside-sunset.webp 880w, /assets/hearthside-sunset.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1200px, 100vw" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <a class="btn" href="https://braydon2622.github.io/hearthside/?hour=18.6">Run it here</a>
+  </div>
+</section>
+
+
+<section class="group">
+  <h2>How the village thinks</h2>
+  <dl>
+    <div><dt>One light</dt><dd>No sprite carries its own shadow. The engine casts them all from the same sun, so everything sits in the same scene.</dd></div>
+        <div><dt>One palette</dt><dd>Every painted sprite is snapped to the same 28 colours, so art from different sheets looks like one set.</dd></div>
+        <div><dt>Quiet near icons</dt><dd>Detail fades out close to an icon, so its name stays easy to read.</dd></div>
+        <div><dt>Room for a mess</dt><dd>Crowd the screen and the village becomes a district of lawns and cobbled lanes.</dd></div>
+      </dl>
+</section>
+
+<article class="paper" id="made" aria-labelledby="story">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <h2 id="story">The clever part was cheap. The plumbing was not</h2>
+        <p class="result">A village that rebuilds itself around your icons in 24 milliseconds, using about half the CPU of the version I started with.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Designed, directed and shipped by me, built with Claude Code</dd></div>
+            <div><dt>Made with</dt><dd>Rust, Tauri, JavaScript, WebGL2, GLSL, PowerShell</dd></div>
+            <div><dt>Status</dt><dd>Windows installer 0.1.0 is out. I am still working on it.</dd></div>
+            <div><dt>Runs on</dt><dd>Windows 10 and 11. Demo in any modern browser</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>0.1.0</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h3>The problem</h3>
+      <div class="prose big"><p>A busy wallpaper fights your icons, and your icons usually lose. I wanted the wallpaper to be the polite one: put an icon down and the houses move. And because it runs all day behind your actual work, it had to do that without eating the computer.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h3 class="grand">The land is one field, worked out only when you let go</h3>
+        <figure class="fig" data-figure="land-field"><div class="fig-stage"><img src="/assets/figures/land-field.jpg" srcset="/assets/small/figures-land-field.webp 880w, /assets/figures/land-field.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Hearthside" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Drag an icon and let go. Switch to Hills to see what decides where the houses can stand.</figcaption></figure>
+        <div class="twain">
+      <div class="prose"><h4>What broke</h4><p>The first version animated the ground square by square: this one is turning into plaza, that one is turning into path. It looked like squares.</p>
+<p>So I replaced it. Every icon now adds a soft hill of open ground. Add up the hills, bend the sum with a little noise, and wherever it is high enough is a clearing. One shape, no squares. Then I measured the whole app. It had gone from about 14% of a CPU core to about 15%. Some of that is noise, but my beautiful new ground had certainly not made anything faster.</p></div>
+            <div class="prose"><h4>What fixed it</h4><p>The ground was not the problem. It takes 9 milliseconds, and only when you drop an icon. The old ground and the new ground both go to the graphics card, which blends from one to the other in a ripple while the processor does nothing.</p>
+<p>The cost was in the plumbing. Four full screen canvases were stacked on top of each other, so I made them one. The browser's animation clock stays awake 60 times a second even for frames you skip, so I swapped it for a plain timer: about 12% down to 9%. Then I asked the browser for its low power mode, which took it from about 9.6% to 5.5%. That was a one line change, and it beat most of my clever ideas.</p></div>
+          </div>
+    <p class="check">Before and after, same laptop, same conditions: 14.9 to 16.2% of one core became 4.9 to 8.1%. With the last of the art added it sits at 6.7 to 9.3%.</p>
+      </section>
+  
+  <section class="leaf">
+    <figure class="compare">
+      <div class="compare-in">
+        <div class="compare-b"><img src="/assets/hearthside-after.jpg" srcset="/assets/small/hearthside-after.webp 880w, /assets/hearthside-after.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="One field. The same desktop in the first version, with square plazas, and in the second, with worn round clearings" width="1600" height="900" loading="lazy" decoding="async"><span>One field</span></div>
+        <div class="compare-a"><img src="/assets/hearthside-before.jpg" srcset="/assets/small/hearthside-before.webp 880w, /assets/hearthside-before.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="Squares. The same desktop in the first version, with square plazas, and in the second, with worn round clearings" width="1600" height="900" loading="lazy" decoding="async"><span>Squares</span></div>
+      </div>
+      <figcaption>The same icons in the first version and the rebuild. Look at the ground under them.</figcaption>
+    </figure>
+  </section>
+  
+  <section class="leaf how">
+    <h3>How it works</h3>
+    <ol class="route" style="--n:6">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M17 18h62q5 0 5 5v42q0 5 -5 5h-62q-5 0 -5 -5v-42q0 -5 5 -5z"/><path class="k" d="M12 30h72"/><path class="k" d="M40 44c0-10 16-10 16 0 0 6-8 5-8 11"/><path class="s" d="M45.8 62a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0M18.4 24a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M24.4 24a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/><path class="t" d="M36 70h24l4 12H32z"/></svg><b>Ask</b><span>Windows says where each icon is. Only changes are passed on.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M8 70c10 0 12-34 28-34s16 22 26 22 10-10 14 0 6 12 12 12z"/><path class="k" d="M8 70c10 0 12-34 28-34s16 22 26 22 10-10 14 0 6 12 12 12"/><path class="k" stroke-dasharray="3 5" d="M8 70c8 0 10-22 22-22s14 22 22 22M44 70c8 0 10-18 18-18s10 18 20 18"/><path class="k" d="M48 14v14M41 21h14M8 80h80"/></svg><b>Add up</b><span>Icons are soft hills, paths are ridges, and noise bends the lot.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M20 56c-8-22 14-40 34-36s30 22 26 36-20 26-36 22-20-10-24-22z"/><path class="k" d="M30 54c-4-14 10-24 22-22s20 14 16 24-14 14-24 12-12-6-14-14z"/><path class="t" d="M41 50c-2-6 4-10 10-8s8 6 6 10-14 6-16-2z"/></svg><b>Outline</b><span>The sum becomes a distance map: how far every point is from the edge of a clearing.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M41 48a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path class="k" d="M41 48a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M29 48a19 19 0 1 0 38 0a19 19 0 1 0 -38 0M16 48a32 32 0 1 0 64 0a32 32 0 1 0 -64 0"/><path class="k" stroke-dasharray="4 7" d="M6 48a42 42 0 1 0 84 0a42 42 0 1 0 -84 0"/></svg><b>Ripple</b><span>The graphics card blends the old land into the new, starting where you let go.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M14 44l26-22 26 22z"/><path class="k" d="M14 44l26-22 26 22zM20 44v36h40V44M34 80V60h12v20M54 26v-10h7v16"/><path class="k" d="M78 80V62M78 62c-10-2-9-20 0-24 9 4 10 22 0 24z"/></svg><b>Build</b><span>Houses, trees and fences go wherever there is room, all in one draw.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M15 26a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="k" d="M26 6v5M26 41v5M6 26h5M41 26h5M12 12l4 4M40 12l-4 4M12 40l4-4M40 40l10 10"/><path class="k" d="M54 78V54h18v24zM10 78h76"/><path class="s" d="M72 66l16 12H72z"/></svg><b>Light</b><span>One sun, one set of shadows, and a colour grade for the hour.</span></li>
+          </ol>
+  </section>
+  
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h3>A ripple that costs the processor nothing</h3>
+      <p>Every pixel holds two answers, the old land and the new. The further it is from where you dropped the icon, the longer it waits before it changes its mind.</p>
+            <p class="from"><a href="https://github.com/Braydon2622/hearthside/blob/main/web/js/ground.js#L62-L69">web/js/ground.js, lines 62 to 69</a></p>
+          </div>
+    <pre tabindex="0" role="region" aria-label="Code: A ripple that costs the processor nothing"><code><span class="ln"><i aria-hidden="true">62</i>    <em>// The land field here, part way between the old and the new one.</em>
+</span><span class="ln"><i aria-hidden="true">63</i>    <b>vec4</b> field(<b>vec2</b> px) {
+</span><span class="ln"><i aria-hidden="true">64</i>      <b>vec2</b> uv = px / uFieldPx;
+</span><span class="ln"><i aria-hidden="true">65</i>      <b>vec4</b> a = texture(uOld, uv), b = texture(uNew, uv);
+</span><span class="ln"><i aria-hidden="true">66</i>      <b>float</b> delay = uDrop.z &gt; <u>0.5</u> ? min(<u>0.9</u>, length(px - uDrop.xy) / <u>900.0</u>) : <u>0.0</u>;
+</span><span class="ln"><i aria-hidden="true">67</i>      <b>float</b> t = smoothstep(<u>0.0</u>, <u>1.0</u>, clamp((uT - delay) / uMorph, <u>0.0</u>, <u>1.0</u>));
+</span><span class="ln"><i aria-hidden="true">68</i>      <b>return</b> mix(a, b, t);
+</span><span class="ln"><i aria-hidden="true">69</i>    }
+</span></code></pre>
+  </section>
+  
+
+  <section class="leaf ends">
+    <div class="ends-proof"><h3>You can check</h3>
+      <ul>
+        <li>The code is public, with a build log that has pictures and a measurement for each step.</li>
+                <li>With 99 icons on the desktop, the whole world is worked out again in 24 milliseconds.</li>
+                <li>All of these numbers come from one laptop. It did not get lighter on memory, and I have not tested a wide range of machines yet.</li>
+              </ul>
+    </div>
+        <div><h3>What AI did</h3><p>The painted sprites and ground textures are AI generated, from prompts written for this project, then cut, matched to one palette and edge painted by a script. The ground, shadows, light, small plants and movement are code, built with Claude Code.</p></div>
+        <div><h3>What is next</h3><p>Signing the installer, and repainting the small props so they are seen from as high up as the houses.</p></div>
+      </section>
+  </article>
+
+<section class="prints" aria-label="Stills">
+  <figure class=""><img src="/assets/hearthside-noon.jpg" srcset="/assets/small/hearthside-noon.webp 880w, /assets/hearthside-noon.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="The village at noon with desktop icons in clearings" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Noon</figcaption></figure>
+    <figure class=""><img src="/assets/hearthside-night.jpg" srcset="/assets/small/hearthside-night.webp 880w, /assets/hearthside-night.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="The village at night, lit by lanterns along the path" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Night</figcaption></figure>
+    <figure class=""><img src="/assets/hearthside-fill-noon.jpg" srcset="/assets/small/hearthside-fill-noon.webp 880w, /assets/hearthside-fill-noon.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="A desktop full of icons, each on its own square of lawn" width="1600" height="900" loading="lazy" decoding="async"><figcaption>Fill the desktop and the village turns into lawns and lanes</figcaption></figure>
+  </section>
+
+<section class="get" id="get">
+  <h2>Get Hearthside</h2>
+  <div class="get-do">
+    <p class="cta">
+      <a class="btn " href="https://github.com/Braydon2622/hearthside/releases/latest">Download for Windows on GitHub</a>
+            <a class="btn quiet" href="https://github.com/Braydon2622/hearthside">Read the code</a>
+          </p>
+    <p class="get-facts">Free. Version 0.1.0. Windows 10 and 11. Demo in any modern browser.</p>
+  </div>
+  <ul>
+    <li>Windows 10 or 11, including 24H2. The installer is about 5 MB and needs no admin rights.</li>
+        <li>The installer is not signed yet, so Windows may say it protected your PC. Click More info, then Run anyway.</li>
+        <li>It reads where your icons are, never what they are called.</li>
+      </ul>
+</section>
+</div>
+<a class="next" href="/winterville/making/" style="--accent:#90a3e0">
+  <span class="next-pic" aria-hidden="true"><img src="/winterville/media/village-strip.jpg" srcset="/assets/small/winterville-media-village-strip.webp 880w, /winterville/media/village-strip.jpg 1440w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1440" height="462" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Winterville</b><span>A snowy pixel town along the bottom of your screen that grows a little every day you visit.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
 </body>
 </html>

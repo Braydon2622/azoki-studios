@@ -1,0 +1,104 @@
+/* The letter figure for Code Realm. Laid out by its own width, so it works in a column or across the page. */
+.fig[data-figure="letter-match"] .fig-stage { container: letter-match / inline-size; }
+.lm { display: grid; gap: 18px 22px; font-size: 16px; line-height: 1.35; animation: lm-in .5s both; }
+@keyframes lm-in { from { opacity: 0; } }
+.lm > *, .lm-main > * { min-width: 0; }
+.lm p { color: var(--soft); font-size: 15px; }
+.lm canvas { display: block; width: 100%; }
+
+/* what to look at */
+.lm-views { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px; border-radius: 9px; background: #1d1614; margin-bottom: 10px; }
+.lm-views button { min-height: 44px; border: 0; border-radius: 6px; background: none; color: var(--soft); font: 600 16px/1.15 Rec, sans-serif; padding: 4px 6px; }
+.lm-views button::first-letter { text-transform: uppercase; }
+.lm-views i, .lm-views u { font-style: normal; text-decoration: none; white-space: pre; }
+.lm-views u { display: none; }
+.lm-views button:hover { color: #fff; background: #2b211d; }
+.lm-views button[aria-pressed="true"] { background: var(--lamp); color: var(--ink); }
+
+/* the letters */
+.lm-screen { position: relative; border-radius: 5px; background: #050407; }
+.lm-cv { height: 100%; border-radius: 5px; cursor: crosshair; touch-action: pan-y; }
+.lm-tag { position: absolute; top: 8px; padding: 6px 10px 7px; border-radius: 5px; background: rgba(12, 8, 7, .9); color: var(--text); font: 600 15px/1.1 Rec, sans-serif; pointer-events: none; }
+.lm-tag[data-side="tone"] { left: 8px; }
+.lm-tag[data-side="shape"] { right: 8px; }
+.lm-cell { position: absolute; padding: 0; border: 0; background: none; pointer-events: none; }
+.lm-cell:focus-visible { outline: 3px solid #fff; outline-offset: 7px; border-radius: 2px; }
+.lm-div { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; }
+.lm-div::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px; background: var(--lamp2); box-shadow: 0 0 0 2px rgba(8, 5, 4, .75); }
+.lm-div button { position: absolute; left: -24px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; background: var(--lamp); color: var(--ink); pointer-events: auto; cursor: ew-resize; touch-action: none; box-shadow: 0 0 0 3px rgba(8, 5, 4, .75), inset 0 -4px 0 rgba(94, 38, 4, .42); }
+.lm-div button:hover { background: var(--lamp2); }
+.lm-div button:focus-visible { outline-color: #fff; outline-offset: 4px; border-radius: 50%; }
+.lm-div svg { width: 26px; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lm[data-view="paint"] .lm-div { display: none; }
+
+/* the stubborn part */
+.lm-hold { display: grid; gap: 12px 28px; align-items: center; margin-top: 14px; }
+.lm-switch { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 6px 4px 4px; border: 0; background: none; font: 600 18px/1.2 Rec, sans-serif; color: var(--text); text-align: left; }
+.lm-switch i { flex: none; width: 62px; height: 34px; border-radius: 17px; background: #3b302b; box-shadow: inset 0 0 0 2px #8d7b70; position: relative; transition: background .18s; }
+.lm-switch i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: #f4eadf; transition: transform .18s; }
+.lm-switch[aria-checked="true"] i { background: var(--lamp); box-shadow: inset 0 0 0 2px var(--lamp); }
+.lm-switch[aria-checked="true"] i::after { transform: translateX(28px); background: var(--ink); }
+.lm-rates dl { display: grid; gap: 2px; margin-top: 4px; }
+.lm-rates dl > div { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 10px; color: var(--soft); }
+.lm-rates dt { font-weight: 500; }
+.lm-rates dd { display: flex; align-items: center; gap: 10px; height: 34px; margin: 0; }
+.lm-rates s { flex: 0 1 calc(100% - 92px); height: 12px; border-radius: 3px; background: #8d7b70; transform-origin: 0 50%; transition: transform .5s; }
+.lm-rates b { flex: none; width: 82px; font: 700 24px/1 RecD, sans-serif; font-variant-numeric: tabular-nums; order: -1; text-align: right; }
+.lm[data-hold="on"] [data-r="on"], .lm[data-hold="off"] [data-r="off"] { color: #fff3e6; }
+.lm[data-hold="on"] [data-r="on"] s, .lm[data-hold="off"] [data-r="off"] s { background: var(--lamp); }
+.lm[data-hold="on"] [data-r="on"] b, .lm[data-hold="off"] [data-r="off"] b { font-size: 34px; color: var(--lamp); }
+
+/* the painting and its frame */
+.lm-side { display: grid; gap: 18px; align-content: start; }
+.lm-map > p, .lm-why > p:first-child { margin-bottom: 8px; color: var(--text); font-weight: 600; font-size: 16px; }
+.lm-paint { position: relative; border-radius: 5px; overflow: hidden; cursor: grab; touch-action: pan-y; }
+.lm-paint:active { cursor: grabbing; }
+.lm-frame { position: absolute; padding: 0; border: 3px solid var(--lamp); border-radius: 3px; background: none; box-shadow: 0 0 0 2px rgba(8, 5, 4, .8), 0 0 0 999px rgba(8, 5, 4, .42); cursor: inherit; touch-action: none; }
+.lm-frame:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+
+/* why this letter */
+.lm-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; max-width: 380px; }
+.lm-tiles canvas { border-radius: 4px; }
+.lm-tiles span { display: block; margin-top: 6px; font-size: 14px; color: var(--soft); }
+.lm-near { margin: 12px 0 0; padding: 0; list-style: none; }
+.lm-near li { display: grid; grid-template-columns: 1.4em 1fr 3.2em; align-items: center; gap: 8px; height: 28px; color: var(--soft); }
+.lm-near b { font: 600 20px/1 "Azoki letters", RecM, monospace; text-align: center; }
+.lm-near s { height: 6px; border-radius: 2px; background: #8d7b70; transform-origin: 0 50%; }
+.lm-near em { font-style: normal; font-size: 15px; text-align: right; font-variant-numeric: tabular-nums; }
+.lm-near .on { color: var(--lamp); }
+.lm-near .on s { background: var(--lamp); }
+.lm .lm-say { margin-top: 10px; min-height: 5.4em; color: var(--text); font-size: 16px; text-wrap: pretty; }
+.fig-note { margin-top: 8px; }
+
+/* up to a tablet: one grid, in the order you need the parts */
+@container letter-match (max-width: 939px) {
+  .lm { grid-template: "views views" "screen screen" "hold why" "map why" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 16px 24px; }
+  .lm-main, .lm-side { display: contents; }
+  .lm-views { grid-area: views; margin: 0 0 -6px; }
+  .lm-screen { grid-area: screen; }
+  .lm-hold { grid-area: hold; margin: 0; align-content: start; }
+  .lm-map { grid-area: map; }
+  .lm-why { grid-area: why; }
+}
+@container letter-match (min-width: 940px) {
+  .lm { grid-template-columns: minmax(0, 1fr) clamp(280px, 27cqi, 350px); }
+  .lm-hold { grid-template-columns: auto minmax(0, 1fr); }
+}
+@container letter-match (max-width: 599px) {
+  .lm { grid-template: "views" "screen" "why" "hold" "map" / minmax(0, 1fr); gap: 16px; }
+  .lm-views button { font-size: 15px; padding: 4px 2px; }
+  .lm-views i { display: none; }
+  .lm-views u { display: inline; }
+  .lm-tag { font-size: 14px; }
+  .lm-why { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 0 16px; }
+  .lm-why > p { grid-column: 1 / -1; }
+  .lm-tiles { gap: 6px; }
+  .lm-tiles span { font-size: 13px; }
+  .lm-near { margin: 0; }
+  .lm-near li { grid-template-columns: 1.4em 1fr; height: 24px; }
+  .lm-near s { display: none; }
+  .lm .lm-say { min-height: 4.2em; margin-top: 8px; }
+  .lm-rates dl > div { grid-template-columns: 92px 1fr; }
+  .lm-rates b { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .lm, .lm * { animation: none; transition: none; } }

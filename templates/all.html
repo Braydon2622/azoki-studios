@@ -1,0 +1,14 @@
+<div class="hire-room">
+<div class="plain">
+  <h1>Everything I have made</h1>
+  <ul class="all-list">
+    {{#rows}}
+    <li><a href="{{url}}"><b>{{title}}</b><span>{{line}}</span><small>{{statusLine}}{{#when}}. First out {{when}}{{/when}}</small></a></li>
+    {{/rows}}
+  </ul>
+</div>
+</div>
+<script>
+/* old links to one project came through this page */
+(function () { var m = /[?&#](?:id=|w=|work=)?([a-z0-9-]+)/.exec(location.search + location.hash), a = m && document.querySelector('.all-list a[href="/' + m[1] + '/"]'); if (a) location.replace(a.href); })();
+</script>

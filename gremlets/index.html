@@ -1,66 +1,226 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="gremlets">
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#6ca84a;--glow:#6ca84a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Gremlets | Azoki Studios</title>
-<meta name="description" content="Tiny pixel creatures that live on your Mac desktop. Sixty eight one-of-a-kind pixel creatures that walk along the Dock line, hop up onto your app windows, ride along when you drag a window, play tag...">
+<title>Gremlets: Fifty tiny pixel creatures that walk on your windows and garden while you work | Azoki Studios</title>
+<meta name="description" content="Fifty tiny pixel creatures that walk on your windows and garden while you work. Little creatures that live on your Mac. They walk along the Dock, hop up onto your app windows, ride along when you...">
 <link rel="canonical" href="https://azokistudios.com/gremlets/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/gremlets/">
-<meta property="og:title" content="Gremlets: Tiny pixel creatures that live on your Mac desktop.">
-<meta property="og:description" content="Sixty eight one-of-a-kind pixel creatures that walk along the Dock line, hop up onto your app windows, ride along when you drag a window, play tag, nap in piles and throw dance parties. They keep you...">
+<meta property="og:title" content="Gremlets: Fifty tiny pixel creatures that walk on your windows and garden while you work.">
+<meta property="og:description" content="Fifty tiny pixel creatures that walk on your windows and garden while you work. Little creatures that live on your Mac. They walk along the Dock, hop up onto your app windows, ride along when you...">
 <meta property="og:image" content="https://azokistudios.com/assets/share-gremlets.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gremlets","description":"Sixty eight one-of-a-kind pixel creatures that walk along the Dock line, hop up onto your app windows, ride along when you drag a window, play tag, nap in piles and throw dance parties. They keep you company while you focus and hide when you are on a call.","url":"https://azokistudios.com/gremlets/","image":"https://azokistudios.com/assets/share-gremlets.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"macOS, plus a web habitat","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://azokistudios.com/gremlets/#app","name":"Gremlets","description":"Fifty tiny pixel creatures that walk on your windows and garden while you work.","url":"https://azokistudios.com/gremlets/","image":"https://azokistudios.com/assets/share-gremlets.jpg","applicationCategory":"DesktopEnhancementApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"macOS 13 or newer, Apple silicon","softwareVersion":"2.3.0","datePublished":"2026-11-06","dateModified":"2026-12-28","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Gremlets","item":"https://azokistudios.com/gremlets/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
 </head>
-<body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<body class="project">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
 </header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;video&quot;:&quot;/assets/site/gremlets-evening.mp4&quot;,&quot;poster&quot;:&quot;/assets/site/gremlets-evening.png&quot;,&quot;pixel&quot;:true},&quot;glow&quot;:&quot;#6ca84a&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/site/gremlets-evening.png" alt="Eight Gremlets at dusk: a rabbit strolls along the top of a window, a potato sleeps next to it, a small flame jumps up to join them and the rest are on the moss below" width="1280" height="720" class="pixel" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">Gremlets</h1>
+    <p class="line">Fifty tiny pixel creatures that walk on your windows and garden while you work.</p>
+    <p class="cta">
+        <a class="btn " href="#run">Run it</a>
+        <a class="btn quiet" href="https://github.com/Braydon2622/gremlets/releases/latest">Download for Mac on GitHub</a>
+        <a class="btn quiet" href="https://github.com/Braydon2622/gremlets">Read the code</a>
+    </p>
+            <p class="stamp">Desktop companions. Out for Mac, with a redesign in TestFlight.</p>
+  </div>
+</section>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Gremlets</h1><p>Tiny pixel creatures that live on your Mac desktop.</p><p>Sixty eight one-of-a-kind pixel creatures that walk along the Dock line, hop up onto your app windows, ride along when you drag a window, play tag, nap in piles and throw dance parties. They keep you company while you focus and hide when you are on a call.</p></section></main>
+<div class="table">
+<section class="about" aria-label="About Gremlets">
+  <div class="lead">
+    <p>Little creatures that live on your Mac. They walk along the Dock, hop up onto your app windows, ride along when you drag one, nap in piles and throw dance parties.</p>
+        <p>While you work they work too, watering the moss and mowing the grass that grows along your screen. No plant dies because you took a day off.</p>
+      </div>
+    <dl class="stats">
+    <div><dt>50</dt><dd>creatures, each one of a kind</dd></div>
+        <div><dt>448</dt><dd>automated tests</dd></div>
+        <div><dt>0</dt><dd>plants that die while you are away</dd></div>
+      </dl>
+  </section>
 
-<footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+<section class="run" id="run" aria-label="Try Gremlets here">
+  <div class="frame" data-embed="https://braydonhartai.com/gremlets/web/" data-title="Gremlets, the web version" data-w="1180" data-h="664" style="aspect-ratio:1180/664">
+    <img src="/assets/site/gremlets-evening.png" alt="" width="1280" height="720" class="pixel" loading="lazy" decoding="async">
+    <a class="btn" href="https://braydonhartai.com/gremlets/web/">Run it here</a>
+  </div>
+  <p class="run-note">This is the earlier web version, a small habitat with some of the creatures. The Mac app lives on your real desktop and has all fifty.</p>
+  </section>
+
+
+<section class="group">
+  <h2>What they do</h2>
+  <dl>
+    <div><dt>Live on your windows</dt><dd>They hop onto the top edge of a window, ride along when you drag it and tumble off when it closes.</dd></div>
+        <div><dt>Keep a garden</dt><dd>Moss creeps along your window tops and the bottom of the screen. They water it, mow it and climb down the long bits to snip them.</dd></div>
+        <div><dt>Go on expeditions</dt><dd>A treasure chest turns up somewhere hard to reach, and a Gremlet plans a route across your windows to fetch it.</dd></div>
+        <div><dt>Hide when it matters</dt><dd>They slip off screen while an app is using your camera or microphone.</dd></div>
+      </dl>
+</section>
+<section class="group">
+  <h2>How they treat you</h2>
+  <dl>
+    <div><dt>They notice, they do not watch</dt><dd>They react to which app is in front, not to what you type or what is on your screen.</dd></div>
+        <div><dt>Focus</dt><dd>Start a focus session and they doze while you work, then throw a party when the break starts.</dd></div>
+        <div><dt>Your clicks are yours</dt><dd>A click goes to your app unless it lands on a creature or something that belongs to them.</dd></div>
+      </dl>
+</section>
+
+<article class="paper" id="made" aria-labelledby="story">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <h2 id="story">A window is only a ledge where you can see it</h2>
+        <p class="result">A signed Mac app with fifty original characters, 448 automated tests, and a redesign in TestFlight.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>I designed every creature and built the app, working with Claude</dd></div>
+            <div><dt>Made with</dt><dd>Swift, AppKit, Core Animation, Swift Testing, Go</dd></div>
+            <div><dt>Status</dt><dd>Version 2.3.0 is out for Mac. A redesign is in TestFlight.</dd></div>
+            <div><dt>Runs on</dt><dd>macOS 13 or newer, Apple silicon</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>2.3.0</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h3>The problem</h3>
+      <div class="prose big"><p>Focus apps like to punish you. Miss a day and the tree dies. I wanted the opposite: company, not a scoreboard. Small creatures that share your screen, get on with their own jobs, and treat the windows you already have open as the scenery.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h3 class="grand">Real windows, solid ground, and not one stolen click</h3>
+        <figure class="fig" data-figure="window-ledges"><div class="fig-stage"><img src="/assets/figures/window-ledges.jpg" srcset="/assets/small/figures-window-ledges.webp 880w, /assets/figures/window-ledges.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Gremlets" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Drag the windows over each other. The green edges are the ones a Gremlet can stand on. Move a window with someone on it.</figcaption></figure>
+        <div class="twain">
+      <div class="prose"><h4>What broke</h4><p>The Mac will tell you where every window is. It will not tell you which parts you can see. Treat every top edge as a ledge and you get a frog standing on nothing, because its window is hidden behind your browser.</p>
+<p>Clicks are worse. The creatures live on a clear sheet over your whole screen. A sheet like that takes every click or it takes none. You can write code that says &quot;not for me&quot;, but the click is not passed on to the app underneath. It is just gone.</p></div>
+            <div class="prose"><h4>What fixed it</h4><p>For the ledges: take each window's top edge, look at every window in front of it, and cut away the parts they cover. What is left might be one piece or several. Anything shorter than 24 points is dropped, since nobody can stand there with dignity. Each creature also remembers which window it is on, so when you drag that window, it goes along for the ride.</p>
+<p>For the clicks: the sheet ignores your mouse by default. It checks whether the pointer is over a solid pixel of a creature, wakes up only then, and goes back to sleep as soon as you leave.</p></div>
+          </div>
+    <p class="check">One test runs eight creatures for ten pretend minutes, with windows sliding and closing, and fails if anyone ends up off the screen.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h3>How it works</h3>
+    <ol class="route" style="--n:6">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M11 14h44q3 0 3 3v32q0 3 -3 3h-44q-3 0 -3 -3v-32q0 -3 3 -3z"/><path class="k" d="M8 24h50"/><path class="t" d="M37 38h46q3 0 3 3v36q0 3 -3 3h-46q-3 0 -3 -3v-36q0 -3 3 -3z"/><path class="k" d="M37 38h46q3 0 3 3v36q0 3 -3 3h-46q-3 0 -3 -3v-36q0 -3 3 -3z"/><path class="k" d="M34 48h52"/><path class="s" d="M39.4 43a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M45.4 43a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M13.4 19a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M19.4 19a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/></svg><b>Look</b><span>The list of windows, front to back, about ten times a second. Faster while someone is riding one.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M10 58h32"/><path class="k" stroke-dasharray="4 6" d="M42 58h20"/><path class="k" d="M62 58h24"/><path class="t" d="M10 58h32v26H10z"/><path class="t" d="M62 58h24v26H62z"/><path class="k" d="M46 46L30 14M58 46l16-32"/><path class="k" d="M22 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M72 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path class="s" d="M50 58a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg><b>Cut</b><span>Visible edges become platforms. Hidden ones do not.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M8 70h28v14H8zM58 54h30v30H58z"/><path class="k" stroke-dasharray="4 5" d="M22 48C28 20 56 12 70 34"/><path class="k" d="M62 30l9 5 3-10"/><path class="t" d="M14 68c-3-16 19-16 16 0z"/><path class="s" d="M17.4 62a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M23.4 62a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0"/></svg><b>Move</b><span>Gravity, jumps and landings. Riders move with their window.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M50 34l28 8-8 28-28-8z"/><path class="k" d="M50 34l28 8-8 28-28-8z"/><path class="s" d="M53.6 42a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M57.6 52a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M61.6 62a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="k" d="M17 18h20q5 0 5 5v20q0 5 -5 5h-20q-5 0 -5 -5v-20q0 -5 5 -5z"/><path class="s" d="M17.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M31.6 40a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M31.6 26a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M17.6 40a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="k" d="M14 78h68"/></svg><b>Decide</b><span>Each creature scores what it could do next, then picks with weighted dice.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M48 46l36 16-36 16-36-16z"/><path class="k" d="M48 46l36 16-36 16-36-16zM12 48l36 16 36-16M12 48l10-4.500M84 48l-10-4.5"/><path class="k" d="M48 18l36 16-36 16-36-16z"/></svg><b>Draw</b><span>One clear sheet per screen, one layer per creature.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M38 34l34 16-14 5 10 15-8 5-10-15-9 10z"/><path class="k" d="M38 34l34 16-14 5 10 15-8 5-10-15-9 10z"/><path class="k" d="M30 12v12M12 30h12M17 17l8 8M46 17l-5 7M17 46l7-5"/></svg><b>Click</b><span>Over a solid pixel the creature gets it. Anywhere else, your app does.</span></li>
+          </ol>
+  </section>
+  
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h3>Cutting away the parts you cannot see</h3>
+      <p>It starts with the whole top edge of window i, then subtracts the width of every window in front that crosses that height. If nothing is left, it stops early.</p>
+            <p class="from"><a href="https://github.com/Braydon2622/gremlets/blob/main/Sources/GremletsCore/Surfaces.swift#L64-L76">Sources/GremletsCore/Surfaces.swift, lines 64 to 76</a></p>
+          </div>
+    <pre tabindex="0" role="region" aria-label="Code: Cutting away the parts you cannot see"><code><span class="ln"><i aria-hidden="true">64</i>    <b>public</b> <b>static</b> <b>func</b> visibleTop(_ i: Int, _ windowsFrontToBack: [WindowInfo], screens: [Rect]) -&gt; (screen: Int, spans: [Span])? {
+</span><span class="ln"><i aria-hidden="true">65</i>        <b>let</b> win = windowsFrontToBack[i]
+</span><span class="ln"><i aria-hidden="true">66</i>        <b>let</b> y = win.frame.maxY
+</span><span class="ln"><i aria-hidden="true">67</i>        <b>guard</b> <b>let</b> si = screens.firstIndex(<b>where</b>: { y &gt; $<u>0.</u>minY + <u>1</u> &amp;&amp; y &lt;= $<u>0.</u>maxY + <u>1</u>
+</span><span class="ln"><i aria-hidden="true">68</i>            &amp;&amp; win.frame.maxX &gt; $<u>0.</u>minX &amp;&amp; win.frame.minX &lt; $<u>0.</u>maxX }) <b>else</b> { <b>return</b> <b>nil</b> }
+</span><span class="ln"><i aria-hidden="true">69</i>        <b>let</b> screen = screens[si]
+</span><span class="ln"><i aria-hidden="true">70</i>        <b>var</b> spans = [Span(max(win.frame.minX, screen.minX), min(win.frame.maxX, screen.maxX))]
+</span><span class="ln"><i aria-hidden="true">71</i>        <b>for</b> front <b>in</b> windowsFrontToBack[..&lt;i] <b>where</b> front.frame.minY &lt; y + <u>2</u> &amp;&amp; front.frame.maxY &gt; y - <u>2</u> {
+</span><span class="ln"><i aria-hidden="true">72</i>            spans = Span.subtract(spans, Span(front.frame.minX, front.frame.maxX))
+</span><span class="ln"><i aria-hidden="true">73</i>            <b>if</b> spans.isEmpty { <b>break</b> }
+</span><span class="ln"><i aria-hidden="true">74</i>        }
+</span><span class="ln"><i aria-hidden="true">75</i>        <b>return</b> (si, spans)
+</span><span class="ln"><i aria-hidden="true">76</i>    }
+</span></code></pre>
+  </section>
+  
+  <div class="leaf twain notes-pair">
+    <section class="prose slip"><h3>The game of tag that would not end</h3><p>In one test, two Gremlets spent 45 minutes out of 60 playing tag. Every time the runner landed from a jump, the game quietly started over. They were having a lovely time. Now landing only uses up the time that is left, and there is a test that makes sure the game ends.</p></section>
+        <section class="prose slip"><h3>What I threw away</h3><p>In December I went through the app one feature at a time and asked what it was for. The answer was company that grows with your work, so a lot of things that were not that came out. The estimate was around 25,000 lines.</p></section>
+      </div>
+  
+  <section class="leaf ends">
+    <div class="ends-proof"><h3>You can check</h3>
+      <ul>
+        <li>The code is public, tests included.</li>
+                <li>It is signed and notarized by Apple, so it opens like any other Mac app.</li>
+                <li>The basics need no Accessibility or screen recording permission. The extras that need one ask first.</li>
+              </ul>
+    </div>
+        <div><h3>What AI did</h3><p>I designed every creature and built the app working with Claude. The sprites are not from an image model: a program in the same repo draws them from parts and poses.</p></div>
+        <div><h3>What is next</h3><p>A redesign, in TestFlight now.</p></div>
+      </section>
+  </article>
+
+<section class="prints" aria-label="Stills">
+  <figure class="wide"><img src="/assets/gremlets-bonsai.png" alt="Seven stages of a small pixel bonsai, from a sprout to a full tree" width="1365" height="114" class="pixel" loading="lazy" decoding="async"><figcaption>If you use Claude Code, each project can grow its own bonsai</figcaption></figure>
+    <figure class="wide"><img src="/assets/gremlets-homes.png" alt="A toadstool cottage and a garden shed, each by day and by night" width="1150" height="208" class="pixel" loading="lazy" decoding="async"><figcaption>The toadstool cottage and the shed, by day and by night</figcaption></figure>
+  </section>
+
+<section class="get" id="get">
+  <h2>Get Gremlets</h2>
+  <div class="get-do">
+    <p class="cta">
+      <a class="btn " href="https://github.com/Braydon2622/gremlets/releases/latest">Download for Mac on GitHub</a>
+            <a class="btn quiet" href="https://github.com/Braydon2622/gremlets">Read the code</a>
+          </p>
+    <p class="get-facts">Free. Version 2.3.0. macOS 13 or newer, Apple silicon.</p>
+  </div>
+  <ul>
+    <li>macOS 13 or newer on Apple silicon. Signed and notarized by Apple. Unzip it, drag it to Applications, and look for the little Gremlet in your menu bar.</li>
+        <li>There is an early Windows build in the same release. It was made and tested on a Mac, so expect surprises.</li>
+        <li>The code is open under the MIT licence. The characters and their art are mine, all rights reserved.</li>
+      </ul>
+</section>
+</div>
+<a class="next" href="/hearthside/" style="--accent:#ee773b">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/loops/hearthside-sunset.jpg" srcset="/assets/small/loops-hearthside-sunset.webp 880w, /assets/loops/hearthside-sunset.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Hearthside</b><span>A painted village that rearranges itself around your desktop icons.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
 </body>
 </html>

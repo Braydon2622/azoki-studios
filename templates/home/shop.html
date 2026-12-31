@@ -1,0 +1,10 @@
+<section class="shop" data-lit="#6f93d8" id="shop" aria-labelledby="shop-h">
+  <h2 id="shop-h">{{shop.title}}</h2>
+  {{#shopItems}}
+  <a class="ware ware-{{_i}}" href="{{link}}">
+    {{{pic}}}
+    <span class="ware-say"><b>{{title}}</b> <span>{{text}}</span> <em>{{price}} <small>{{shipping}}</small></em></span>
+  </a>
+  {{/shopItems}}
+  <p class="shop-say">{{shop.line}} <a class="link" href="{{shop.url}}">Visit Azoki Market</a></p>
+</section>

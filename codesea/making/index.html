@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#a9bcdc;--glow:#a9bcdc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters look solid once they block the light: how I made Code Sea | Braydon Hart</title>
+<meta name="description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a...">
+<link rel="canonical" href="https://azokistudios.com/codesea/making/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Azoki Studios">
+<meta property="og:url" content="https://azokistudios.com/codesea/making/">
+<meta property="og:title" content="How I made Code Sea: Letters look solid once they block the light">
+<meta property="og:description" content="A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download. An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a...">
+<meta property="og:image" content="https://azokistudios.com/assets/share-codesea.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Letters look solid once they block the light","about":{"@id":"https://azokistudios.com/codesea/#app"},"url":"https://azokistudios.com/codesea/making/","image":"https://azokistudios.com/assets/share-codesea.jpg","author":{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},"publisher":{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},"datePublished":"2026-11-20","dateModified":"2026-12-30"},{"@type":"SoftwareApplication","@id":"https://azokistudios.com/codesea/#app","name":"Code Sea","description":"A living ocean behind your desktop icons, drawn entirely in text.","url":"https://azokistudios.com/codesea/","image":"https://azokistudios.com/assets/share-codesea.jpg","applicationCategory":"DesktopEnhancementApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Windows 10 and 11, macOS 11 or newer, Apple silicon","softwareVersion":"2.3.0","datePublished":"2026-11-20","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Code Sea","item":"https://azokistudios.com/codesea/"},{"@type":"ListItem","position":3,"name":"How it was made","item":"https://azokistudios.com/codesea/making/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
+</head>
+<body class="case making">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
+  </nav>
+</header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;live&quot;:{&quot;engine&quot;:&quot;sea&quot;,&quot;scene&quot;:&quot;school&quot;,&quot;hour&quot;:12},&quot;still&quot;:&quot;/assets/sea-school.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/sea-school.webp&quot;},&quot;glow&quot;:&quot;#a9bcdc&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/sea-school.jpg" srcset="/assets/small/sea-school.webp 880w, /assets/sea-school.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="A humpback whale built from letters and symbols rises past the screen in shafts of light" width="1600" height="900" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">Letters look solid once they block the light</h1>
+    <p class="line">How I made Code Sea. A living ocean behind your desktop icons, drawn entirely in text.</p>
+    <p class="cta"><a class="btn" href="/codesea/">Run it live</a><a class="btn quiet" href="/codesea/#get">Get it</a></p>
+  </div>
+</section>
+<div class="table">
+<article class="paper" id="made" aria-labelledby="title">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <p class="result">A 3D ocean drawn in nothing but text, out and free for Windows and Mac, in a 2 MB download.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Designed, directed and shipped by me, built with Claude Code</dd></div>
+            <div><dt>Made with</dt><dd>JavaScript, WebGL2, GLSL, Web Audio, Rust, Tauri</dd></div>
+            <div><dt>Status</dt><dd>Out now</dd></div>
+            <div><dt>Runs on</dt><dd>Windows 10 and 11. macOS 11 or newer, Apple silicon</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>2.3.0</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h2>The problem</h2>
+      <div class="prose big"><p>An ocean made of text is mostly darkness with some punctuation in it. I wanted animals with weight: a humpback that fills the screen and reads as a body, not as a spilled keyboard. Every part of it has to be one character in one box of a grid.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h2 class="grand">A whale made of letters starts out flat</h2>
+        <figure class="fig" data-figure="letter-shadows"><div class="fig-stage"><img src="/assets/figures/letter-shadows.jpg" srcset="/assets/small/figures-letter-shadows.webp 880w, /assets/figures/letter-shadows.jpg 1512w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Code Sea" width="1512" height="1018" loading="lazy" decoding="async"></div><figcaption>Drag the whale across the light. Then switch the shadows off, and see how fast it turns back into a sticker.</figcaption></figure>
+        <div class="twain">
+      <div class="prose"><h3>What broke</h3><p>Each animal is a 3D shape broken into points, and the points fall into the grid. When the whale comes through that is up to 53,290 points in one frame. It puts letters in the right places and gives you a sticker of a whale.</p>
+<p>Two things are missing. The outline is a mess, because a box can hold only one letter and the line runs through it at any angle. Averaging the angles makes it worse: a line going left and a line going right are the same line, but add them up and they cancel to nothing. And text does not cast shadows.</p></div>
+            <div class="prose"><h3>What fixed it</h3><p>For the outline, every direction is doubled before it is added and halved after. Left and right now agree, so the box knows which way its line runs and picks a dash, a bar or a slash. Boxes inside the body take a letter tied to the skin, so the pattern swims with the animal.</p>
+<p>For the shadow, the light treats letters as solid. Every box walks up its own ray of sun, looks at twelve boxes on the way, and gets darker for each one that is full. Now the whale swims over the reef and the reef goes dim. That is the difference between a whale and a sticker.</p></div>
+          </div>
+    <p class="check">It runs live on this site. Send the whale through and watch the sunlight under it.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h2>How it works</h2>
+    <ol class="route" style="--n:7">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M17 38h62q3 0 3 3v38q0 3 -3 3h-62q-3 0 -3 -3v-38q0 -3 3 -3z"/><path class="t" d="M14 38l4-16 66-9 2 12z"/><path class="k" d="M32 20l6 15M50 17l6 15M68 15l6 14"/><path class="s" d="M42 52v18l16-9z"/></svg><b>Direct</b><span>A director picks the next wave of life: five of them, about six minutes in all.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M14 50c12-20 36-22 50-4 6-8 12-12 20-12-4 10-4 22 0 32-8 0-14-4-20-12-14 18-38 16-50-4z"/><path class="s" d="M25 46a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="k" d="M44 38c4 8 4 16 0 24M10 22c4-4 8-4 12 0s8 4 12 0M58 82c4-4 8-4 12 0s8 4 12 0"/></svg><b>Swim</b><span>Fish school, hunt, and run from your cursor.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M14 48C22 28 44 24 56 34"/><path class="s" d="M57.6 38a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M65.6 46a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M57.6 50a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M49.6 44a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M73.6 38a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M81.6 30a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M81.6 58a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M73.6 52a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M65.6 58a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M55.6 62a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M45.6 56a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M45.6 68a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M35.6 60a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="k" d="M14 48c4 8 10 14 18 17"/><path class="t" d="M23 44a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></svg><b>Break up</b><span>Each 3D animal becomes points, sorted by depth.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="s" d="M27.6 14a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M47.6 22a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M63.6 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M37.6 32a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M57.6 34a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/><path class="t" d="M34 44h14v14H34zM62 58h14v14H62z"/><path class="k" d="M20 44h56v42H20zM34 44v42M48 44v42M62 44v42M20 58h56M20 72h56"/></svg><b>Drop</b><span>Points land in the boxes of a letter grid.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M36 36h24v24H36z"/><path class="k" d="M12 12h72v72H12zM36 12v72M60 12v72M12 36h72M12 60h72"/><path class="k" d="M18 24h12M44 30l8-12M72 17v14M19 54l10-12M44 42l8 12M66 48h12M24 65v14M42 72h12M66 78l12-12"/></svg><b>Pick</b><span>Each box chooses a letter: outline, edge or inside.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M15 26a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="k" d="M26 6v5M26 41v5M6 26h5M41 26h5M12 12l4 4M40 12l-4 4M12 40l4-4M40 40l10 10"/><path class="k" d="M54 78V54h18v24zM10 78h76"/><path class="s" d="M72 66l16 12H72z"/></svg><b>Light</b><span>Sun shafts, ripples of light and shadows, worked out box by box.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M22 10h40l14 14v62H22z"/><path class="k" d="M62 10v14h14"/><path class="k" d="M30 36l5 6-5 6M40 36l-3 12M46 36v12M54 36l5 6-5 6M66 36v12M30 58h8M44 54l8 8M52 54l-8 8M60 58h8"/><path class="t" d="M30 70h38v6H30z"/></svg><b>Print</b><span>A little glow, then the letters are drawn.</span></li>
+          </ol>
+  </section>
+  
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h2>Asking every letter how much sun it gets</h2>
+      <p>c is one box of the grid. The loop on the second line walks up the ray of sun, two rows at a time, and body() says whether something solid is in the way. sh is what is left of the light.</p>
+            <p class="from"><a href="/live/sea.js">live/sea.js, lines 15 to 28</a></p>
+          </div>
+    <pre tabindex="0" role="region" aria-label="Code: Asking every letter how much sun it gets"><code><span class="ln"><i aria-hidden="true">15</i>  <em>// how much of the sun still gets here: walk up the shaft and see what is in the way</em>
+</span><span class="ln"><i aria-hidden="true">16</i>  <b>float</b> sh = <u>1.</u>; <b>float</b> stepX = uSlant*uCellPx.y/uCellPx.x; <b>for</b>(<b>int</b> i=<u>2</u>;i&lt;<u>26</u>;i+=<u>2</u>){ <b>float</b> n = <b>float</b>(i); <b>if</b>(c.y-i&lt;<u>0</u>) <b>break</b>; sh *= <u>1.</u>-.<u>17</u>*body(c+<b>ivec2</b>(<b>int</b>(n*stepX), -i)); }
+</span><span class="ln"><i aria-hidden="true">17</i>  <b>float</b> b = shafts(cp,y)*uRayK, open = mix(<u>1.</u>, sh, .<u>9</u>);
+</span><span class="ln"><i aria-hidden="true">18</i>  <b>float</b> solid = body(c);
+</span><span class="ln"><i aria-hidden="true">19</i>  <b>vec3</b> col = g.rgb;
+</span><span class="ln"><i aria-hidden="true">20</i>  <b>if</b>(k&gt;.<u>5</u> &amp;&amp; g.a&gt;.<u>5</u>){
+</span><span class="ln"><i aria-hidden="true">21</i>    <b>float</b> up = <u>1.</u>-.<u>5</u>*(body(c+<b>ivec2</b>(<u>0</u>,-<u>1</u>))+body(c+<b>ivec2</b>(<u>0</u>,-<u>2</u>))), deep = exp(-y*<u>1.5</u>), big = solid;
+</span><span class="ln"><i aria-hidden="true">22</i>    <b>if</b>(k&lt;<u>1.5</u>) col *= <u>1.42</u>; <b>float</b> caus = ridge(cp*<b>vec2</b>(.<u>018</u>,.<u>026</u>)+<b>vec2</b>(<b>float</b>(c.y)*.<u>0</u>,<u>0.</u>))*deep*uRayK;
+</span><span class="ln"><i aria-hidden="true">23</i>    <b>float</b> l = dot(col, <b>vec3</b>(.<u>3</u>,.<u>55</u>,.<u>15</u>));
+</span><span class="ln"><i aria-hidden="true">24</i>    <em>// light from above: on the back, in the shafts, and dancing</em>
+</span><span class="ln"><i aria-hidden="true">25</i>    col *= <u>1.</u>+big*(up*.<u>34</u>*deep*(.<u>35</u>+uRayK)+caus*.<u>85</u>*(.<u>35</u>+.<u>65</u>*up)+b*.<u>95</u>*open)+(<u>1.</u>-big)*(b*.<u>75</u>*open+caus*.<u>45</u>);
+</span><span class="ln"><i aria-hidden="true">26</i>    col += big*uRayCol*(up*.<u>05</u>+caus*.<u>10</u>)*l*uRayK;
+</span><span class="ln"><i aria-hidden="true">27</i>    col *= mix(<u>1.</u>, .<u>80</u>+.<u>20</u>*open, big*.<u>0</u>+step(.<u>5</u>,k)*step(k,<u>1.5</u>));
+</span><span class="ln"><i aria-hidden="true">28</i>  }
+</span></code></pre>
+  </section>
+  
+
+  <section class="leaf ends">
+    <div class="ends-proof"><h2>You can check</h2>
+      <ul>
+        <li>The sea on this site is the real wallpaper, running in your browser.</li>
+                <li>It ships without a single picture of a fish. The animals are shapes built in code.</li>
+                <li>It is the smallest of my wallpapers: the Windows download is 2 MB.</li>
+              </ul>
+    </div>
+        <div><h2>What AI did</h2><p>No painted or generated art in this one. The animals, light and sound are code, and I built it with Claude Code.</p></div>
+      </section>
+  </article>
+</div>
+<a class="next" href="/desktop-reef/making/" style="--accent:#88eadc">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/reef-wide.jpg" srcset="/assets/small/reef-wide.webp 880w, /assets/reef-wide.jpg 1920w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1920" height="1080" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Desktop Reef</b><span>A tropical lagoon that grows around your desktop icons.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
+    <nav aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

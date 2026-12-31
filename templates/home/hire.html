@@ -1,0 +1,21 @@
+<section class="hire" data-lit="#e8a05e" id="hire" aria-labelledby="hire-h">
+  <span id="about"></span>
+  <div class="sheet">
+    <div class="sleeper" data-nap="capyzen" aria-hidden="true"></div>
+    <div class="snap"><span>{{{home.photo}}}</span></div>
+    <h2 id="hire-h">Hire me</h2>
+    <p class="sheet-lead">{{hire.line}}</p>
+    <p class="sheet-open">{{person.availability}}</p>
+    <dl>
+      <div><dt>What is out</dt><dd>{{home.shipped}}</dd></div>
+      {{#home.offers}}
+      <div><dt>{{title}}</dt><dd>{{text}}</dd></div>
+      {{/home.offers}}
+      <div><dt>By day</dt><dd>{{dayJob}}</dd></div>
+      <div><dt>How I work</dt><dd>{{person.how}}</dd></div>
+    </dl>
+    <p class="sheet-mail"><a href="mailto:{{person.email}}">{{person.email}}</a></p>
+    <p class="cta"><a class="btn ink" href="/hire/">The one minute version</a><a class="btn line" href="{{person.links.resume.url}}">{{person.links.resume.label}}</a></p>
+    <p class="else"><a href="{{person.links.linkedin.url}}">{{person.links.linkedin.label}}</a><a href="{{person.links.github.url}}">{{person.links.github.label}}</a><a href="{{person.links.portfolio.url}}">{{person.links.portfolio.label}}</a></p>
+  </div>
+</section>

@@ -1,1 +1,4 @@
 .netlify/
+# projects that are not public yet, and previews that include them
+*.private.js
+/_private/

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" style="--accent:{{accent}};--glow:{{accent}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{#robots}}
+<meta name="robots" content="{{robots}}">
+{{/robots}}
+{{^robots}}
+<link rel="canonical" href="{{url}}">
+{{/robots}}
+<meta property="og:type" content="{{type}}">
+<meta property="og:site_name" content="{{studio.name}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{ogTitle}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+{{{head}}}
+{{{ld}}}
+<script type="module" src="/js/site.js"></script>
+</head>
+<body class="{{cls}}">
+<a class="skip" href="#main">Skip to the page</a>
+{{> partials/nav.html}}
+<main id="main">
+{{{main}}}
+</main>
+{{> partials/foot.html}}
+</body>
+</html>

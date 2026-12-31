@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/css/desk.css">
+<script>(function (d) { d.classList.add('js'); if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('lean'); })(document.documentElement)</script>
+<section class="desk" id="top" aria-label="My desk at night">
+  <div class="desk-pin">
+    <picture class="desk-plate" aria-hidden="true">
+      <source media="(max-aspect-ratio: 11/10)" srcset="/assets/desk/plate-tall.jpg" width="900" height="1200">
+      <img src="/assets/desk/plate-wide.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    </picture>
+    <div class="desk-mon"><img alt="" width="1600" height="900" decoding="async"></div>
+    <canvas class="desk-room" aria-hidden="true"></canvas>
+
+    <div class="say">
+      <h1>Braydon Hart</h1>
+      <p class="line">Worlds that live behind your icons.</p>
+      <p class="who">I'm a creative technologist in Metro Detroit, open to creative technologist work. <span>I made the wallpaper on that monitor<i class="now">, and it is running right now</i>.</span></p>
+      <p class="cta"><a class="btn" href="#live">Lean in</a><a class="btn quiet" href="/hire/">Hire me</a></p>
+    </div>
+
+    <div class="objs">
+      <a class="obj obj-screen" data-obj="screen" href="#live"><span>From the chair it is a painting. Lean in, it is all letters.</span></a>
+      <button type="button" class="obj" data-obj="lamp" aria-pressed="true"><i></i><span>Lamp</span></button>
+      <a class="obj" data-obj="fig" href="https://azokimarket.com/product.html?id=tangerine-figure"><i></i><span>The figure I made, $9.99</span></a>
+      <a class="obj" data-obj="poster" href="https://azokimarket.com/product.html?id=scream-print"><i></i><span>This poster, from $34</span></a>
+      <a class="obj" data-obj="paper" href="/hire/"><i></i><span>Hire me</span></a>
+      <button type="button" class="obj" data-obj="keys"><i></i><span>Type something</span></button>
+      <button type="button" class="obj" data-obj="bowl"><b class="fish" aria-hidden="true">&gt;&lt;&gt;</b><b class="fish two" aria-hidden="true">&gt;&lt;&gt;</b><i></i><span>Feed the fish</span></button>
+    </div>
+  </div>
+</section>

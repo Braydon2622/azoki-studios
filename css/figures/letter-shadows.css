@@ -1,0 +1,49 @@
+/* The shadow figure for Code Sea. Laid out by its own width, so it works in a column or across the page. */
+.fig[data-figure="letter-shadows"] .fig-stage { container: letter-shadows / inline-size; }
+.ls { display: grid; gap: 16px 24px; font-size: 16px; line-height: 1.4; animation: ls-in .5s both; }
+@keyframes ls-in { from { opacity: 0; } }
+.ls > * { min-width: 0; }
+.ls-screen { position: relative; border-radius: 5px; background: #03060c; }
+.ls-cv { display: block; width: 100%; height: 100%; border-radius: 5px; cursor: crosshair; touch-action: pan-y; }
+.held .ls-cv { cursor: grabbing !important; }
+.ls-whale, .ls-box { position: absolute; padding: 0; border: 0; background: none; pointer-events: none; }
+.ls-whale:focus-visible { outline: 3px solid var(--lamp); outline-offset: 10px; border-radius: 40px; }
+.ls-box:focus-visible { outline: 3px solid var(--lamp); outline-offset: 8px; border-radius: 2px; }
+.ls-hint { position: absolute; left: 10px; top: 10px; padding: 7px 12px 8px; border-radius: 5px; background: rgba(4, 7, 13, .86); color: #fff3e6; font: 600 15px/1.1 Rec, sans-serif; pointer-events: none; transition: opacity .4s; }
+.ls-hint.gone { opacity: 0; }
+
+.ls-side { display: grid; gap: 16px; align-content: start; }
+.ls-switch { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 6px 4px 4px; border: 0; background: none; font: 600 18px/1.2 Rec, sans-serif; color: var(--text); text-align: left; justify-self: start; }
+.ls-switch i { flex: none; width: 62px; height: 34px; border-radius: 17px; background: #3b302b; box-shadow: inset 0 0 0 2px #8d7b70; position: relative; transition: background .18s; }
+.ls-switch i::after { content: ""; position: absolute; left: 5px; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: #f4eadf; transition: transform .18s; }
+.ls-switch[aria-checked="true"] i { background: var(--lamp); box-shadow: inset 0 0 0 2px var(--lamp); }
+.ls-switch[aria-checked="true"] i::after { transform: translateX(28px); background: var(--ink); }
+
+.ls-ask { font-weight: 600; color: var(--text); }
+.ls-sum { display: flex; align-items: center; gap: 14px; margin-top: 12px; color: var(--soft); line-height: 1.25; }
+.ls-sum b { flex: none; font: 700 52px/1 RecD, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--lamp); }
+.ls-walk ol { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ls-walk li { display: grid; gap: 4px; }
+.ls-walk s { display: block; height: 96px; border-radius: 2px; background: #6d7f96; transform-origin: 50% 100%; }
+.ls-walk li b { height: 26px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px #6d7f96; color: var(--ink); font: 600 17px/26px "Azoki letters", RecM, monospace; text-align: center; overflow: hidden; }
+.ls-walk .hit s { background: var(--lamp); }
+.ls-walk .hit b { background: var(--lamp); box-shadow: none; }
+.ls-walk .none { opacity: .3; }
+.ls-say { margin-top: 12px; min-height: 5.6em; color: var(--text); text-wrap: pretty; }
+.fig-note { margin-top: 8px; }
+
+@container letter-shadows (min-width: 600px) and (max-width: 939px) {
+  .ls-walk { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 20px; }
+  .ls-side { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ls-ask { grid-column: 1; }
+  .ls-sum { grid-column: 1; grid-row: 2; display: block; }
+  .ls-sum b { display: block; }
+  .ls-walk ol { grid-column: 2; grid-row: 1 / 3; margin: 4px 0 0; }
+  .ls-say { grid-column: 1 / -1; min-height: 3em; }
+}
+@container letter-shadows (min-width: 940px) {
+  .ls { grid-template-columns: minmax(0, 1fr) clamp(280px, 25cqi, 330px); }
+  .ls-side { gap: 26px; padding-top: 4px; }
+  .ls-walk s { height: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { .ls, .ls * { animation: none; transition: none; } }

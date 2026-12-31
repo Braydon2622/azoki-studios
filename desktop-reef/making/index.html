@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#88eadc;--glow:#88eadc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sun is slow, so the light can be late: how I made Desktop Reef | Braydon Hart</title>
+<meta name="description" content="A lagoon that rebuilds itself around your files and follows the sun all day, out and free for Windows and Mac. Most wallpapers would look the same on anybody's computer. I wanted one that is about...">
+<link rel="canonical" href="https://azokistudios.com/desktop-reef/making/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Azoki Studios">
+<meta property="og:url" content="https://azokistudios.com/desktop-reef/making/">
+<meta property="og:title" content="How I made Desktop Reef: The sun is slow, so the light can be late">
+<meta property="og:description" content="A lagoon that rebuilds itself around your files and follows the sun all day, out and free for Windows and Mac. Most wallpapers would look the same on anybody's computer. I wanted one that is about...">
+<meta property="og:image" content="https://azokistudios.com/assets/share-desktop-reef.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The sun is slow, so the light can be late","about":{"@id":"https://azokistudios.com/desktop-reef/#app"},"url":"https://azokistudios.com/desktop-reef/making/","image":"https://azokistudios.com/assets/share-desktop-reef.jpg","author":{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},"publisher":{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},"datePublished":"2026-11-23","dateModified":"2026-12-30"},{"@type":"SoftwareApplication","@id":"https://azokistudios.com/desktop-reef/#app","name":"Desktop Reef","description":"A tropical lagoon that grows around your desktop icons.","url":"https://azokistudios.com/desktop-reef/","image":"https://azokistudios.com/assets/share-desktop-reef.jpg","applicationCategory":"DesktopEnhancementApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Windows 10 and 11, macOS 11 or newer, Apple silicon","softwareVersion":"2.0.1","datePublished":"2026-11-23","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Desktop Reef","item":"https://azokistudios.com/desktop-reef/"},{"@type":"ListItem","position":3,"name":"How it was made","item":"https://azokistudios.com/desktop-reef/making/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
+</head>
+<body class="case making">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
+  </nav>
+</header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;live&quot;:{&quot;engine&quot;:&quot;reef&quot;,&quot;scene&quot;:&quot;day&quot;},&quot;still&quot;:&quot;/assets/reef-wide.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/reef-wide.webp&quot;},&quot;glow&quot;:&quot;#88eadc&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/reef-wide.jpg" srcset="/assets/small/reef-wide.webp 880w, /assets/reef-wide.jpg 1920w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="A bright lagoon from above, with desktop icons on two sandy islands and a whale shark passing between them" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">The sun is slow, so the light can be late</h1>
+    <p class="line">How I made Desktop Reef. A tropical lagoon that grows around your desktop icons.</p>
+    <p class="cta"><a class="btn" href="/desktop-reef/">Run it live</a><a class="btn quiet" href="/desktop-reef/#get">Get it</a></p>
+  </div>
+</section>
+<div class="table">
+<article class="paper" id="made" aria-labelledby="title">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <p class="result">A lagoon that rebuilds itself around your files and follows the sun all day, out and free for Windows and Mac.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Designed, directed and shipped by me, built with Claude Code</dd></div>
+            <div><dt>Made with</dt><dd>WebGL2, GLSL, JavaScript, Rust, Tauri</dd></div>
+            <div><dt>Status</dt><dd>Out now</dd></div>
+            <div><dt>Runs on</dt><dd>Windows 10 and 11. macOS 11 or newer, Apple silicon</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>2.0.1</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h2>The problem</h2>
+      <div class="prose big"><p>Most wallpapers would look the same on anybody's computer. I wanted one that is about yours, where the mess on your desktop is the map. That means the whole sea floor has to be rebuilt when you move an icon, and lit again every time the sun moves, which is always.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h2 class="grand">Ten thin strips instead of one long frame</h2>
+        <figure class="fig" data-figure="light-strips"><div class="fig-stage"><img src="/assets/figures/light-strips.jpg" srcset="/assets/small/figures-light-strips.webp 880w, /assets/figures/light-strips.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Desktop Reef" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Drag the sun. Then slow the strips down to see the new light move across the sand, one band at a time.</figcaption></figure>
+        <div class="twain">
+      <div class="prose"><h3>What broke</h3><p>Your icons become a height map. Each one raises an island, and coral, rock and sand are drawn on top. To light that, every pixel looks around itself 14 times for soft shade, then takes 26 steps toward the sun to see if something is in the way.</p>
+<p>Do all of it in one frame and that frame runs long. The fish stop, then jump. On a page you might forgive that. On a wallpaper you see it all day.</p></div>
+            <div class="prose"><h3>What fixed it</h3><p>The sun does not move fast, so nobody can tell if the light is a third of a second old. When the sun has moved a small set amount, the new light is worked out in ten strips from one end of the screen to the other, one strip per frame. If you grab the clock and drag the sun yourself, it switches to three bigger strips to keep up with your hand.</p>
+<p>Moving an icon is a bigger job. The reef waits 350 milliseconds in case you are still moving things, builds a whole new sea floor, and fades from the old one to the new one.</p></div>
+          </div>
+    <p class="check">Drag the hour on the live reef. The shadows follow your hand and the fish do not stop.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h2>How it works</h2>
+    <ol class="route" style="--n:7">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M10 30h14l5 6h20v24H10z"/><path class="k" d="M10 30h14l5 6h20v24H10z"/><path class="k" d="M58 20h18l8 8v28H58zM76 20v8h8M63 36h15M63 44h15"/><path class="k" d="M10 72h28M58 72h22M10 80h18M58 80h14"/></svg><b>Read</b><span>Where your icons are, what kind they are, how big and how old.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M8 74c14-2 16-24 38-24s26 22 42 24z"/><path class="k" d="M8 74c14-2 16-24 38-24s26 22 42 24z"/><path class="k" d="M39 28h14q3 0 3 3v14q0 3 -3 3h-14q-3 0 -3 -3v-14q0 -3 3 -3z"/><path class="k" d="M76 44V18M68 26l8-8 8 8"/><path class="k" d="M8 84c6-4 10-4 16 0s10 4 16 0 10-4 16 0 10 4 16 0 10-4 14 0"/></svg><b>Raise</b><span>Each icon lifts an island out of the water. Noise shapes the shore.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M48 84V52M48 62C34 60 28 50 28 34M48 56c14-2 20-12 20-28M28 46c-8-2-12-8-12-16M68 42c8-2 12-6 12-14M48 52V22"/><path class="t" d="M23 32a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M63 26a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M11 28a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M75 26a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M43 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path class="k" d="M26 84h44"/></svg><b>Plant</b><span>Coral takes its colour from the icons nearby.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M48 46l36 16-36 16-36-16z"/><path class="k" d="M48 46l36 16-36 16-36-16zM12 48l36 16 36-16M12 48l10-4.500M84 48l-10-4.5"/><path class="k" d="M48 18l36 16-36 16-36-16z"/></svg><b>Draw</b><span>The sea floor becomes three pictures: colour, height and glow.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M15 26a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="k" d="M26 6v5M26 41v5M6 26h5M41 26h5M12 12l4 4M40 12l-4 4M12 40l4-4M40 40l10 10"/><path class="k" d="M54 78V54h18v24zM10 78h76"/><path class="s" d="M72 66l16 12H72z"/></svg><b>Light</b><span>Shade and sun shadows, ten strips at a time, as the sun moves.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M8 46c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0v38H8z"/><path class="k" d="M8 46c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M8 60c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0M8 74c7-6 13-6 20 0s13 6 20 0 13-6 20 0 13 6 20 0"/><path class="k" d="M48 34V12M40 26l8 8 8-8"/></svg><b>Flood</b><span>Waves, ripples, tide, and light dancing on the sand.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M30 38h36l-7 12H37zM48 38V12l16 20H48"/><path class="k" d="M8 50c5-4 9-4 14 0M74 50c5-4 9-4 14 0"/><path class="t" d="M22 72c8-12 22-12 30-2 4-4 7-6 11-6-2 5-2 11 0 16-4 0-7-2-11-6-8 10-22 10-30-2z"/><path class="s" d="M29 70a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path class="k" d="M74 66l4 4-4 4M84 66l4 4-4 4"/></svg><b>Fill</b><span>Fish below, boats above, weather over all of it.</span></li>
+          </ol>
+  </section>
+  
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h2>Late light, in strips</h2>
+      <p>This is the shipped file, squeezed small by a tool, with line breaks put back. The short names are the tool's. I is how far the sun has moved, V is how many strips, Jt is the strip we are on. The scissor makes the graphics card touch only that strip.</p>
+            <p class="from"><a href="/live/reef.js">live/reef.js, the file that ships</a></p>
+          </div>
+    <pre tabindex="0" role="region" aria-label="Code: Late light, in strips"><code><span class="ln"><i aria-hidden="true">1</i><b>function</b> F(){
+</span><span class="ln"><i aria-hidden="true">2</i>  <b>let</b> L=d.sunDir, I=It&amp;&amp;Math.hypot(L[<u>0</u>]-It[<u>0</u>], L[<u>1</u>]-It[<u>1</u>], L[<u>2</u>]-It[<u>2</u>]);
+</span><span class="ln"><i aria-hidden="true">3</i>  <b>if</b>(!Qt&amp;&amp;I&gt;.<u>012</u>&amp;&amp;(Qt=L.slice(), Jt=<u>0</u>, T.sun=Qt), !Qt) <b>return</b>;
+</span><span class="ln"><i aria-hidden="true">4</i>  <b>let</b> V=Mt||I&gt;.<u>2</u>?<u>3</u>:<u>10</u>;
+</span><span class="ln"><i aria-hidden="true">5</i>  T.light(M, Jt/V, (Jt+<u>1</u>)/V), ++Jt&gt;=V&amp;&amp;(It=Qt, Qt=null, Jt=<u>0</u>)
+</span><span class="ln"><i aria-hidden="true">6</i>}
+</span><span class="ln"><i aria-hidden="true">7</i>
+</span><span class="ln"><i aria-hidden="true">8</i>light(s, i=<u>0</u>, a=<u>1</u>){
+</span><span class="ln"><i aria-hidden="true">9</i>  <b>let</b> n=<b>this</b>.gl, h=Math.floor(i*<b>this</b>.H), m=Math.ceil(a*<b>this</b>.H);
+</span><span class="ln"><i aria-hidden="true">10</i>  s.sf.bind(), n.enable(n.SCISSOR_TEST), n.scissor(<u>0</u>, h, <b>this</b>.W, m-h),
+</span><span class="ln"><i aria-hidden="true">11</i>  <b>this</b>.shade.use().set({uH:s.hei, uPx:[<u>1</u>/<b>this</b>.W, <u>1</u>/<b>this</b>.H], uSun:<b>this</b>.sun, uU:<b>this</b>.U}),
+</span><span class="ln"><i aria-hidden="true">12</i>  $t(n), n.disable(n.SCISSOR_TEST)
+</span><span class="ln"><i aria-hidden="true">13</i>}
+</span></code></pre>
+  </section>
+  
+  <div class="leaf twain notes-pair">
+    <section class="prose slip"><h2>Version 2.0 thought a busy computer was a bad one</h2><p>When frames ran slow, 2.0.0 made the picture softer to save work. But frames also run slow when you are busy doing something else, and then you got a blurry reef for no reason. 2.0.1, out the same day, times four real frames before it decides, and only softens if the best of the four is slow too. It also fixed nightfall, which used to switch from sun to moon in one jump. Now it fades, as is traditional.</p></section>
+      </div>
+  
+  <section class="leaf ends">
+    <div class="ends-proof"><h2>You can check</h2>
+      <ul>
+        <li>The lagoon on this site is the real wallpaper. Drag an icon and the beach moves.</li>
+                <li>All 94 pictures, from palms and boats to the little file icons, travel in two files, 821 KB together.</li>
+                <li>The app can reach two addresses, both at open-meteo.com, and only for the weather.</li>
+              </ul>
+    </div>
+        <div><h2>What AI did</h2><p>Designed, directed and shipped by me, built with Claude Code.</p></div>
+      </section>
+  </article>
+</div>
+<a class="next" href="/gremlets/" style="--accent:#6ca84a">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/site/gremlets-evening.png" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Gremlets</b><span>Fifty tiny pixel creatures that walk on your windows and garden while you work.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
+    <nav aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -97,6 +97,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
   .dk-l i:not(.sq) { display: none; } .desk .say { bottom: 60px; padding: 18px; } .ctl { gap: 10px 12px; margin-top: 12px; } .ctl .size { display: none; } .ctl label { flex: 1 1 40%; } .ctl select { width: 100%; font-size: 16px; } .say .go { margin: 4px 0 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage canvas { transition: none; } }
+.mk { margin-top: clamp(44px, 5vw, 76px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; } .mk a { font: 500 clamp(24px, 2.6vw, 38px)/1.2 var(--display); text-underline-offset: 7px; text-decoration-thickness: 2px; padding: 8px 0; } .mk span { max-width: 44ch; } .foot a { display: inline-block; padding: 12px 0; } .foot { align-items: center; }
 </style>
 </head>
 <body>
@@ -104,7 +105,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 <div class="stage" id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
 <header class="top">
   <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI</a>
-  <nav aria-label="Code Sea"><a href="#school-dive">Dive</a><a href="#play">Feed the fish</a><a href="#desk">On your desktop</a><a href="../coderealm/">Code Realm</a></nav>
+  <nav aria-label="Main"><a href="#play">Feed the fish</a><a href="#desk">On your desktop</a><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a></nav>
   <div data-get="Code-Sea" data-small><a class="go" href="#get">Download</a></div>
 </header>
 <div class="gauge" aria-hidden="true"><div class="rule"><i></i></div><b id="depth">0 m</b></div>
@@ -112,26 +113,26 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 <main id="main">
 <section class="hero" id="surface" data-scene="open" data-at="9" data-hour="12" data-depth="0">
   <canvas id="school" aria-hidden="true"></canvas>
-  <h1 class="sr">Code Sea</h1>
+  <h1 class="sr" id="open">Code Sea</h1>
   <p class="lead" id="lead">A living ocean behind your desktop icons, drawn entirely in text.</p>
   <div data-get="Code-Sea" data-mb="2,2"><a class="go" href="../download/Code-Sea-Windows.zip">Download for Windows</a> <a class="quiet" href="../download/Code-Sea-Mac.zip">Download for Mac</a></div>
   <p class="tip" id="tip">This is the real wallpaper, running. Swim through the fish, click to feed them, scroll to dive.</p>
 </section>
 
   <section class="zone l" id="school-dive" data-scene="school" data-at="33" data-hour="12" data-depth="12" aria-labelledby="z-school">
-    <img class="shot" src="media/school.jpg" alt="" loading="lazy">
+    <img class="shot" src="media/school.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>12 m</b>the school</p><h2 id="z-school">Hundreds pour in.</h2><p>A silver school folds and flashes like one animal. Then a great white, longer than half your screen, comes hunting through it.</p></div>
   </section>
   <section class="zone r" id="bloom" data-scene="bloom" data-at="34" data-hour="12" data-depth="140" aria-labelledby="z-bloom">
-    <img class="shot" src="media/bloom.jpg" alt="" loading="lazy">
+    <img class="shot" src="media/bloom.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>140 m</b>jelly bloom</p><h2 id="z-bloom">The jellies rise.</h2><p>Every size, drifting up out of the dark and slowly away. Touch one and it sparks.</p></div>
   </section>
   <section class="zone r" id="deep" data-scene="deep" data-at="32" data-hour="23" data-depth="700" aria-labelledby="z-deep">
-    <img class="shot" src="media/deep.jpg" alt="" loading="lazy">
+    <img class="shot" src="media/deep.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>700 m</b>the deep</p><h2 id="z-deep">The light goes out.</h2><p>The plankton glows. A giant squid comes up mantle first, and something with a lantern is waiting by the reef.</p></div>
   </section>
   <section class="zone l" id="whale" data-scene="whale" data-at="27" data-hour="12" data-depth="40" aria-labelledby="z-whale">
-    <img class="shot" src="media/whale.jpg" alt="" loading="lazy">
+    <img class="shot" src="media/whale.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>rising</b>the whale</p><h2 id="z-whale">Then, the whale.</h2><p>It comes up through the bait ball with its mouth open, so close that it fills your screen. On your desktop it visits at the top of every hour.</p></div>
   </section>
 
@@ -165,6 +166,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
     <div><dt>Your cast</dt><dd>Switch any animal on or off, skip to a wave, or ask for a surprise.</dd></div>
     <div><dt>Its own sound</dt><dd>A low hum, bubbles and whale song, made by code. Off until you ask for it.</dd></div>
   </dl>
+  <p class="mk"><a href="making/">How I made Code Sea</a><span>A whale made of letters starts out flat. Here is how it stopped being flat, with the code.</span></p>
 </section>
 
 <section class="claim" id="get" data-scene="bloom" data-at="38" data-hour="12" data-depth="0">
@@ -180,7 +182,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 </section>
 </main>
 
-<footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../coderealm/">Code Realm</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
+<footer class="foot"><p>Made by me, Braydon Hart, with Claude Code. Azoki Studios, Metro Detroit.</p><nav aria-label="Footer"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a><a href="https://azokimarket.com/">Shop</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
 import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';

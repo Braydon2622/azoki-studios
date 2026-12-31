@@ -1,0 +1,66 @@
+<div class="hire-room">
+<article class="sheet cv">
+  <header class="cv-top">
+    <div class="snap"><span>{{{photo}}}</span></div>
+    <h1>{{person.name}}</h1>
+    <p class="cv-role">{{person.role}}, {{person.place}}</p>
+    <p class="cv-open">{{person.availability}}</p>
+    <p class="cta"><a class="btn ink" href="mailto:{{person.email}}">{{person.email}}</a><a class="btn line" href="{{resume.url}}">{{resume.label}}</a></p>
+    <p class="else">{{#links}}<a href="{{url}}">{{label}}</a>{{/links}}</p>
+  </header>
+
+  <section class="cv-pitch">
+    <h2>{{hire.title}}</h2>
+    <p>{{hire.line}}</p>
+    <p>{{shipped}}</p>
+  </section>
+
+  <section class="cv-offers" aria-labelledby="offers-h">
+    <h2 id="offers-h">What I can do for you</h2>
+    {{#offers}}
+    <div class="offer">
+      <h3>{{title}}</h3>
+      <div><p>{{text}}</p>
+      <p class="offer-proof">See {{#proof}}<a href="{{url}}">{{label}}</a>{{^_last}} {{/_last}}{{/proof}}</p></div>
+    </div>
+    {{/offers}}
+  </section>
+
+  <section class="cv-cases" aria-labelledby="cases-h">
+    <h2 id="cases-h">{{casesCount}} to read first</h2>
+    {{#cases}}
+    <a class="cv-case" href="{{url}}">
+      {{{pic}}}
+      <span><b>{{title}}</b><em>{{headline}}</em>
+      <span><strong>My part</strong> {{role}}.</span>
+      <span><strong>Result</strong> {{result}}</span></span>
+    </a>
+    {{/cases}}
+  </section>
+
+  <section class="cv-past" aria-labelledby="past-h">
+    <h2 id="past-h">The short history</h2>
+    <ol>
+      {{#hire.history}}
+      <li><time>{{when}}</time><div><b>{{what}}</b><p>{{text}}</p></div></li>
+      {{/hire.history}}
+    </ol>
+    <p class="straight">{{hire.straight}}</p>
+  </section>
+
+  <section class="cv-tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">What I work with</h2>
+    <dl>
+      {{#tools}}
+      <div><dt>{{k}}</dt><dd>{{v}}</dd></div>
+      {{/tools}}
+    </dl>
+    <p>{{person.how}}</p>
+    <p>{{hire.learning}}</p>
+  </section>
+
+  <footer class="cv-end">
+    <p class="sheet-mail"><a href="mailto:{{person.email}}">{{person.email}}</a></p>
+  </footer>
+</article>
+</div>

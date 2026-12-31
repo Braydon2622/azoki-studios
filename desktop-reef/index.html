@@ -87,6 +87,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
   .deskpart .isle { padding: 16px; bottom: 14px; } .deskpart h2 { font-size: 23px; } .chip { padding: 11px 14px; font-size: 14.5px; } .facts dl { grid-template-columns: minmax(0, 1fr); gap: 28px; } .deskpart .say { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .isle, .tip { transition: none !important; } }
+.mk { margin-top: clamp(44px, 5vw, 76px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; } .mk a { font: 400 clamp(24px, 2.6vw, 38px)/1.2 var(--display); text-underline-offset: 7px; text-decoration-thickness: 2px; padding: 8px 0; } .mk span { max-width: 44ch; } .foot a { display: inline-block; padding: 12px 0; } .foot { align-items: center; }
 </style>
 </head>
 <body>
@@ -94,19 +95,19 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
 <div class="stage" id="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
 <header class="top">
   <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI</a>
-  <nav aria-label="Desktop Reef"><a href="#sun">Drag the sun</a><a href="#guests">Big visitors</a><a href="#desk">Your files</a><a href="../codesea/">Code Sea</a></nav>
+  <nav aria-label="Main"><a href="#sun">Drag the sun</a><a href="#desk">Your files</a><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a></nav>
   <div data-get="Desktop-Reef" data-small><a class="go" href="#get">Download</a></div>
 </header>
 
 <main id="main">
-<section class="part first left on" id="shore" data-hour="11">
+<section class="part first left on" id="shore" data-hour="11"><span id="day"></span><span id="storm"></span>
   <div class="isle"><h1>Desktop <br>Reef</h1><p class="lead">A living lagoon that grows around your desktop icons.</p>
     <div data-get="Desktop-Reef" data-mb="3,4"><a class="go" href="../download/Desktop-Reef-Windows.zip">Download for Windows</a> <a class="alt" href="../download/Desktop-Reef-Mac.zip">Download for Mac</a></div></div>
   <p class="tip" id="tip">This is the real wallpaper, running. Click anyone to meet them. Double click the water to feed the fish.</p>
 </section>
 
 <section class="part right dark" id="sun" data-hour="22.5" aria-labelledby="h-sun">
-  <div class="isle"><h2 id="h-sun">Drag the sun.</h2><p>Light, shadows and sea follow your clock. After dark the coral glows, the lighthouse turns, and lanterns drift off the beach.</p>
+  <span id="gold"></span><span id="night"></span><div class="isle"><h2 id="h-sun">Drag the sun.</h2><p>Light, shadows and sea follow your clock. After dark the coral glows, the lighthouse turns, and lanterns drift off the beach.</p>
     <div class="sun"><label class="sr" for="hour">Hour of the day</label><input id="hour" type="range" min="0" max="23.98" step="0.02" value="22.5"><output id="clock" for="hour">10:30 PM</output></div></div>
 </section>
 
@@ -130,6 +131,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
     <div><dt>The weather</dt><dd>Clouds, rain and wind where you are, from open-meteo.com. That lookup is the only thing it ever sends.</dd></div>
     <div><dt>Your work</dt><dd>It stops completely when a window covers the desktop.</dd></div>
   </dl>
+  <p class="mk"><a href="making/">How I made Desktop Reef</a><span>The trick with ten thin strips, what broke before it worked, and the code.</span></p>
 </section>
 
 <section class="part left last" id="get" data-hour="17.7" aria-labelledby="h-get">
@@ -138,7 +140,7 @@ body.full { overflow: hidden; } body.full main > *:not(.deskpart), body.full foo
     <div class="notes"><p><b>Windows 10 or 11.</b> The first time, Windows may say it protected your PC, because the app has no paid Windows certificate. Click More info, then Run anyway.</p><p data-mac><b>Mac with Apple silicon</b> (M1 or newer), macOS 11 or later. macOS keeps drawing your icons itself: switch on Islands under my icons and sand rises under them. Dragging into the whirlpool is Windows only.</p></div></div>
 </section>
 </main>
-<footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../codesea/">Code Sea</a><a href="../coderealm/">Code Realm</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
+<footer class="foot"><p>Made by me, Braydon Hart, with Claude Code. Azoki Studios, Metro Detroit.</p><nav aria-label="Footer"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a><a href="https://azokimarket.com/">Shop</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
 import { open, downloads, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';
@@ -160,7 +162,7 @@ else {
   const night = () => { const h = +$('#hour').value; $('#sun').classList.toggle('dark', h < 6.2 || h > 18.7); };
   const look = () => { if (B.classList.contains('full')) return; const f = $('#facts').getBoundingClientRect(), mid = innerHeight * .5; let c = parts[0]; for (const p of parts) if (p.getBoundingClientRect().top < mid) c = p; if (f.top < mid && f.bottom > mid) c = $('#desk'); enter(c); const away = f.top < innerHeight * .75 && f.bottom > innerHeight * .25; $('#desk').classList.toggle('on', c.id === 'desk' && !away); $('#get').classList.toggle('on', c.id === 'get' && f.bottom < innerHeight * .3); L.see(f.top > 0 || f.bottom < innerHeight); };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', () => { clearTimeout(L.rz); L.rz = setTimeout(() => { if (Math.abs(innerWidth - L.W) > 2 || Math.abs(innerHeight - L.H) > 120) { L.items = []; L.size(); L.onsize2 = () => { const n = now; now = null; enter(n); }; } }, 250); }); (document.fonts ? document.fonts.ready : Promise.resolve()).then(look);
-  $('#hour').addEventListener('input', (e) => { sunny = +e.target.value; $('#clock').textContent = clock(sunny); night(); L.hour(sunny); });
+  $('#hour').addEventListener('input', (e) => { sunny = +e.target.value; $('#clock').textContent = clock(sunny); night(); L.hour(sunny); }); if (location.hash === '#gold') { $('#hour').value = 17.7; $('#hour').dispatchEvent(new Event('input')); }
   $$('[data-call]').forEach((b) => b.addEventListener('click', () => L.call(b.dataset.call)));
   // the pointer belongs to the lagoon wherever the page has nothing to click
   let down = false, sx = 0, sy = 0; const skip = (e) => e.target.closest('a, button, input, .facts, .foot, .deskpart .isle');

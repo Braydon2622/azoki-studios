@@ -1,0 +1,12 @@
+<section class="desk-page" data-desk="{{{room.opts}}}"{{#room.light}} data-light="{{room.light}}"{{/room.light}} aria-labelledby="title">
+  {{> partials/room.html}}
+  <div class="desk-words">
+    <h1 id="title">{{p.storyHead}}</h1>
+    <p class="line">How I made {{p.title}}. {{p.line}}</p>
+    <p class="cta"><a class="btn" href="{{p.url}}">{{openLabel}}</a>{{#p.getLink}}<a class="btn quiet" href="{{url}}">{{label}}</a>{{/p.getLink}}</p>
+  </div>
+</section>
+<div class="table">
+{{> partials/story.html}}
+</div>
+{{> partials/next.html}}

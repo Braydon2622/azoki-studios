@@ -1,66 +1,203 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="hyaline">
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#de5641;--glow:#de5641">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Hyaline | Azoki Studios</title>
-<meta name="description" content="A glass creature that crawls across your web pages and eats words. Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them with a...">
+<title>Hyaline: A glass creature that crawls across your web pages and eats words | Azoki Studios</title>
+<meta name="description" content="A glass creature that crawls across your web pages and eats words. Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them. Now...">
 <link rel="canonical" href="https://azokistudios.com/hyaline/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/hyaline/">
 <meta property="og:title" content="Hyaline: A glass creature that crawls across your web pages and eats words.">
-<meta property="og:description" content="Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them with a frame, a line or a ring. Now and then it lifts a word off the page...">
+<meta property="og:description" content="A glass creature that crawls across your web pages and eats words. Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them. Now...">
 <meta property="og:image" content="https://azokistudios.com/assets/share-hyaline.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hyaline","description":"Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them with a frame, a line or a ring. Now and then it lifts a word off the page letter by letter and eats it. Switch tabs and it follows you, still carrying its words.","url":"https://azokistudios.com/hyaline/","image":"https://azokistudios.com/assets/share-hyaline.jpg","applicationCategory":"DesktopEnhancementApplication","operatingSystem":"Chrome and Edge on Windows, Mac and Linux","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://azokistudios.com/hyaline/#app","name":"Hyaline","description":"A glass creature that crawls across your web pages and eats words.","url":"https://azokistudios.com/hyaline/","image":"https://azokistudios.com/assets/share-hyaline.jpg","applicationCategory":"BrowserApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Chrome and Edge, on Windows, Mac and Linux","softwareVersion":"4.4.0","datePublished":"2026-11-30","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Hyaline","item":"https://azokistudios.com/hyaline/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
 </head>
-<body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<body class="project">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
 </header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;video&quot;:&quot;/assets/loops/hyaline-koi.mp4&quot;,&quot;poster&quot;:&quot;/assets/loops/hyaline-koi.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/loops-hyaline-koi.webp&quot;,&quot;video&quot;:&quot;/assets/loops/hyaline-koi-small.mp4&quot;},&quot;glow&quot;:&quot;#de5641&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/loops/hyaline-koi.jpg" srcset="/assets/small/loops-hyaline-koi.webp 880w, /assets/loops/hyaline-koi.jpg 1280w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="A glass koi with red markings swims across a dark page, bending the text under it" width="1280" height="720" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">Hyaline</h1>
+    <p class="line">A glass creature that crawls across your web pages and eats words.</p>
+    <p class="cta">
+        <a class="btn " href="https://braydon262.itch.io/hyaline">Download free on itch.io</a>
+    </p>
+            <p class="stamp">Browser extension. Out now.</p>
+  </div>
+</section>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Hyaline</h1><p>A glass creature that crawls across your web pages and eats words.</p><p>Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them with a frame, a line or a ring. Now and then it lifts a word off the page letter by letter and eats it. Switch tabs and it follows you, still carrying its words.</p></section></main>
+<div class="table">
+<section class="about" aria-label="About Hyaline">
+  <div class="lead">
+    <p>Turn it on and a small creature made of clear glass walks whatever page you are reading. Its feet land on words and mark them. Now and then it lifts a word off the page, letter by letter, and eats it. Switch tabs and it follows you, still carrying its words.</p>
+      </div>
+    <dl class="stats">
+    <div><dt>6</dt><dd>glass bodies, from a centipede to a koi</dd></div>
+        <div><dt>0</dt><dd>network requests: nothing leaves your computer</dd></div>
+        <div><dt>1</dt><dd>click to put every word back</dd></div>
+      </dl>
+  </section>
 
-<footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+
+<section class="show" aria-label="Hyaline, moving"><div class="clip" data-clip="/assets/loops/hyaline-koi.mp4" data-lite="/assets/loops/hyaline-koi-small.mp4"><div class="clip-screen" style="aspect-ratio:1280/720"><img src="/assets/loops/hyaline-koi.jpg" srcset="/assets/small/loops-hyaline-koi.webp 880w, /assets/loops/hyaline-koi.jpg 1280w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1200px, 100vw" alt="A glass koi with red markings swims across a dark page, bending the text under it" width="1280" height="720" loading="lazy" decoding="async"></div><div class="clip-pick" role="group" aria-label="Choose a clip"><button type="button" aria-pressed="true" data-still="/assets/loops/hyaline-koi.jpg" data-alt="A glass koi with red markings swims across a dark page, bending the text under it" data-clip="/assets/loops/hyaline-koi.mp4" data-lite="/assets/loops/hyaline-koi-small.mp4">The koi, at night</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-crystal.jpg" data-alt="A chain of clear glass beads walks across a page of text, framing words with its feet" data-clip="/assets/loops/hyaline-crystal.mp4" data-lite="/assets/loops/hyaline-crystal-small.mp4">Crystal, reading</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-spider.jpg" data-alt="A glass spider steps from word to word on a dark page" data-clip="/assets/loops/hyaline-spider.mp4" data-lite="/assets/loops/hyaline-spider-small.mp4">The spider, at night</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-maglev.jpg" data-alt="A train of glass capsules glides down a white page on a thin rail" data-clip="/assets/loops/hyaline-maglev.mp4" data-lite="/assets/loops/hyaline-maglev-small.mp4">Maglev, laying its own rail</button></div></div></section>
+
+<section class="group">
+  <h2>Six bodies</h2>
+  <dl>
+    <div><dt>Crystal</dt><dd>A centipede of clear glass beads that bend the page behind them like lenses.</dd></div>
+        <div><dt>Lattice</dt><dd>The same animal with a wireframe solid turning inside each bead.</dd></div>
+        <div><dt>Spider</dt><dd>A small glass head and a big glass body on eight long legs.</dd></div>
+        <div><dt>Walker</dt><dd>A four legged robot of glass panes.</dd></div>
+        <div><dt>Maglev</dt><dd>A train of glass capsules that lays its own rail as it goes.</dd></div>
+        <div><dt>Koi</dt><dd>One smooth body with its markings set in like stained glass, and a long tail that flows behind it. Every koi is one of six real varieties.</dd></div>
+      </dl>
+</section>
+<section class="group">
+  <h2>What it does</h2>
+  <dl>
+    <div><dt>Reads</dt><dd>Every word a foot lands on gets a thin frame, an underline, a strike or a ring, joined by a fine line to the last one.</dd></div>
+        <div><dt>Eats</dt><dd>The head lifts a word off the page letter by letter. A centipede grows a segment every few words.</dd></div>
+        <div><dt>Replants</dt><dd>Words it is carrying get set back into other text, even on another tab.</dd></div>
+        <div><dt>Follows you</dt><dd>Change tabs and it leaves through a ring at the edge of the window and walks into the new one.</dd></div>
+      </dl>
+</section>
+<section class="group">
+  <h2>Play with it</h2>
+  <dl>
+    <div><dt>Pet it</dt><dd>Hold the mouse still on it and it purrs.</dd></div>
+        <div><dt>Throw it</dt><dd>Pick it up and let go while moving.</dd></div>
+        <div><dt>Feed it</dt><dd>Drag highlighted text onto it.</dd></div>
+        <div><dt>Music</dt><dd>It steps in time to whatever is playing in the tab.</dd></div>
+        <div><dt>A found poem</dt><dd>Save a picture of a short poem made from the last words it ate.</dd></div>
+      </dl>
+</section>
+
+<article class="paper" id="made" aria-labelledby="story">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <h2 id="story">It can eat your page as long as it gives it back</h2>
+        <p class="result">A creature of clear glass that walks on any web page, out and free for Chrome and Edge.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Made by me at Azoki Studios</dd></div>
+            <div><dt>Status</dt><dd>Out now</dd></div>
+            <div><dt>Runs on</dt><dd>Chrome and Edge, on Windows, Mac and Linux</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>4.4.0</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h3>The problem</h3>
+      <div class="prose big"><p>The web is full of things that sit on top of the page and want something from you. I wanted a creature that lives in the page, touches the actual words, and wants nothing except a noun now and then.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h3 class="grand">Real glass over live text, and no mess afterwards</h3>
+        <div class="twain">
+      <div class="prose"><h4>What broke</h4><p>A picture of glass on top of a page looks like a sticker. Real glass bends whatever is behind it, and here that is somebody else's article, which you are halfway through reading and would like to have back.</p></div>
+            <div class="prose"><h4>What fixed it</h4><p>The body is a chain of glass beads, and each bead is a small window that bends the page behind it through a refraction map, so the words really do warp as it walks over them. The marks its feet leave use the browser's own highlight layer. One click on Heal page puts every word back, and so does a reload.</p></div>
+          </div>
+    <p class="check">Watch the text under the koi in the clip. Those are the page's own letters, bending.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h3>How it works</h3>
+    <ol class="route" style="--n:6">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M10 22h40M10 34h24M10 46h20M10 58h26M10 70h40"/><path class="t" d="M36 46a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"/><path class="k" d="M36 46a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M70 61l16 18"/><path class="k" d="M46 42h20M46 50h13"/></svg><b>Find</b><span>The words on the page.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M8 70h16M66 70h22M8 82h40M56 82h32"/><path class="t" d="M30 60h30q2 0 2 2v12q0 2 -2 2h-30q-2 0 -2 -2v-12q0 -2 2 -2z"/><path class="k" d="M30 60h30q2 0 2 2v12q0 2 -2 2h-30q-2 0 -2 -2v-12q0 -2 2 -2z"/><path class="k" d="M45 60L56 34 34 12M56 34l20-8"/><path class="k" d="M52 34a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path class="k" d="M34 68h22"/></svg><b>Step</b><span>Each foot picks a word to stand on.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M12 20h22M44 20h38M12 40h18M12 76h30M52 76h30"/><path class="t" d="M40 30h36q2 0 2 2v15q0 2 -2 2h-36q-2 0 -2 -2v-15q0 -2 2 -2z"/><path class="k" d="M40 30h36q2 0 2 2v15q0 2 -2 2h-36q-2 0 -2 -2v-15q0 -2 2 -2z"/><path class="k" d="M44 40h28M12 58h34M12 64h34M58 49v11"/></svg><b>Mark</b><span>The browser's highlight layer draws the frames and lines.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M22 46a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"/><path class="k" d="M22 46a26 26 0 1 0 52 0a26 26 0 1 0 -52 0"/><path class="k" d="M6 32h20c8-6 36-6 44 0h20M6 46h16c10 5 42 5 52 0h16M6 60h20c8 6 36 6 44 0h20"/><path class="k" d="M34 30c4-5 8-7 14-7"/></svg><b>Bend</b><span>Each glass bead warps the page behind it.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><g transform="translate(9 0)"><path class="t" d="M30 48L52 26a31 31 0 1 0 0 44z"/><path class="k" d="M30 48L52 26a31 31 0 1 0 0 44z"/><path class="s" d="M29 30a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path class="k" d="M56 41l7 14M63 41l-7 14M72 41v14M79 44h8M79 52h8"/></g></svg><b>Eat</b><span>The head lifts a word away, letter by letter.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M20 10h40l14 14v62H20z"/><path class="k" d="M60 10v14h14M30 34h28M30 44h34M30 54h20"/><path class="t" d="M50 68a16 16 0 1 0 32 0a16 16 0 1 0 -32 0"/><path class="k" d="M50 68a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M58 68l6 7 11-13"/></svg><b>Heal</b><span>One click and it is all back.</span></li>
+          </ol>
+  </section>
+  
+
+  <div class="leaf twain notes-pair">
+    <section class="prose slip"><h3>I redesigned the train twice, then put the first one back</h3><p>Hyaline came out on 30 November. That evening the glass train got a new body in 4.2.0 and a new front in 4.3.0. My note for 4.4.0, same evening, reads in full: the original maglev is back.</p></section>
+      </div>
+  
+  <section class="leaf ends">
+    <div class="ends-proof"><h3>You can check</h3>
+      <ul>
+        <li>Six bodies, all in the one free download.</li>
+                <li>It makes no network requests.</li>
+              </ul>
+    </div>
+      </section>
+  </article>
+
+<section class="prints" aria-label="Stills">
+  <figure class=""><img src="/assets/hyaline-crystal.jpg" srcset="/assets/small/hyaline-crystal.webp 880w, /assets/hyaline-crystal.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Crystal, a centipede of clear glass beads" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Crystal</figcaption></figure>
+    <figure class=""><img src="/assets/hyaline-lattice.jpg" srcset="/assets/small/hyaline-lattice.webp 880w, /assets/hyaline-lattice.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Lattice, glass beads with a wireframe solid inside each one" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Lattice</figcaption></figure>
+    <figure class=""><img src="/assets/hyaline-spider.jpg" srcset="/assets/small/hyaline-spider.webp 880w, /assets/hyaline-spider.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Spider, a glass body on eight long legs" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Spider</figcaption></figure>
+    <figure class=""><img src="/assets/hyaline-walker.jpg" srcset="/assets/small/hyaline-walker.webp 880w, /assets/hyaline-walker.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Walker, a four legged robot of glass panes" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Walker</figcaption></figure>
+    <figure class=""><img src="/assets/hyaline-maglev.jpg" srcset="/assets/small/hyaline-maglev.webp 880w, /assets/hyaline-maglev.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Maglev, a train of glass capsules" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Maglev</figcaption></figure>
+    <figure class=""><img src="/assets/hyaline-koi.jpg" srcset="/assets/small/hyaline-koi.webp 880w, /assets/hyaline-koi.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Koi, a glass fish with red markings" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Koi</figcaption></figure>
+  </section>
+
+<section class="get" id="get">
+  <h2>Get Hyaline</h2>
+  <div class="get-do">
+    <p class="cta">
+      <a class="btn " href="https://braydon262.itch.io/hyaline">Download free on itch.io</a>
+          </p>
+    <p class="get-facts">Free. Version 4.4.0. Chrome and Edge, on Windows, Mac and Linux.</p>
+  </div>
+  <ul>
+    <li>To install it: unzip it, open chrome://extensions (or edge://extensions), turn on Developer mode, click Load unpacked and choose the Hyaline folder.</li>
+        <li>Nothing it does is permanent. Switch it off or reload and the page is back. It never touches anything you can type in.</li>
+      </ul>
+</section>
+</div>
+<a class="next" href="/codedlens/" style="--accent:#dcd46f">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/codedlens-starry.jpg" srcset="/assets/small/codedlens-starry.webp 880w, /assets/codedlens-starry.jpg 1000w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1000" height="750" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Coded Lens</b><span>Drop in a video or a photo and get it back as moving ASCII art.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
 </body>
 </html>

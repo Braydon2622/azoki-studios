@@ -1,0 +1,109 @@
+<section class="desk-page" data-desk="{{{room.opts}}}"{{#room.light}} data-light="{{room.light}}"{{/room.light}} aria-labelledby="title">
+  {{> partials/room.html}}
+  <div class="desk-words">
+    <h1 id="title"{{#long}} class="long"{{/long}}>{{p.title}}</h1>
+    <p class="line">{{p.line}}</p>
+    {{#doors}}
+    {{#_first}}
+    <p class="cta">
+    {{/_first}}
+    <a class="btn {{cls}}" href="{{url}}">{{label}}</a>
+    {{#_last}}
+    </p>
+    {{/_last}}
+    {{/doors}}
+    <p class="stamp">{{p.kind}}. {{p.statusLine}}.</p>
+  </div>
+</section>
+
+<div class="table">
+{{#p.hasAbout}}
+<section class="about" aria-label="About {{p.title}}">
+  {{#p.hasLead}}
+  <div class="lead">
+    {{#p.leads}}
+    <p>{{.}}</p>
+    {{/p.leads}}
+  </div>
+  {{/p.hasLead}}
+  {{#p.hasStats}}
+  <dl class="stats">
+    {{#p.stats}}
+    <div><dt>{{0}}</dt><dd>{{1}}</dd></div>
+    {{/p.stats}}
+  </dl>
+  {{/p.hasStats}}
+</section>
+{{/p.hasAbout}}
+
+{{#embed}}
+<section class="run" id="run" aria-label="Try {{p.title}} here">
+  <div class="frame" data-embed="{{url}}" data-title="{{title}}" data-w="{{w}}" data-h="{{h}}" style="aspect-ratio:{{w}}/{{h}}">
+    {{{pic}}}
+    <a class="btn" href="{{url}}">Run it here</a>
+  </div>
+  {{#note}}
+  <p class="run-note">{{note}}</p>
+  {{/note}}
+</section>
+{{/embed}}
+
+{{#clip}}
+<section class="show" aria-label="{{p.title}}, moving">{{{clip}}}</section>
+{{/clip}}
+
+{{#p.groups}}
+<section class="group">
+  <h2>{{title}}</h2>
+  <dl>
+    {{#items}}
+    <div><dt>{{0}}</dt><dd>{{1}}</dd></div>
+    {{/items}}
+  </dl>
+</section>
+{{/p.groups}}
+
+{{#p.case}}
+{{> partials/story.html}}
+{{/p.case}}
+{{^p.case}}
+<section class="slip-alone">
+  <div class="slip-in">
+    <h2>{{soonTitle}}</h2>
+    <p>{{soonText}}</p>
+    <p class="cta"><a class="btn ink" href="mailto:{{person.email}}?subject={{p.title}}">Ask me about it</a><a class="btn line" href="/#mail">{{soonMail}}</a></p>
+  </div>
+</section>
+{{/p.case}}
+
+{{#hasPrints}}
+<section class="prints" aria-label="Stills">
+  {{#prints}}
+  <figure class="{{shape}}">{{{pic}}}{{#caption}}<figcaption>{{caption}}</figcaption>{{/caption}}</figure>
+  {{/prints}}
+</section>
+{{/hasPrints}}
+
+{{#getting}}
+<section class="get" id="get">
+  <h2>Get {{p.title}}</h2>
+  <div class="get-do">
+    <p class="cta">
+      {{#downloads}}
+      <a class="btn" href="{{url}}" download>Download for {{os}}</a>
+      {{/downloads}}
+      {{#getDoors}}
+      <a class="btn {{cls}}" href="{{url}}">{{label}}</a>
+      {{/getDoors}}
+    </p>
+    <p class="get-facts">{{getFacts}}</p>
+  </div>
+  <ul>
+    {{#p.notes}}
+    <li>{{.}}</li>
+    {{/p.notes}}
+  </ul>
+</section>
+{{/getting}}
+</div>
+{{> partials/next.html}}

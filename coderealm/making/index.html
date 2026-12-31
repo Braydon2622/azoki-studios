@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#c9ab5c;--glow:#c9ab5c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The right letter is the one with the right shape: how I made Code Realm | Braydon Hart</title>
+<meta name="description" content="Ten moving paintings drawn in live text, out and free for Windows and Mac, and running in your browser on this site. A painting made of letters has a habit of turning into grey noise. Make it move...">
+<link rel="canonical" href="https://azokistudios.com/coderealm/making/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Azoki Studios">
+<meta property="og:url" content="https://azokistudios.com/coderealm/making/">
+<meta property="og:title" content="How I made Code Realm: The right letter is the one with the right shape">
+<meta property="og:description" content="Ten moving paintings drawn in live text, out and free for Windows and Mac, and running in your browser on this site. A painting made of letters has a habit of turning into grey noise. Make it move...">
+<meta property="og:image" content="https://azokistudios.com/assets/share-coderealm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"The right letter is the one with the right shape","about":{"@id":"https://azokistudios.com/coderealm/#app"},"url":"https://azokistudios.com/coderealm/making/","image":"https://azokistudios.com/assets/share-coderealm.jpg","author":{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},"publisher":{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},"datePublished":"2026-11-23","dateModified":"2026-12-30"},{"@type":"SoftwareApplication","@id":"https://azokistudios.com/coderealm/#app","name":"Code Realm","description":"Ten paintings that move behind your desktop icons, drawn live in coloured letters.","url":"https://azokistudios.com/coderealm/","image":"https://azokistudios.com/assets/share-coderealm.jpg","applicationCategory":"DesktopEnhancementApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Windows 10 and 11, macOS 11 or newer, Apple silicon","softwareVersion":"2.3.0","datePublished":"2026-11-23","dateModified":"2026-12-30","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Code Realm","item":"https://azokistudios.com/coderealm/"},{"@type":"ListItem","position":3,"name":"How it was made","item":"https://azokistudios.com/coderealm/making/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
+</head>
+<body class="case making">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
+  </nav>
+</header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;live&quot;:{&quot;engine&quot;:&quot;realm&quot;,&quot;scene&quot;:&quot;high-pass&quot;,&quot;hour&quot;:23.6,&quot;weather&quot;:&quot;clear&quot;},&quot;still&quot;:&quot;/assets/coderealm-high-pass.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/coderealm-high-pass.webp&quot;},&quot;glow&quot;:&quot;#c9ab5c&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/coderealm-high-pass.jpg" srcset="/assets/small/coderealm-high-pass.webp 880w, /assets/coderealm-high-pass.jpg 1600w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="The High Pass: a rider on a black horse in the snow, facing a dragon that breathes fire, all drawn in letters" width="1600" height="900" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">The right letter is the one with the right shape</h1>
+    <p class="line">How I made Code Realm. Ten paintings that move behind your desktop icons, drawn live in coloured letters.</p>
+    <p class="cta"><a class="btn" href="/coderealm/">Run it live</a><a class="btn quiet" href="/coderealm/#get">Get it</a></p>
+  </div>
+</section>
+<div class="table">
+<article class="paper" id="made" aria-labelledby="title">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <p class="result">Ten moving paintings drawn in live text, out and free for Windows and Mac, and running in your browser on this site.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Designed, directed and shipped by me, built with Claude Code</dd></div>
+            <div><dt>Made with</dt><dd>WebGL2, GLSL, JavaScript, Rust, Tauri</dd></div>
+            <div><dt>Status</dt><dd>Out now</dd></div>
+            <div><dt>Runs on</dt><dd>Windows 10 and 11. macOS 11 or newer, Apple silicon</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Version</dt><dd>2.3.0</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+    <section class="problem">
+      <h2>The problem</h2>
+      <div class="prose big"><p>A painting made of letters has a habit of turning into grey noise. Make it move and the noise starts to crawl. I wanted a knight you can recognise from across the room, and a page of type when you lean in, and I wanted both while the grass was blowing.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h2 class="grand">Match the shape, then hold on to it</h2>
+        <figure class="fig" data-figure="letter-match"><div class="fig-stage"><img src="/assets/figures/letter-match.jpg" srcset="/assets/small/figures-letter-match.webp 880w, /assets/figures/letter-match.jpg 1200w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1160px, 92vw" alt="A still of the working figure for Code Realm" width="1200" height="799" loading="lazy" decoding="async"></div><figcaption>Drag the divider: brightness only on one side, shape on the other. Then switch off Hold on to letters and watch the edges itch.</figcaption></figure>
+        <div class="twain">
+      <div class="prose"><h3>What broke</h3><p>The usual way to draw with text is to line letters up from light to heavy, then give each spot the one with the right amount of ink. That works for fog. It does not work for a sword. The blade and the sky behind it are both fairly bright, so the edge between them melts.</p>
+<p>Then things move. Two letters score almost the same, and the spot flips between them many times a second. The whole picture itches.</p></div>
+            <div class="prose"><h3>What fixed it</h3><p>So every letter is measured once, in six zones: how much ink falls in the top left, the top right, and so on down. Each spot on the screen takes six samples of the scene in the same places and looks for the letter whose six numbers sit closest. Where there is an edge, the samples are stretched to full contrast first, so the edge becomes a slash or a bar instead of a mid grey blob.</p>
+<p>The itch needed a different fix: a little stubbornness. Each spot remembers its last letter and keeps it unless another one is better by a clear margin. A few are allowed to change their mind anyway, on purpose, so the picture still feels typed and not printed.</p></div>
+          </div>
+    <p class="check">On a 1080p screen with 10 pixel type that is 34,560 spots, choosing from 148 letters and symbols.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h2>How it works</h2>
+    <ol class="route" style="--n:6">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M15 16h52q3 0 3 3v44q0 3 -3 3h-52q-3 0 -3 -3v-44q0 -3 3 -3z"/><path class="t" d="M17 60l15-21 10 12 8-9 15 18z"/><path class="k" d="M83 22L57 60"/><path class="s" d="M57 58c-7 1-7 9-13 10 7 4 17 1 17-6z"/></svg><b>Paint</b><span>A painting made with AI assistance, split into background and figure.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M14 66C14 34 34 22 48 34s30-6 34 20-24 30-40 22-28 6-28-10z"/><path class="t" d="M10 66a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M44 34a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M78 54a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M38 76a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path class="k" d="M86 14L62 38M86 14l-4-5-23 23-2 8 8-3z"/></svg><b>Trace</b><span>What is sky, grass, cloth, water or flame: 266 shapes across the ten scenes.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M20 80C20 56 30 40 52 32M34 80c0-18 8-30 28-38M48 80c0-12 6-22 26-28M62 80c0-8 4-12 18-18"/><path class="k" d="M12 24h34M12 34h20"/><path class="t" d="M48 32a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M58 42a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M70 52a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></svg><b>Bend</b><span>Skies slide, grass leans, chests breathe. Hour, weather and your mouse add light.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M26 12h22v24H26z"/><path class="t" d="M48 60h22v24H48z"/><path class="k" d="M26 12h44v72H26zM48 12v72M26 36h44M26 60h44"/><path class="s" d="M34.6 24a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M56.6 24a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M34.6 48a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M56.6 48a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M34.6 72a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0M56.6 72a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0"/></svg><b>Sample</b><span>Six points of the moving picture for every letter on the screen.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M10 28h15v14H10zM25 42h15v14H25z"/><path class="k" d="M10 28h30v42H10zM25 28v42M10 42h30M10 56h30"/><path class="k" d="M48 44h8M48 52h8"/><path class="k" d="M62 28h24v42H62z"/><path class="k" d="M66 32l16 34"/></svg><b>Match</b><span>The letter with the nearest shape wins. The old one stays unless it is clearly beaten.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M22 10h40l14 14v62H22z"/><path class="k" d="M62 10v14h14"/><path class="k" d="M30 36l5 6-5 6M40 36l-3 12M46 36v12M54 36l5 6-5 6M66 36v12M30 58h8M44 54l8 8M52 54l-8 8M60 58h8"/><path class="t" d="M30 70h38v6H30z"/></svg><b>Print</b><span>Each letter gets its own ink and paper colour, a trace of the fine paint and some glow.</span></li>
+          </ol>
+  </section>
+  
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h2>Choosing a letter, and being stubborn about it</h2>
+      <p>It runs once for every spot on the screen. T holds the six samples, a and b hold the six measurements of letter k. The last line is the stubborn part: prev keeps its place unless the best new letter wins by more than uHold.</p>
+            <p class="from"><a href="/live/realm.js">live/realm.js, lines 46 to 56</a></p>
+          </div>
+    <pre tabindex="0" role="region" aria-label="Code: Choosing a letter, and being stubborn about it"><code><span class="ln"><i aria-hidden="true">46</i>  <b>for</b>(<b>int</b> k=<u>0</u>;k&lt;n;k++){
+</span><span class="ln"><i aria-hidden="true">47</i>    <b>vec4</b> a = texelFetch(uSig, <b>ivec2</b>(k,<u>0</u>),<u>0</u>), b = texelFetch(uSig, <b>ivec2</b>(k,<u>1</u>),<u>0</u>);
+</span><span class="ln"><i aria-hidden="true">48</i>    <b>int</b> mask = <b>int</b>(floor(b.a*<u>255.</u>+.<u>5</u>));
+</span><span class="ln"><i aria-hidden="true">49</i>    <b>if</b>((mask &amp; bit)==<u>0</u> &amp;&amp; (edge&lt;.<u>5</u> || (mask&amp;<u>1</u>)==<u>0</u> || mat&gt;<u>5</u>)) <b>continue</b>;
+</span><span class="ln"><i aria-hidden="true">50</i>    <b>vec3</b> e0 = <b>vec3</b>(T[<u>0</u>],T[<u>1</u>],T[<u>2</u>])-a.rgb, e1 = <b>vec3</b>(T[<u>3</u>],T[<u>4</u>],T[<u>5</u>])-b.rgb;
+</span><span class="ln"><i aria-hidden="true">51</i>    <b>float</b> e = dot(e0,e0)+dot(e1,e1);
+</span><span class="ln"><i aria-hidden="true">52</i>    e += h31(<b>vec3</b>(cell, <b>float</b>(k)+turn))*mix(uVary,uVary*.<u>07</u>,edge);
+</span><span class="ln"><i aria-hidden="true">53</i>    <b>if</b>(k==prev){ pe = e; pc = a.a; }
+</span><span class="ln"><i aria-hidden="true">54</i>    <b>if</b>(e&lt;best){ best = e; bi = k; bc = a.a; }
+</span><span class="ln"><i aria-hidden="true">55</i>  }
+</span><span class="ln"><i aria-hidden="true">56</i>  <b>if</b>(pe &lt; best + uHold){ bi = prev; bc = pc; }
+</span></code></pre>
+  </section>
+  
+
+  <section class="leaf ends">
+    <div class="ends-proof"><h2>You can check</h2>
+      <ul>
+        <li>The scenes on this site are the real wallpaper, running in your browser.</li>
+                <li>Ten scenes hold 266 traced shapes, 46 moving parts and 47 lamps. In The High Pass, each dragon wing and the horse's head move on their own.</li>
+                <li>Each download is about 5 MB, paintings included.</li>
+              </ul>
+    </div>
+        <div><h2>What AI did</h2><p>The ten paintings were made with AI assistance. What is sky, cloth or flame was traced by hand, and the movement, light, weather and letters are all code. I built it with Claude Code.</p></div>
+      </section>
+  </article>
+</div>
+<a class="next" href="/codesea/making/" style="--accent:#a9bcdc">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/loops/codesea-whale.jpg" srcset="/assets/small/loops-codesea-whale.webp 880w, /assets/loops/codesea-whale.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Code Sea</b><span>A living ocean behind your desktop icons, drawn entirely in text.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
+    <nav aria-label="Footer">
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+{{#p}}
+<article class="paper" id="made" aria-labelledby="{{storyId}}">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    {{#storyTitle}}
+    <h2 id="{{storyId}}">{{storyTitle}}</h2>
+    {{/storyTitle}}
+    {{#result}}
+    <p class="result">{{result}}</p>
+    {{/result}}
+    <dl class="facts">
+      {{#facts}}
+      <div><dt>{{k}}</dt><dd>{{v}}</dd></div>
+      {{/facts}}
+    </dl>
+    {{#problem}}
+    <section class="problem">
+      <h{{h}}>The problem</h{{h}}>
+      <div class="prose big">{{{problem}}}</div>
+    </section>
+    {{/problem}}
+  </header>
+
+  {{#hard}}
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    {{#hardTitle}}
+    <h{{h}} class="grand">{{hardTitle}}</h{{h}}>
+    {{/hardTitle}}
+    {{#figure}}
+    <figure class="fig" data-figure="{{id}}"><div class="fig-stage">{{{still}}}</div><figcaption>{{act}}</figcaption></figure>
+    {{/figure}}
+    <div class="twain">
+      {{#broke}}
+      <div class="prose"><h{{h2}}>What broke</h{{h2}}>{{{broke}}}</div>
+      {{/broke}}
+      {{#fix}}
+      <div class="prose"><h{{h2}}>What fixed it</h{{h2}}>{{{fix}}}</div>
+      {{/fix}}
+    </div>
+    {{#hardProof}}
+    <p class="check">{{hardProof}}</p>
+    {{/hardProof}}
+  </section>
+  {{/hard}}
+
+  {{#compare}}
+  <section class="leaf">
+    <figure class="compare">
+      <div class="compare-in">
+        <div class="compare-b">{{{b}}}<span>{{lb}}</span></div>
+        <div class="compare-a">{{{a}}}<span>{{la}}</span></div>
+      </div>
+      <figcaption>{{caption}}</figcaption>
+    </figure>
+  </section>
+  {{/compare}}
+
+  {{#stepCount}}
+  <section class="leaf how">
+    <h{{h}}>How it works</h{{h}}>
+    <ol class="route" style="--n:{{stepCount}}">
+      {{#steps}}
+      <li>{{{art}}}<b>{{label}}</b><span>{{text}}</span></li>
+      {{/steps}}
+    </ol>
+  </section>
+  {{/stepCount}}
+
+  {{#code}}
+  <section class="leaf listing">
+    <div class="listing-say">
+      <h{{h}}>{{title}}</h{{h}}>
+      {{#note}}
+      <p>{{note}}</p>
+      {{/note}}
+      {{#file}}
+      <p class="from">{{#src}}<a href="{{src}}">{{file}}</a>{{/src}}{{^src}}{{file}}{{/src}}</p>
+      {{/file}}
+    </div>
+    <pre tabindex="0" role="region" aria-label="Code: {{title}}"><code>{{{html}}}</code></pre>
+  </section>
+  {{/code}}
+
+  {{#aside}}
+  <div class="leaf twain notes-pair">
+    {{#also}}
+    <section class="prose slip"><h{{h}}>{{title}}</h{{h}}>{{{text}}}</section>
+    {{/also}}
+    {{#cut}}
+    <section class="prose slip"><h{{h}}>What I threw away</h{{h}}>{{{cut}}}</section>
+    {{/cut}}
+  </div>
+  {{/aside}}
+
+  {{#end}}
+  <section class="leaf ends">
+    {{#proofs}}
+    <div class="ends-proof"><h{{h}}>You can check</h{{h}}>
+      <ul>
+        {{#proof}}
+        <li>{{.}}</li>
+        {{/proof}}
+      </ul>
+    </div>
+    {{/proofs}}
+    {{#ai}}
+    <div><h{{h}}>What AI did</h{{h}}><p>{{ai}}</p></div>
+    {{/ai}}
+    {{#next}}
+    <div><h{{h}}>What is next</h{{h}}><p>{{next}}</p></div>
+    {{/next}}
+  </section>
+  {{/end}}
+</article>
+{{/p}}

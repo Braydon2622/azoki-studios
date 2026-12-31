@@ -115,6 +115,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
   .desk .say { bottom: 60px; padding: 18px; } .dk-l i:not(.sq) { display: none; } .ctl { gap: 10px 12px; margin-top: 12px; } .ctl .size, .ctl .check { display: none; } .ctl label { flex: 1 1 40%; } .ctl label:first-child { flex-basis: 100%; } .ctl select { width: 100%; font-size: 16px; } .say .go { margin: 4px 0 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .closer { height: 250vh; } }
+.mk { margin-top: clamp(44px, 5vw, 76px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; } .mk a { font: 400 clamp(26px, 2.8vw, 42px)/1.2 var(--fell); text-underline-offset: 7px; text-decoration-thickness: 2px; padding: 8px 0; } .mk span { max-width: 44ch; } .foot a { display: inline-block; padding: 12px 0; } .foot { align-items: center; }
 </style>
 </head>
 <body>
@@ -122,7 +123,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 <div class="stage" id="stage" aria-hidden="true"><canvas id="cv"></canvas></div>
 <header class="top">
   <a class="logo" href="../" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI</a>
-  <nav aria-label="Code Realm"><a href="#caravan-road">The paintings</a><a href="#desk">On your desktop</a><a href="../codesea/">Code Sea</a></nav>
+  <nav aria-label="Main"><a href="#caravan-road">The paintings</a><a href="#desk">On your desktop</a><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a></nav>
   <div data-get="Code-Realm" data-small><a class="go" href="#get">Download</a></div>
 </header>
 <nav class="rail" id="rail" aria-label="The ten paintings">
@@ -149,39 +150,39 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 </section>
 
   <article class="realm l" id="caravan-road" data-scene="caravan-road" data-hour="18.0" data-weather="clear" aria-labelledby="t-caravan-road">
-    <img class="shot" src="../assets/coderealm-caravan-road.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-caravan-road.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>II</b>6:00 pm</p><h2 id="t-caravan-road">The Caravan Road</h2><p>A desert rider crests the last dune above the city, an hour before the light goes.</p></div>
   </article>
   <article class="realm l" id="wanderer" data-scene="wanderer" data-hour="18.9" data-weather="clear" aria-labelledby="t-wanderer">
-    <img class="shot" src="../assets/coderealm-wanderer.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-wanderer.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>III</b>6:54 pm</p><h2 id="t-wanderer">The Wanderer</h2><p>A samurai stops in golden rice under a red maple. Every stalk leans with the wind.</p></div>
   </article>
   <article class="realm l" id="lantern-road" data-scene="lantern-road" data-hour="19.7" data-weather="rain" aria-labelledby="t-lantern-road">
-    <img class="shot" src="../assets/coderealm-lantern-road.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-lantern-road.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>IV</b>7:42 pm</p><h2 id="t-lantern-road">The Lantern Road</h2><p>A hooded traveller, a wet street, and lamps that flicker one by one.</p></div>
   </article>
   <article class="realm l" id="last-watch" data-scene="last-watch" data-hour="20.9" data-weather="cloudy" aria-labelledby="t-last-watch">
-    <img class="shot" src="../assets/coderealm-last-watch.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-last-watch.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>V</b>8:54 pm</p><h2 id="t-last-watch">The Last Watch</h2><p>An archer alone on the battlements. The fires below are not friendly.</p></div>
   </article>
   <article class="realm l" id="high-pass" data-scene="high-pass" data-hour="23.6" data-weather="storm" aria-labelledby="t-high-pass">
-    <img class="shot" src="../assets/coderealm-high-pass.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-high-pass.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>VI</b>11:36 pm</p><h2 id="t-high-pass">The High Pass</h2><p>A mounted knight in a blizzard, facing a dragon. The lightning is not on a loop.</p></div>
   </article>
   <article class="realm r hi" id="white-stag" data-scene="white-stag" data-hour="1.5" data-weather="clear" aria-labelledby="t-white-stag">
-    <img class="shot" src="../assets/coderealm-white-stag.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-white-stag.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>VII</b>1:30 am</p><h2 id="t-white-stag">The White Stag</h2><p>It steps out by the falls, and the whole forest is lit by it.</p></div>
   </article>
   <article class="realm r" id="broadside" data-scene="broadside" data-hour="4" data-weather="storm" aria-labelledby="t-broadside">
-    <img class="shot" src="../assets/coderealm-broadside.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-broadside.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>VIII</b>4:00 am</p><h2 id="t-broadside">The Broadside</h2><p>A captain gives the word, and the sea turns to fire.</p></div>
   </article>
   <article class="realm l" id="last-stand" data-scene="last-stand" data-hour="6.9" data-weather="cloudy" aria-labelledby="t-last-stand">
-    <img class="shot" src="../assets/coderealm-last-stand.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-last-stand.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>IX</b>6:54 am</p><h2 id="t-last-stand">The Last Stand</h2><p>First light. The field is lost and won, and one banner is still standing.</p></div>
   </article>
   <article class="realm l" id="landfall" data-scene="landfall" data-hour="10" data-weather="clear" aria-labelledby="t-landfall">
-    <img class="shot" src="../assets/coderealm-landfall.jpg" alt="" loading="lazy">
+    <img class="shot" src="../assets/coderealm-landfall.jpg" alt="" width="1600" height="900" loading="lazy">
     <div class="cap"><p class="when"><b>X</b>10:00 am</p><h2 id="t-landfall">The Landfall</h2><p>Morning. A Viking chieftain watches the longships come up the fjord.</p></div>
   </article>
 
@@ -218,6 +219,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
     <div><dt>Keep a moment</dt><dd>Save what you see as a full size picture or a short video.</dd></div>
   </dl>
   <p class="made">The ten paintings were made with AI assistance for this project. What is sky, cloth, water or flame in each one was traced by hand, and the movement, light, weather and letters are all code.</p>
+  <p class="mk"><a href="making/">How I made Code Realm</a><span>Why letters are picked by shape and not by brightness, with the part that went wrong and the code.</span></p>
 </section>
 
 <section class="claim" id="get" data-scene="vigil" data-hour="18.7" data-weather="clear">
@@ -233,7 +235,7 @@ body.full .desk { position: fixed; inset: 0; height: auto; min-height: 0; margin
 </section>
 </main>
 
-<footer class="foot"><p>&copy; 2026 Azoki Studios. Made by Braydon.</p><nav aria-label="Footer"><a href="../#work">All work</a><a href="../codesea/">Code Sea</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
+<footer class="foot"><p>Made by me, Braydon Hart, with Claude Code. Azoki Studios, Metro Detroit.</p><nav aria-label="Footer"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a><a href="https://azokimarket.com/">Shop</a><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></nav></footer>
 
 <script type="module">
 import { open, follow, downloads, Desk, fullscreen, reduce, TOUCH } from '../live/stage.js?v=235';

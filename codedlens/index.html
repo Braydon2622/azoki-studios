@@ -1,66 +1,185 @@
 <!doctype html>
-<!-- Made by tools/build.js from work.html and js/works.js. Edit those, then run: node tools/build.js -->
-<html lang="en" data-work="codedlens">
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#dcd46f;--glow:#dcd46f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../">
-<title>Coded Lens | Azoki Studios</title>
-<meta name="description" content="Turn any video into ASCII art. Drop in any clip or photo. Every frame gets rebuilt from glowing colored letters, then you can download it as a video for TikTok, Reels or Shorts. It all runs in your...">
+<title>Coded Lens: Drop in a video or a photo and get it back as moving ASCII art | Azoki Studios</title>
+<meta name="description" content="Drop in a video or a photo and get it back as moving ASCII art. Give it a clip or a photo and every frame is rebuilt from coloured letters. Then download it as a video for TikTok, Reels or Shorts...">
 <link rel="canonical" href="https://azokistudios.com/codedlens/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/codedlens/">
-<meta property="og:title" content="Coded Lens: Turn any video into ASCII art.">
-<meta property="og:description" content="Drop in any clip or photo. Every frame gets rebuilt from glowing colored letters, then you can download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clips never...">
+<meta property="og:title" content="Coded Lens: Drop in a video or a photo and get it back as moving ASCII art.">
+<meta property="og:description" content="Drop in a video or a photo and get it back as moving ASCII art. Give it a clip or a photo and every frame is rebuilt from coloured letters. Then download it as a video for TikTok, Reels or Shorts...">
 <meta property="og:image" content="https://azokistudios.com/assets/share-codedlens.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Coded Lens","description":"Drop in any clip or photo. Every frame gets rebuilt from glowing colored letters, then you can download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clips never leave your device.","url":"https://azokistudios.com/codedlens/","image":"https://azokistudios.com/assets/share-codedlens.jpg","applicationCategory":"MultimediaApplication","operatingSystem":"Any browser, best in Chrome or Edge","author":{"@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/desk.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://azokistudios.com/codedlens/#app","name":"Coded Lens","description":"Drop in a video or a photo and get it back as moving ASCII art.","url":"https://azokistudios.com/codedlens/","image":"https://azokistudios.com/assets/share-codedlens.jpg","applicationCategory":"MultimediaApplication","author":{"@id":"https://azokistudios.com/#braydon"},"publisher":{"@id":"https://azokistudios.com/#studio"},"operatingSystem":"Any modern browser, best in Chrome or Edge","datePublished":"2026-11-20","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Azoki Studios","item":"https://azokistudios.com/"},{"@type":"ListItem","position":2,"name":"Coded Lens","item":"https://azokistudios.com/codedlens/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
 </head>
-<body>
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="index.html#work">Work</a>
-    <a href="index.html#scenes">Scenes</a>
-    <a href="index.html#bench">Workbench</a>
-    <a href="index.html#about">About</a>
+<body class="project">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
 </header>
+<main id="main">
+<section class="desk-page" data-desk="{&quot;mode&quot;:&quot;page&quot;,&quot;screen&quot;:{&quot;image&quot;:&quot;/assets/codedlens-starry.jpg&quot;},&quot;slim&quot;:{&quot;still&quot;:&quot;/assets/small/codedlens-starry.webp&quot;},&quot;glow&quot;:&quot;#dcd46f&quot;}" aria-labelledby="title">
+  <div class="desk-slot"><img src="/assets/codedlens-starry.jpg" srcset="/assets/small/codedlens-starry.webp 880w, /assets/codedlens-starry.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 60vw, 100vw" alt="The Starry Night redrawn in thousands of coloured letters with Coded Lens" width="1000" height="750" fetchpriority="high"></div>
+  <div class="desk-words">
+    <h1 id="title">Coded Lens</h1>
+    <p class="line">Drop in a video or a photo and get it back as moving ASCII art.</p>
+    <p class="cta">
+        <a class="btn " href="https://codedlens.com">Open Coded Lens</a>
+    </p>
+            <p class="stamp">Web tool. Live at codedlens.com.</p>
+  </div>
+</section>
 
-<main id="workRoot"><section class="wk-wrap" style="padding:160px var(--pad) 80px"><h1>Coded Lens</h1><p>Turn any video into ASCII art.</p><p>Drop in any clip or photo. Every frame gets rebuilt from glowing colored letters, then you can download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clips never leave your device.</p></section></main>
+<div class="table">
+<section class="about" aria-label="About Coded Lens">
+  <div class="lead">
+    <p>Give it a clip or a photo and every frame is rebuilt from coloured letters. Then download it as a video for TikTok, Reels or Shorts. It all runs in your browser, so your clip never leaves your device.</p>
+      </div>
+    <dl class="stats">
+    <div><dt>10</dt><dd>looks, from Code Sea to Matrix Rain</dd></div>
+        <div><dt>3</dt><dd>of them free: Code Sea, Sea Night and Blocks</dd></div>
+        <div><dt>0</dt><dd>uploads: everything is drawn on your own device</dd></div>
+        <div><dt>9</dt><dd>posters for sale that were made with it</dd></div>
+      </dl>
+  </section>
 
-<footer class="foot">
-  <div class="foot-row" style="margin-top:0">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+<section class="run" id="run" aria-label="Try Coded Lens here">
+  <div class="frame" data-embed="https://codedlens.com/" data-title="Coded Lens, running in the page" data-w="1180" data-h="664" style="aspect-ratio:1180/664">
+    <img src="/assets/codedlens-starry.jpg" srcset="/assets/small/codedlens-starry.webp 880w, /assets/codedlens-starry.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 1300px) 1200px, 100vw" alt="" width="1000" height="750" loading="lazy" decoding="async">
+    <a class="btn" href="https://codedlens.com/">Run it here</a>
+  </div>
+</section>
+
+
+<section class="group">
+  <h2>How it works</h2>
+  <dl>
+    <div><dt>Drop</dt><dd>Pick a video or a photo, or drag one onto the page.</dd></div>
+        <div><dt>Tune</dt><dd>How many letters cross the frame, which characters stand for light and dark, the colours, edges, glow and sparkle.</dd></div>
+        <div><dt>Record</dt><dd>It plays the clip once in real time and hands you a video to download.</dd></div>
+      </dl>
+</section>
+<section class="group">
+  <h2>On paper</h2>
+  <dl>
+    <div><dt>The posters</dt><dd>Nine prints made with Coded Lens, from Starry Night to The Great Wave in blueprint, are for sale at Azoki Market.</dd></div>
+      </dl>
+</section>
+
+<article class="paper" id="made" aria-labelledby="story">
+  <div class="lamp" aria-hidden="true"></div>
+  <header class="page-top">
+    <h2 id="story">You can make video without a server if you let it play once</h2>
+        <p class="result">A free tool that is live on the web, and the press behind nine posters that are for sale.</p>
+        <dl class="facts">
+      <div><dt>Role</dt><dd>Made by me at Azoki Studios</dd></div>
+            <div><dt>Status</dt><dd>Live at codedlens.com</dd></div>
+            <div><dt>Runs on</dt><dd>Any modern browser, best in Chrome or Edge</dd></div>
+            <div><dt>First out</dt><dd>November 2026</dd></div>
+            <div><dt>Price</dt><dd>Free, with a Pro version</dd></div>
+          </dl>
+    <section class="problem">
+      <h3>The problem</h3>
+      <div class="prose big"><p>ASCII art looks great and is a chore to make, especially if it has to move. I wanted something you can use without reading anything: drop a clip in, choose the letters, get something you can post.</p></div>
+    </section>
+      </header>
+
+  <section class="leaf hard">
+    <p class="over">The hard part</p>
+    <h3 class="grand">Hand people a video without ever touching their file</h3>
+        <div class="twain">
+      <div class="prose"><h4>What broke</h4><p>The usual way is upload, wait in line, download. That means a server, a bill that grows with every visitor, and a pile of other people's videos I would rather not have.</p></div>
+            <div class="prose"><h4>What fixed it</h4><p>So there is no upload. Your own browser draws every frame. When you press record, it plays the clip once in real time and saves what it draws. A ten second clip takes ten seconds. It is not the fastest way to make a video, but it is private.</p></div>
+          </div>
+    <p class="check">The posters are the hard test. Print one at 32 by 24 inches and there is nowhere for a lazy letter to hide.</p>
+      </section>
+  
+
+  <section class="leaf how">
+    <h3>How it works</h3>
+    <ol class="route" style="--n:5">
+      <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M18 34h60q4 0 4 4v42q0 4 -4 4h-60q-4 0 -4 -4v-42q0 -4 4 -4z"/><path class="t" d="M20 76l16-20 12 12 10-10 18 18z"/><path class="t" d="M59 48a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path class="k" d="M59 48a5 5 0 1 0 10 0a5 5 0 1 0 -10 0"/><path class="k" d="M48 8v30M38 28l10 10 10-10"/></svg><b>Drop</b><span>A clip or a photo, opened by your browser.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M12 26h72M12 48h72M12 70h72"/><path class="t" d="M26 26a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M56 48a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M18 70a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/><path class="k" d="M26 26a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M56 48a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M18 70a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></svg><b>Choose</b><span>Letters across, which characters, colours, edges and glow.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M48 46l36 16-36 16-36-16z"/><path class="k" d="M48 46l36 16-36 16-36-16zM12 48l36 16 36-16M12 48l10-4.500M84 48l-10-4.5"/><path class="k" d="M48 18l36 16-36 16-36-16z"/></svg><b>Draw</b><span>Every frame is rebuilt in coloured characters.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="k" d="M16 20h64q6 0 6 6v42q0 6 -6 6h-64q-6 0 -6 -6v-42q0 -6 6 -6z"/><path class="t" d="M33 47a15 15 0 1 0 30 0a15 15 0 1 0 -30 0"/><path class="k" d="M33 47a15 15 0 1 0 30 0a15 15 0 1 0 -30 0"/><path class="s" d="M42 47a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path class="k" d="M18 28h6M18 36h6M18 58h6M18 66h6M72 28h6M72 36h6M72 58h6M72 66h6"/></svg><b>Record</b><span>The clip plays once, in real time.</span></li>
+            <li><svg class="draw" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><path class="t" d="M12 58h20l6 10h20l6-10h20v26H12z"/><path class="k" d="M12 58h20l6 10h20l6-10h20v26H12zM48 10v36M34 34l14 14 14-14"/></svg><b>Keep</b><span>A video to post, or a picture big enough to print.</span></li>
+          </ol>
+  </section>
+  
+
+
+  <section class="leaf ends">
+    <div class="ends-proof"><h3>You can check</h3>
+      <ul>
+        <li>All nine posters at Azoki Market were made with it, using five of its ten looks.</li>
+                <li>It is live now. Try it with your own clip.</li>
+              </ul>
+    </div>
+      </section>
+  </article>
+
+<section class="prints" aria-label="Stills">
+  <figure class=""><img src="/assets/codedlens-starry-zoom.jpg" alt="A close up of the sky: blue and yellow letters, stars and plus signs" width="900" height="900" loading="lazy" decoding="async"><figcaption>Starry Night, close enough to read</figcaption></figure>
+    <figure class=""><img src="/assets/codedlens-wave.jpg" srcset="/assets/small/codedlens-wave.webp 880w, /assets/codedlens-wave.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="The Great Wave drawn in white characters on blueprint blue" width="1000" height="750" loading="lazy" decoding="async"><figcaption>The Great Wave, in the Blueprint look</figcaption></figure>
+    <figure class="tall"><img src="/assets/codedlens-scream.jpg" srcset="/assets/small/codedlens-scream.webp 880w, /assets/codedlens-scream.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="The Scream drawn in characters in heat camera colours" width="1000" height="1333" loading="lazy" decoding="async"><figcaption>The Scream, in the Thermal look</figcaption></figure>
+    <figure class="tall"><img src="/assets/codedlens-jelly.jpg" srcset="/assets/small/codedlens-jelly.webp 880w, /assets/codedlens-jelly.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 900px) 60vw, 100vw" alt="Jellyfish rising through dark water, drawn in characters" width="1000" height="1333" loading="lazy" decoding="async"><figcaption>Jellyfish, in the Sea Night look</figcaption></figure>
+  </section>
+
+<section class="get" id="get">
+  <h2>Get Coded Lens</h2>
+  <div class="get-do">
+    <p class="cta">
+      <a class="btn " href="https://codedlens.com">Open Coded Lens</a>
+          </p>
+    <p class="get-facts">Free, with a Pro version. Any modern browser, best in Chrome or Edge.</p>
+  </div>
+  <ul>
+    <li>Free looks carry a small codedlens.com mark on what you export. Pro unlocks every look, clean exports and 4K.</li>
+      </ul>
+</section>
+</div>
+<a class="next" href="/coderealm/making/" style="--accent:#c9ab5c">
+  <span class="next-pic" aria-hidden="true"><img src="/assets/loops/coderealm-high-pass.jpg" srcset="/assets/small/loops-coderealm-high-pass.webp 880w, /assets/loops/coderealm-high-pass.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+  <span class="next-say"><small>Next</small><b>Code Realm</b><span>Ten paintings that move behind your desktop icons, drawn live in coloured letters.</span></span>
+</a>
+
+</main>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
+  <div class="foot-row">
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="index.html#work">All work</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
-<script src="js/works.js"></script>
-<script src="js/studios.js"></script>
 </body>
 </html>

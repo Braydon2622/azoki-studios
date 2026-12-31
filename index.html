@@ -1,414 +1,330 @@
 <!doctype html>
-<html lang="en">
+<!-- Made by tools/build.js from js/works.js and templates/. Edit those, then run: node tools/build.js -->
+<html lang="en" style="--accent:#a9b6ea;--glow:#a9b6ea">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azoki Studios | Live wallpapers and small games</title>
-<meta name="description" content="Azoki Studios makes live wallpapers, small games and other digital things. Home of Code Sea, Code Realm, Desktop Reef, Hearthside, Coded Lens, Gremlets, Winterville and Hyaline.">
+<title>Braydon Hart, creative technologist. Azoki Studios</title>
+<meta name="description" content="I'm Braydon Hart, a creative technologist in Metro Detroit. I make live wallpapers, small games and other things for the screen you look at all day. The wallpapers run live on this page.">
 <link rel="canonical" href="https://azokistudios.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Azoki Studios">
 <meta property="og:url" content="https://azokistudios.com/">
-<meta property="og:title" content="Azoki Studios: worlds that live behind your icons">
-<meta property="og:description" content="Live wallpapers, small games and other digital things, made by one person for the screen you look at all day.">
+<meta property="og:title" content="Braydon Hart, creative technologist: worlds that live behind your icons">
+<meta property="og:description" content="I'm Braydon Hart, a creative technologist in Metro Detroit. I make live wallpapers, small games and other things for the screen you look at all day. The wallpapers run live on this page.">
 <meta property="og:image" content="https://azokistudios.com/assets/share-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="apple-touch-icon" href="assets/touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","sameAs":["https://github.com/Braydon2622","https://braydon262.itch.io","https://azokimarket.com/"]}</script>
-<meta name="theme-color" content="#04070d">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caprasimo&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studios.css">
-<link rel="stylesheet" href="live/stage.css?v=235">
-<link rel="stylesheet" href="live/gallery.css?v=1">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/touch-icon.png">
+<link rel="preload" href="/fonts/rec-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/rec-t.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://azokistudios.com/#site","name":"Azoki Studios","url":"https://azokistudios.com/","description":"One person making live wallpapers, small games and other things for the screen you look at all day.","publisher":{"@id":"https://azokistudios.com/#studio"}},{"@type":"Person","@id":"https://azokistudios.com/#braydon","name":"Braydon Hart","jobTitle":"Creative technologist","url":"https://azokistudios.com/hire/","image":"https://azokistudios.com/assets/braydon.jpg","email":"mailto:hello@azokistudios.com","address":{"@type":"PostalAddress","addressLocality":"Metro Detroit","addressRegion":"MI","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/braydon-hart-392336209/","https://github.com/Braydon2622","https://braydonhartai.com","https://braydon262.itch.io"]},{"@type":"Organization","@id":"https://azokistudios.com/#studio","name":"Azoki Studios","url":"https://azokistudios.com/","logo":"https://azokistudios.com/assets/touch-icon.png","founder":{"@id":"https://azokistudios.com/#braydon"}},{"@type":"ItemList","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"name":"Code Realm","url":"https://azokistudios.com/coderealm/"},{"@type":"ListItem","position":2,"name":"Code Sea","url":"https://azokistudios.com/codesea/"},{"@type":"ListItem","position":3,"name":"Desktop Reef","url":"https://azokistudios.com/desktop-reef/"},{"@type":"ListItem","position":4,"name":"Gremlets","url":"https://azokistudios.com/gremlets/"},{"@type":"ListItem","position":5,"name":"Hearthside","url":"https://azokistudios.com/hearthside/"},{"@type":"ListItem","position":6,"name":"Winterville","url":"https://azokistudios.com/winterville/"},{"@type":"ListItem","position":7,"name":"Hyaline","url":"https://azokistudios.com/hyaline/"},{"@type":"ListItem","position":8,"name":"Coded Lens","url":"https://azokistudios.com/codedlens/"}]}]}</script>
+<script type="module" src="/js/site.js"></script>
 </head>
-<body>
-<a class="skip" href="#work">Skip to the work</a>
-
-<header class="nav" id="nav">
-  <a class="logo" href="index.html" aria-label="Azoki Studios, home">AZ<span class="o" aria-hidden="true"></span>KI<em>studios</em></a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#scenes">Scenes</a>
-    <a href="#bench">Workbench</a>
-    <a href="#about">About</a>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="Azoki Studios, home">AZ<i aria-hidden="true"></i>KI <span>studios</span></a>
+  <nav aria-label="Main">
+    <a class="nav-live" href="/#live">Live wallpapers</a>
+    <a href="/#work">Work</a>
+    <a href="/hire/">Hire me</a>
+    <a class="nav-shop" href="https://azokimarket.com">Shop</a>
   </nav>
-  <div class="switch" role="group" aria-label="Azoki sites">
-    <span class="on" aria-current="page">Studios</span>
-    <a data-sibling="market" href="https://azokimarket.com">Market</a>
-  </div>
 </header>
+<main id="main">
+<link rel="stylesheet" href="/css/desk.css">
+<script>(function (d) { d.classList.add('js'); if (window.WebGL2RenderingContext && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('lean'); })(document.documentElement)</script>
+<section class="desk" id="top" aria-label="My desk at night">
+  <div class="desk-pin">
+    <picture class="desk-plate" aria-hidden="true">
+      <source media="(max-aspect-ratio: 11/10)" srcset="/assets/desk/plate-tall.jpg" width="900" height="1200">
+      <img src="/assets/desk/plate-wide.jpg" alt="" width="1600" height="900" fetchpriority="high">
+    </picture>
+    <div class="desk-mon"><img alt="" width="1600" height="900" decoding="async"></div>
+    <canvas class="desk-room" aria-hidden="true"></canvas>
 
-<main>
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <canvas id="sea" aria-hidden="true"></canvas>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <p class="eyebrow">Azoki Studios <span>/</span> live wallpapers <span>/</span> small games <span>/</span> digital things</p>
-    <h1>Worlds that live<br>behind your <span class="glow">icons.</span></h1>
-    <p class="hero-sub">An ocean made of text. Paintings made of code. A village that moves out of your way. Pixel creatures that climb your windows, and snow that piles up on them. Made by one person, for the screen you look at all day.</p>
-    <div class="hero-cta">
-      <a class="btn solid" href="#work">See the work</a>
-      <a class="btn ghost" href="#duo">Try three of them live</a>
+    <div class="say">
+      <h1>Braydon Hart</h1>
+      <p class="line">Worlds that live behind your icons.</p>
+      <p class="who">I'm a creative technologist in Metro Detroit, open to creative technologist work. <span>I made the wallpaper on that monitor<i class="now">, and it is running right now</i>.</span></p>
+      <p class="cta"><a class="btn" href="#live">Lean in</a><a class="btn quiet" href="/hire/">Hire me</a></p>
+    </div>
+
+    <div class="objs">
+      <a class="obj obj-screen" data-obj="screen" href="#live"><span>From the chair it is a painting. Lean in, it is all letters.</span></a>
+      <button type="button" class="obj" data-obj="lamp" aria-pressed="true"><i></i><span>Lamp</span></button>
+      <a class="obj" data-obj="fig" href="https://azokimarket.com/product.html?id=tangerine-figure"><i></i><span>The figure I made, $9.99</span></a>
+      <a class="obj" data-obj="poster" href="https://azokimarket.com/product.html?id=scream-print"><i></i><span>This poster, from $34</span></a>
+      <a class="obj" data-obj="paper" href="/hire/"><i></i><span>Hire me</span></a>
+      <button type="button" class="obj" data-obj="keys"><i></i><span>Type something</span></button>
+      <button type="button" class="obj" data-obj="bowl"><b class="fish" aria-hidden="true">&gt;&lt;&gt;</b><b class="fish two" aria-hidden="true">&gt;&lt;&gt;</b><i></i><span>Feed the fish</span></button>
     </div>
   </div>
-  <p class="hero-hint" aria-hidden="true"><span class="k">&gt;&lt;&gt;</span> rest your cursor on the water and the fish get fed. move it and they bolt.</p>
 </section>
+<section class="gal" id="live" data-kind="realm" aria-label="Three live wallpapers">
+  <h2 class="gal-h">Three live wallpapers, free for Mac and Windows</h2>
+  <div class="gal-slot"></div>
+  <div class="gal-band">
+    <div class="gal-names" role="group" aria-label="Which wallpaper">
+      <button type="button" data-kind="realm" aria-pressed="true">Code Realm</button>
+      <button type="button" data-kind="sea" aria-pressed="false">Code Sea</button>
+      <button type="button" data-kind="reef" aria-pressed="false">Desktop Reef</button>
+    </div>
+    <div class="gal-cap" aria-live="polite"><h3>The High Pass</h3><p>A dragon wakes above the snow. One rider keeps going.</p></div>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>LIVE WALLPAPERS</span><i>&gt;&lt;&gt;</i><span>SMALL GAMES</span><i>~~~</i><span>CODE SEA</span><i>&lt;&gt;&lt;</i><span>CODE REALM</span><i>~~~</i><span>HEARTHSIDE</span><i>~~~</i><span>DESKTOP REEF</span><i>&gt;&lt;&gt;</i><span>CODED LENS</span><i>~~~</i><span>GREMLETS</span><i>&lt;&gt;&lt;</i><span>WINTERVILLE</span><i>~~~</i><span>HYALINE</span><i>&gt;&lt;&gt;</i><span>DIGITAL THINGS</span><i>~~~</i>
-    <span>LIVE WALLPAPERS</span><i>&gt;&lt;&gt;</i><span>SMALL GAMES</span><i>~~~</i><span>CODE SEA</span><i>&lt;&gt;&lt;</i><span>CODE REALM</span><i>~~~</i><span>HEARTHSIDE</span><i>~~~</i><span>DESKTOP REEF</span><i>&gt;&lt;&gt;</i><span>CODED LENS</span><i>~~~</i><span>GREMLETS</span><i>&lt;&gt;&lt;</i><span>WINTERVILLE</span><i>~~~</i><span>HYALINE</span><i>&gt;&lt;&gt;</i><span>DIGITAL THINGS</span><i>~~~</i>
+    <div class="gal-world" data-for="realm">
+      <h3 class="gal-static"><a href="/coderealm/">Code Realm</a></h3>
+      <p class="gal-static">Ten paintings that move behind your desktop icons, drawn live in coloured letters.</p>
+      <div class="dl" data-app="Code Realm" data-page="/coderealm/"><a class="btn" href="/download/Code-Realm-Mac.zip" download data-os="Mac">Download for Mac</a><a class="btn" href="/download/Code-Realm-Windows.zip" download data-os="Windows">Download for Windows</a></div>
+      <ul class="strip" aria-label="Paintings">
+        <li><a class="pic" href="/coderealm/#high-pass" data-scene="high-pass"><img src="/assets/thumbs/coderealm-high-pass.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The High Pass</span></a></li>
+                <li><a class="pic" href="/coderealm/#white-stag" data-scene="white-stag"><img src="/assets/thumbs/coderealm-white-stag.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The White Stag</span></a></li>
+                <li><a class="pic" href="/coderealm/#broadside" data-scene="broadside"><img src="/assets/thumbs/coderealm-broadside.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Broadside</span></a></li>
+                <li><a class="pic" href="/coderealm/#vigil" data-scene="vigil"><img src="/assets/thumbs/coderealm-vigil.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Vigil</span></a></li>
+                <li><a class="pic" href="/coderealm/#wanderer" data-scene="wanderer"><img src="/assets/thumbs/coderealm-wanderer.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Wanderer</span></a></li>
+                <li><a class="pic" href="/coderealm/#caravan-road" data-scene="caravan-road"><img src="/assets/thumbs/coderealm-caravan-road.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Caravan Road</span></a></li>
+                <li><a class="pic" href="/coderealm/#lantern-road" data-scene="lantern-road"><img src="/assets/thumbs/coderealm-lantern-road.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Lantern Road</span></a></li>
+                <li><a class="pic" href="/coderealm/#last-watch" data-scene="last-watch"><img src="/assets/thumbs/coderealm-last-watch.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Last Watch</span></a></li>
+                <li><a class="pic" href="/coderealm/#landfall" data-scene="landfall"><img src="/assets/thumbs/coderealm-landfall.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Landfall</span></a></li>
+                <li><a class="pic" href="/coderealm/#last-stand" data-scene="last-stand"><img src="/assets/thumbs/coderealm-last-stand.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The Last Stand</span></a></li>
+              </ul>
+    </div>
+    <div class="gal-world" data-for="sea">
+      <h3 class="gal-static"><a href="/codesea/">Code Sea</a></h3>
+      <p class="gal-static">A living ocean behind your desktop icons, drawn entirely in text.</p>
+      <div class="dl" data-app="Code Sea" data-page="/codesea/"><a class="btn" href="/download/Code-Sea-Mac.zip" download data-os="Mac">Download for Mac</a><a class="btn" href="/download/Code-Sea-Windows.zip" download data-os="Windows">Download for Windows</a></div>
+      <ul class="strip" aria-label="Waves">
+        <li><a class="pic" href="/codesea/#school" data-scene="school"><img src="/assets/thumbs/sea-school.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The school</span></a></li>
+                <li><a class="pic" href="/codesea/#whale" data-scene="whale"><img src="/assets/thumbs/sea-whale.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The whale</span></a></li>
+                <li><a class="pic" href="/codesea/#bloom" data-scene="bloom"><img src="/assets/thumbs/sea-bloom.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>Jelly bloom</span></a></li>
+                <li><a class="pic" href="/codesea/#deep" data-scene="deep"><img src="/assets/thumbs/sea-deep.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>The deep</span></a></li>
+                <li><a class="pic" href="/codesea/#open" data-scene="open"><img src="/assets/thumbs/sea-open.jpg" alt="" width="400" height="225" loading="lazy" decoding="async"><span>Open water</span></a></li>
+              </ul>
+    </div>
+    <div class="gal-world" data-for="reef">
+      <h3 class="gal-static"><a href="/desktop-reef/">Desktop Reef</a></h3>
+      <p class="gal-static">A tropical lagoon that grows around your desktop icons.</p>
+      <div class="dl" data-app="Desktop Reef" data-page="/desktop-reef/"><a class="btn" href="/download/Desktop-Reef-Mac.zip" download data-os="Mac">Download for Mac</a><a class="btn" href="/download/Desktop-Reef-Windows.zip" download data-os="Windows">Download for Windows</a></div>
+      <ul class="strip" aria-label="Hours of the lagoon">
+        <li><a class="pic" href="/desktop-reef/#day" data-scene="day"><img src="/assets/desk/reef-day.webp" alt="" width="400" height="250" loading="lazy" decoding="async"><span>Midday</span></a></li>
+                <li><a class="pic" href="/desktop-reef/#gold" data-scene="gold"><img src="/assets/desk/reef-gold.webp" alt="" width="400" height="250" loading="lazy" decoding="async"><span>Golden hour</span></a></li>
+                <li><a class="pic" href="/desktop-reef/#night" data-scene="night"><img src="/assets/desk/reef-night.webp" alt="" width="400" height="250" loading="lazy" decoding="async"><span>Night</span></a></li>
+                <li><a class="pic" href="/desktop-reef/#storm" data-scene="storm"><img src="/assets/desk/reef-storm.webp" alt="" width="400" height="250" loading="lazy" decoding="async"><span>Storm</span></a></li>
+              </ul>
+    </div>
+
+    <div class="gal-play">
+      <label class="hour"><span>Time of day</span><input type="range" min="0" max="24" step="0.1" value="23.6"><output>23:36</output></label>
+      <div class="acts" data-for="realm" role="group" aria-label="Weather"><button type="button" data-sky="clear" aria-pressed="true">Clear</button><button type="button" data-sky="rain" aria-pressed="false">Rain</button><button type="button" data-sky="storm" aria-pressed="false">Storm</button></div>
+      <div class="acts" data-for="sea" role="group" aria-label="Call an animal" hidden><button type="button" data-call="feed">Feed the fish</button><button type="button" data-call="shark">Shark</button><button type="button" data-call="dolphins">Dolphins</button></div>
+      <div class="acts" data-for="reef" role="group" aria-label="In the lagoon" hidden><button type="button" data-call="feed">Feed the fish</button><button type="button" data-call="cargo">A boat</button><button type="button" data-call="dolphin">A dolphin</button></div>
+      <div class="acts gal-tools"><button type="button" data-do="sky" aria-expanded="false" hidden>Write in the sky</button><button type="button" data-do="lens" aria-pressed="false">Lens</button><button type="button" data-do="icons" aria-pressed="false">Desktop icons</button><button type="button" data-do="full">Fill my screen</button><button type="button" data-do="prompt" class="gal-fish" aria-label="Type a command" aria-expanded="false">&gt;&lt;&gt;</button></div>
+      <form class="gal-sky" hidden><label for="skyWord">Your word</label><input id="skyWord" type="text" maxlength="12" autocomplete="off" spellcheck="false" enterkeyhint="done"><button type="button" data-do="save">Save picture</button><button type="button" data-do="unsky">Done</button></form>
+    </div>
   </div>
+  <button type="button" class="btn gal-back" hidden>Back to the page</button>
+</section>
+<script type="application/json" id="desk-data">{"realm":{"engine":"realm","first":"high-pass","scenes":[{"id":"high-pass","title":"The High Pass","line":"A dragon wakes above the snow. One rider keeps going.","still":"assets/coderealm-high-pass.jpg","thumb":"assets/thumbs/coderealm-high-pass.jpg","hour":23.6,"weather":"clear"},{"id":"white-stag","title":"The White Stag","line":"Something bright steps out of the dark forest.","still":"assets/coderealm-white-stag.jpg","thumb":"assets/thumbs/coderealm-white-stag.jpg","hour":1.5,"weather":"clear"},{"id":"broadside","title":"The Broadside","line":"Cannon smoke, torn sails and a captain who is winning.","still":"assets/coderealm-broadside.jpg","thumb":"assets/thumbs/coderealm-broadside.jpg","hour":17,"weather":"clear"},{"id":"vigil","title":"The Vigil","line":"A knight kneels in a field of flowers and waits.","still":"assets/coderealm-vigil.jpg","thumb":"assets/thumbs/coderealm-vigil.jpg","hour":16.9,"weather":"clear"},{"id":"wanderer","title":"The Wanderer","line":"Wind in the long grass, a red tree, the road ahead.","still":"assets/coderealm-wanderer.jpg","thumb":"assets/thumbs/coderealm-wanderer.jpg","hour":18.9,"weather":"clear"},{"id":"caravan-road","title":"The Caravan Road","line":"The sun goes down behind the river city.","still":"assets/coderealm-caravan-road.jpg","thumb":"assets/thumbs/coderealm-caravan-road.jpg","hour":18,"weather":"clear"},{"id":"lantern-road","title":"The Lantern Road","line":"Rain on the cobbles and a light in every window.","still":"assets/coderealm-lantern-road.jpg","thumb":"assets/thumbs/coderealm-lantern-road.jpg","hour":19.7,"weather":"rain"},{"id":"last-watch","title":"The Last Watch","line":"An archer, a fire and a whole valley to guard.","still":"assets/coderealm-last-watch.jpg","thumb":"assets/thumbs/coderealm-last-watch.jpg","hour":20.9,"weather":"cloudy"},{"id":"landfall","title":"The Landfall","line":"Red sails come up the fjord.","still":"assets/coderealm-landfall.jpg","thumb":"assets/thumbs/coderealm-landfall.jpg","hour":10,"weather":"clear"},{"id":"last-stand","title":"The Last Stand","line":"Morning after the battle. One flag is still up.","still":"assets/coderealm-last-stand.jpg","thumb":"assets/thumbs/coderealm-last-stand.jpg","hour":6.9,"weather":"cloudy"}]},"sea":{"engine":"sea","first":"school","scenes":[{"id":"school","title":"The school","line":"A great white shark cuts through a whole school of fish.","still":"assets/sea-school.jpg","thumb":"assets/thumbs/sea-school.jpg","hour":12},{"id":"whale","title":"The whale","line":"A humpback rises past your icons.","still":"assets/sea-whale.jpg","thumb":"assets/thumbs/sea-whale.jpg","hour":12},{"id":"bloom","title":"Jelly bloom","line":"Jellyfish drift up and light the water.","still":"assets/sea-bloom.jpg","thumb":"assets/thumbs/sea-bloom.jpg","hour":12},{"id":"deep","title":"The deep","line":"No sunlight, a giant squid, small lights far off.","still":"assets/sea-deep.jpg","thumb":"assets/thumbs/sea-deep.jpg","hour":12},{"id":"open","title":"Open water","line":"Reef fish, a turtle, a manta ray going past.","still":"assets/sea-open.jpg","thumb":"assets/thumbs/sea-open.jpg","hour":12}]},"reef":{"engine":"reef","first":"day","inline":"This is the real wallpaper, running on this page. Drag an icon and the beach moves with it. Drop one in the whirlpool and it is gone.","scenes":[{"id":"day","title":"Midday","line":"A whale shark passes between the islands.","still":"assets/reef-wide.jpg"},{"id":"gold","title":"Golden hour","line":"Long shadows and warm sand.","still":"assets/reef-gold.jpg"},{"id":"night","title":"Night","line":"The coral glows and the lighthouse turns.","still":"assets/reef-night.jpg"},{"id":"storm","title":"Storm","line":"Grey water and rain on the lagoon.","still":"assets/reef-storm.jpg"}]},"projects":[{"id":"coderealm","title":"Code Realm","kind":"Live wallpaper","line":"Ten paintings that move behind your desktop icons, drawn live in coloured letters.","url":"/coderealm/","pic":"assets/coderealm-high-pass.jpg","alt":"The High Pass: a rider on a black horse in the snow, facing a dragon that breathes fire, all drawn in letters","get":"/coderealm/#get","getLabel":"Get it","downloads":[{"os":"Mac","url":"/download/Code-Realm-Mac.zip"},{"os":"Windows","url":"/download/Code-Realm-Windows.zip"}]},{"id":"codesea","title":"Code Sea","kind":"Live wallpaper","line":"A living ocean behind your desktop icons, drawn entirely in text.","url":"/codesea/","pic":"assets/sea-whale.jpg","alt":"A humpback whale built from letters and symbols rises past the screen in shafts of light","get":"/codesea/#get","getLabel":"Get it","downloads":[{"os":"Mac","url":"/download/Code-Sea-Mac.zip"},{"os":"Windows","url":"/download/Code-Sea-Windows.zip"}]},{"id":"desktop-reef","title":"Desktop Reef","kind":"Live wallpaper","line":"A tropical lagoon that grows around your desktop icons.","url":"/desktop-reef/","pic":"assets/reef-wide.jpg","alt":"A bright lagoon from above, with desktop icons on two sandy islands and a whale shark passing between them","get":"/desktop-reef/#get","getLabel":"Get it","downloads":[{"os":"Mac","url":"/download/Desktop-Reef-Mac.zip"},{"os":"Windows","url":"/download/Desktop-Reef-Windows.zip"}]},{"id":"gremlets","title":"Gremlets","kind":"Desktop companions","line":"Fifty tiny pixel creatures that walk on your windows and garden while you work.","url":"/gremlets/","pic":"assets/gremlets-lineup.png","alt":"All fifty Gremlets in rows: a frog, a koala, a red panda, a mushroom, a little cloud and many more","pixel":1,"get":"https://github.com/Braydon2622/gremlets/releases/latest","getLabel":"Get it","downloads":[]},{"id":"hearthside","title":"Hearthside","kind":"Live wallpaper","line":"A painted village that rearranges itself around your desktop icons.","url":"/hearthside/","pic":"assets/hearthside-sunset.jpg","alt":"A village of tiled roofs in a forest at sunset, seen from above, with clearings around the desktop icons","get":"https://github.com/Braydon2622/hearthside/releases/latest","getLabel":"Get it","downloads":[]},{"id":"winterville","title":"Winterville","kind":"Desktop game","line":"A snowy pixel town along the bottom of your screen that grows a little every day you visit.","url":"/winterville/","pic":"assets/winterville-town.png","alt":"A wide pixel town in the snow at night, with a clock tower, small houses and mountains behind","pixel":1,"get":"https://braydon262.itch.io/winterville","getLabel":"Get it","downloads":[]},{"id":"hyaline","title":"Hyaline","kind":"Browser extension","line":"A glass creature that crawls across your web pages and eats words.","url":"/hyaline/","pic":"assets/hyaline-spider.jpg","alt":"A glass spider with long thin legs standing on the words of a dark web page","get":"https://braydon262.itch.io/hyaline","getLabel":"Get it","downloads":[]},{"id":"codedlens","title":"Coded Lens","kind":"Web tool","line":"Drop in a video or a photo and get it back as moving ASCII art.","url":"/codedlens/","pic":"assets/codedlens-starry.jpg","alt":"The Starry Night redrawn in thousands of coloured letters with Coded Lens","get":"","getLabel":"","downloads":[]}]}</script>
+<script type="module" src="/js/desk/home.js"></script>
+<div class="table home-table">
+<section class="work" id="work" aria-labelledby="work-h">
+  <h2 class="work-h" id="work-h">Eight things that are out, and the hard part of each one.</h2>
+  <article class="piece piece-full" id="coderealm" style="--accent:#c9ab5c" data-lit="#c9ab5c">
+    <div class="piece-pic"><div class="clip" data-clip="/assets/loops/coderealm-white-stag.mp4" data-lite="/assets/loops/coderealm-white-stag-small.mp4"><div class="clip-screen" style="aspect-ratio:1280/720"><img src="/assets/loops/coderealm-white-stag.jpg" srcset="/assets/small/loops-coderealm-white-stag.webp 880w, /assets/loops/coderealm-white-stag.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="A glowing stag stands on a rock in a dark forest, drawn in letters" width="1280" height="720" loading="lazy" decoding="async"></div><div class="clip-pick" role="group" aria-label="Code Realm: choose a clip"><button type="button" aria-pressed="true" data-still="/assets/loops/coderealm-white-stag.jpg" data-alt="A glowing stag stands on a rock in a dark forest, drawn in letters" data-clip="/assets/loops/coderealm-white-stag.mp4" data-lite="/assets/loops/coderealm-white-stag-small.mp4">The White Stag</button><button type="button" aria-pressed="false" data-still="/assets/loops/coderealm-high-pass.jpg" data-alt="Snow blows past a rider while a dragon on the rocks breathes fire, drawn in letters" data-clip="/assets/loops/coderealm-high-pass.mp4" data-lite="/assets/loops/coderealm-high-pass-small.mp4">The High Pass</button></div></div></div>
+        <div class="piece-say">
+      <h3><a href="/coderealm/">Code Realm</a></h3>
+      <p class="piece-line">Ten paintings that move behind your desktop icons, drawn live in coloured letters.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> Match the shape, then hold on to it.</p>
+                <p class="doors">
+<a class="btn" href="/coderealm/" aria-label="Run it: Code Realm">Run it</a><a class="btn quiet" href="/coderealm/#get" aria-label="Get it: Code Realm">Get it</a><a class="link" href="/coderealm/making/" aria-label="How Code Realm was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-right" id="codesea" style="--accent:#a9bcdc" data-lit="#a9bcdc">
+    <div class="piece-pic"><div class="clip" data-clip="/assets/loops/codesea-school.mp4" data-lite="/assets/loops/codesea-school-small.mp4"><div class="clip-screen" style="aspect-ratio:1280/720"><img src="/assets/loops/codesea-school.jpg" srcset="/assets/small/loops-codesea-school.webp 880w, /assets/loops/codesea-school.jpg 1280w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 66vw, 100vw" alt="A shark made of letters swims in from the left over a coral garden" width="1280" height="720" loading="lazy" decoding="async"></div><div class="clip-pick" role="group" aria-label="Code Sea: choose a clip"><button type="button" aria-pressed="true" data-still="/assets/loops/codesea-school.jpg" data-alt="A shark made of letters swims in from the left over a coral garden" data-clip="/assets/loops/codesea-school.mp4" data-lite="/assets/loops/codesea-school-small.mp4">The school</button><button type="button" aria-pressed="false" data-still="/assets/loops/codesea-whale.jpg" data-alt="A whale made of letters rises through shafts of light" data-clip="/assets/loops/codesea-whale.mp4" data-lite="/assets/loops/codesea-whale-small.mp4">The whale</button></div></div></div>
+        <div class="piece-say">
+      <h3><a href="/codesea/">Code Sea</a></h3>
+      <p class="piece-line">A living ocean behind your desktop icons, drawn entirely in text.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> A whale made of letters starts out flat.</p>
+                <p class="doors">
+<a class="btn" href="/codesea/" aria-label="Run it: Code Sea">Run it</a><a class="btn quiet" href="/codesea/#get" aria-label="Get it: Code Sea">Get it</a><a class="link" href="/codesea/making/" aria-label="How Code Sea was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-lagoon" id="desktop-reef" style="--accent:#88eadc" data-lit="#88eadc">
+    <div class="lagoon-water"><img src="/assets/reef-wide.jpg" srcset="/assets/small/reef-wide.webp 880w, /assets/reef-wide.jpg 1920w" sizes="(max-width: 700px) 60vw, 100vw" alt="A bright lagoon from above, with desktop icons on two sandy islands and a whale shark passing between them" width="1920" height="1080" loading="lazy" decoding="async"></div>
+    <div class="piece-say lagoon-words">
+      <h3><a href="/desktop-reef/">Desktop Reef</a></h3>
+      <p class="piece-line">A tropical lagoon that grows around your desktop icons.</p>
+      <p class="lagoon-say">This is the real wallpaper, running on this page. Drag an icon and the beach moves with it. Drop one in the whirlpool and it is gone.</p>
+      <div class="clip-pick" role="group" aria-label="Time and weather in the lagoon">
+        <button type="button" data-to="day" data-still="/assets/reef-wide.jpg" aria-pressed="false">Midday</button>
+                <button type="button" data-to="gold" data-still="/assets/reef-gold.jpg" aria-pressed="false">Golden hour</button>
+                <button type="button" data-to="night" data-still="/assets/reef-night.jpg" aria-pressed="false">Night</button>
+                <button type="button" data-to="storm" data-still="/assets/reef-storm.jpg" aria-pressed="false">Storm</button>
+              </div>
+      <p class="piece-hard"><b>The hard part</b> Ten thin strips instead of one long frame.</p>
+      <p class="doors">
+<a class="btn" href="/desktop-reef/">Wade in</a><a class="btn quiet" href="/desktop-reef/#get" aria-label="Get it: Desktop Reef">Get it</a>        <a class="link" href="/desktop-reef/making/" aria-label="How Desktop Reef was made">How it was made</a>
+      </p>
+    </div>
+      </article>
+    <article class="piece piece-walk" id="gremlets" style="--accent:#6ca84a" data-lit="#6ca84a">
+    <div class="parade" data-walk="6">
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/mossfawn.png);--i:0" aria-label="Mossfawn: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/flurrie.png);--i:1" aria-label="Flurrie: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/kindlet.png);--i:2" aria-label="Kindlet: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/lilypip.png);--i:3" aria-label="Lilypip: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/capyzen.png);--i:4" aria-label="Capyzen: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/dandelet.png);--i:5" aria-label="Dandelet: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/alpocco.png);--i:6" aria-label="Alpocco: make it jump"><i></i></button>
+        <button type="button" class="mite" style="--sheet:url(/assets/gremlets/swirlby.png);--i:7" aria-label="Swirlby: make it jump"><i></i></button>
+    </div>
+            <div class="piece-say">
+      <h3><a href="/gremlets/">Gremlets</a></h3>
+      <p class="piece-line">Fifty tiny pixel creatures that walk on your windows and garden while you work.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> Real windows, solid ground, and not one stolen click.</p>
+                <p class="doors">
+<a class="btn" href="/gremlets/#run" aria-label="Run it: Gremlets">Run it</a><a class="btn quiet" href="https://github.com/Braydon2622/gremlets/releases/latest" aria-label="Get it: Gremlets">Get it</a><a class="link" href="/gremlets/#made" aria-label="How Gremlets was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-low" id="hearthside" style="--accent:#ee773b" data-lit="#ee773b">
+    <div class="piece-pic"><div class="clip" data-clip="/assets/loops/hearthside-sunset.mp4" data-lite="/assets/loops/hearthside-sunset-small.mp4"><div class="clip-screen" style="aspect-ratio:1280/720"><img src="/assets/loops/hearthside-sunset.jpg" srcset="/assets/small/loops-hearthside-sunset.webp 880w, /assets/loops/hearthside-sunset.jpg 1280w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 72vw, 100vw" alt="The village from above in warm evening light. A hand moves one desktop icon, and houses and paths rebuild around it" width="1280" height="720" loading="lazy" decoding="async"></div><div class="clip-pick" role="group" aria-label="Hearthside: choose a clip"><button type="button" aria-pressed="true" data-still="/assets/loops/hearthside-sunset.jpg" data-alt="The village from above in warm evening light. A hand moves one desktop icon, and houses and paths rebuild around it" data-clip="/assets/loops/hearthside-sunset.mp4" data-lite="/assets/loops/hearthside-sunset-small.mp4">Sunset</button><button type="button" aria-pressed="false" data-still="/assets/loops/hearthside-noon.jpg" data-alt="The same desktop at noon. An icon is dropped between the houses and a clearing opens under it" data-clip="/assets/loops/hearthside-noon.mp4" data-lite="/assets/loops/hearthside-noon-small.mp4">Noon</button><button type="button" aria-pressed="false" data-still="/assets/loops/hearthside-night.jpg" data-alt="The same village at night with lit windows and lanterns" data-clip="/assets/loops/hearthside-night.mp4" data-lite="/assets/loops/hearthside-night-small.mp4">Night</button></div></div></div>
+        <div class="piece-say">
+      <h3><a href="/hearthside/">Hearthside</a></h3>
+      <p class="piece-line">A painted village that rearranges itself around your desktop icons.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> The land is one field, worked out only when you let go.</p>
+                <p class="doors">
+<a class="btn" href="/hearthside/#run" aria-label="Run it: Hearthside">Run it</a><a class="btn quiet" href="https://github.com/Braydon2622/hearthside/releases/latest" aria-label="Get it: Hearthside">Get it</a><a class="link" href="/hearthside/#made" aria-label="How Hearthside was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-strip" id="winterville" style="--accent:#90a3e0" data-lit="#90a3e0">
+    <div class="piece-pic"><div class="clip" data-clip="/winterville/media/village-strip.mp4" data-lite="/winterville/media/village-strip-small.mp4"><div class="clip-screen" style="aspect-ratio:1440/462"><img src="/winterville/media/village-strip.jpg" srcset="/assets/small/winterville-media-village-strip.webp 880w, /winterville/media/village-strip.jpg 1440w" sizes="(max-width: 700px) 60vw, 100vw" alt="The pixel town in daylight with northern lights over the mountains and villagers walking about" width="1440" height="462" loading="lazy" decoding="async"></div></div></div>
+        <div class="piece-say">
+      <h3><a href="/winterville/">Winterville</a></h3>
+      <p class="piece-line">A snowy pixel town along the bottom of your screen that grows a little every day you visit.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> On top of everything, in the way of nothing.</p>
+                <p class="doors">
+<a class="btn" href="/winterville/" aria-label="See it running: Winterville">See it running</a><a class="btn quiet" href="https://braydon262.itch.io/winterville" aria-label="Get it: Winterville">Get it</a><a class="link" href="/winterville/making/" aria-label="How Winterville was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-full" id="hyaline" style="--accent:#de5641" data-lit="#de5641">
+    <div class="piece-pic"><div class="clip" data-clip="/assets/loops/hyaline-koi.mp4" data-lite="/assets/loops/hyaline-koi-small.mp4"><div class="clip-screen" style="aspect-ratio:1280/720"><img src="/assets/loops/hyaline-koi.jpg" srcset="/assets/small/loops-hyaline-koi.webp 880w, /assets/loops/hyaline-koi.jpg 1280w" sizes="(max-width: 700px) 60vw, 100vw" alt="A glass koi with red markings swims across a dark page, bending the text under it" width="1280" height="720" loading="lazy" decoding="async"></div><div class="clip-pick" role="group" aria-label="Hyaline: choose a clip"><button type="button" aria-pressed="true" data-still="/assets/loops/hyaline-koi.jpg" data-alt="A glass koi with red markings swims across a dark page, bending the text under it" data-clip="/assets/loops/hyaline-koi.mp4" data-lite="/assets/loops/hyaline-koi-small.mp4">The koi, at night</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-crystal.jpg" data-alt="A chain of clear glass beads walks across a page of text, framing words with its feet" data-clip="/assets/loops/hyaline-crystal.mp4" data-lite="/assets/loops/hyaline-crystal-small.mp4">Crystal, reading</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-spider.jpg" data-alt="A glass spider steps from word to word on a dark page" data-clip="/assets/loops/hyaline-spider.mp4" data-lite="/assets/loops/hyaline-spider-small.mp4">The spider, at night</button><button type="button" aria-pressed="false" data-still="/assets/loops/hyaline-maglev.jpg" data-alt="A train of glass capsules glides down a white page on a thin rail" data-clip="/assets/loops/hyaline-maglev.mp4" data-lite="/assets/loops/hyaline-maglev-small.mp4">Maglev, laying its own rail</button></div></div></div>
+        <div class="piece-say">
+      <h3><a href="/hyaline/">Hyaline</a></h3>
+      <p class="piece-line">A glass creature that crawls across your web pages and eats words.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> Real glass over live text, and no mess afterwards.</p>
+                <p class="doors">
+<a class="btn" href="/hyaline/" aria-label="See it: Hyaline">See it</a><a class="btn quiet" href="https://braydon262.itch.io/hyaline" aria-label="Get it: Hyaline">Get it</a><a class="link" href="/hyaline/#made" aria-label="How Hyaline was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+    <article class="piece piece-wall" id="codedlens" style="--accent:#dcd46f" data-lit="#dcd46f">
+    <div class="piece-pic hung">
+        <img src="/assets/codedlens-starry.jpg" srcset="/assets/small/codedlens-starry.webp 880w, /assets/codedlens-starry.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 30vw, 50vw" alt="The Starry Night redrawn in thousands of coloured letters with Coded Lens" width="1000" height="750" loading="lazy" decoding="async">
+        <img src="/assets/codedlens-scream.jpg" srcset="/assets/small/codedlens-scream.webp 880w, /assets/codedlens-scream.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 30vw, 50vw" alt="The Scream drawn in characters in heat camera colours" width="1000" height="1333" loading="lazy" decoding="async">
+        <img src="/assets/codedlens-jelly.jpg" srcset="/assets/small/codedlens-jelly.webp 880w, /assets/codedlens-jelly.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 1000px) 30vw, 50vw" alt="Jellyfish rising through dark water, drawn in characters" width="1000" height="1333" loading="lazy" decoding="async">
+    </div>
+            <div class="piece-say">
+      <h3><a href="/codedlens/">Coded Lens</a></h3>
+      <p class="piece-line">Drop in a video or a photo and get it back as moving ASCII art.</p>
+      <div class="piece-more">
+        <p class="piece-hard"><b>The hard part</b> Hand people a video without ever touching their file.</p>
+                <p class="doors">
+<a class="btn" href="https://codedlens.com" aria-label="Run it: Coded Lens">Run it</a><a class="link" href="/codedlens/#made" aria-label="How Coded Lens was made">How it was made</a>        </p>
+      </div>
+    </div>
+      </article>
+  </section>
+<section class="bench" data-lit="#d9934f" id="bench" aria-labelledby="bench-h">
+  <div class="bench-say">
+    <h2 id="bench-h">On the bench</h2>
+    <p>Not finished. Some of these you can already use.</p>
+  </div>
+  <ul>
+    <li><a href="/gremlets/"><b class="tape">Gremlets</b><span>Version 2.3.0 is out for Mac. A redesign is in TestFlight now.</span></a></li>
+        <li><a href="/hearthside/"><b class="tape">Hearthside</b><span>An early Windows version is out and the demo runs in your browser. I am still building the village.</span></a></li>
+      </ul>
+</section>
+<section class="hire" data-lit="#e8a05e" id="hire" aria-labelledby="hire-h">
+  <span id="about"></span>
+  <div class="sheet">
+    <div class="sleeper" data-nap="capyzen" aria-hidden="true"></div>
+    <div class="snap"><span><img src="/assets/braydon.jpg" alt="Braydon Hart, smiling, in a light blue shirt" width="480" height="480" class="face" loading="lazy" decoding="async"></span></div>
+    <h2 id="hire-h">Hire me</h2>
+    <p class="sheet-lead">Bring me an idea that is hard to explain in a slide. I will turn it into something people can touch, then finish it.</p>
+    <p class="sheet-open">Open to creative technologist work, remote or in Metro Detroit.</p>
+    <dl>
+      <div><dt>What is out</dt><dd>Eight things are out and you can use them today: Code Realm, Code Sea, Desktop Reef, Gremlets, Hearthside, Winterville, Hyaline and Coded Lens.</dd></div>
+      <div><dt>Working prototypes of odd ideas</dt><dd>An ocean made of text. A village that moves out of the way of your files. I take a strange sentence and build the version you can click, so everyone can stop imagining it.</dd></div>
+            <div><dt>AI tools that people keep using</dt><dd>I built a text message coach that all nine loan officers on the team I led used every day. Then I built one that follows a sales call and suggests the next line, with a test suite you can read.</dd></div>
+            <div><dt>By day</dt><dd>I am a loan officer in Metro Detroit who builds software and ships it: live wallpapers, desktop creatures, a glass thing that eats words, and one vinyl figure.</dd></div>
+      <div><dt>How I work</dt><dd>I set the idea, the look and the rules, and I decide what gets thrown away. I build with Claude Code, and I say so.</dd></div>
+    </dl>
+    <p class="sheet-mail"><a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a></p>
+    <p class="cta"><a class="btn ink" href="/hire/">The one minute version</a><a class="btn line" href="https://braydonhartai.com/Braydon-Hart-Creative-Resume.pdf">Resume (PDF)</a></p>
+    <p class="else"><a href="https://www.linkedin.com/in/braydon-hart-392336209/">LinkedIn</a><a href="https://github.com/Braydon2622">GitHub</a><a href="https://braydonhartai.com">Personal portfolio</a></p>
+  </div>
+</section>
+<section class="shop" data-lit="#6f93d8" id="shop" aria-labelledby="shop-h">
+  <h2 id="shop-h">Some of it is real enough to put on a shelf.</h2>
+  <a class="ware ware-0" href="https://azokimarket.com/product.html?id=tangerine-figure">
+    <img src="/assets/shop-figure.jpg" alt="The vinyl figure held up in a hand in a garden: green hair, pale shirt, a small tangerine in one hand" width="839" height="1100" loading="lazy" decoding="async">
+    <span class="ware-say"><b>The Tangerine figure</b> <span>Vinyl, boxed, from an edition of 500.</span> <em>$9.99 <small>plus $6.99 US shipping</small></em></span>
+  </a>
+    <a class="ware ware-1" href="https://azokimarket.com/#posters">
+    <img src="/assets/codedlens-wave.jpg" srcset="/assets/small/codedlens-wave.webp 880w, /assets/codedlens-wave.jpg 1000w" sizes="(max-width: 700px) 60vw, (min-width: 800px) 36vw, 80vw" alt="The Great Wave redrawn in thousands of coloured letters" width="1000" height="750" loading="lazy" decoding="async">
+    <span class="ware-say"><b>ASCII posters</b> <span>The Great Wave, Starry Night and seven more, drawn in type with Coded Lens.</span> <em>from $34 <small>free US shipping</small></em></span>
+  </a>
+    <p class="shop-say">Azoki Market sells two things: a vinyl figure and nine posters made of letters. <a class="link" href="https://azokimarket.com">Visit Azoki Market</a></p>
+</section>
+<section class="mail" data-lit="#a9b6ea" id="mail" aria-labelledby="mail-h">
+  <h2 id="mail-h">Hear when something ships.</h2>
+  <form class="signup" action="https://formsubmit.co/hello@azokistudios.com" method="POST" data-to="hello@azokistudios.com">
+    <p hidden><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="_subject" value="Azoki Studios sign-up"><input type="hidden" name="list" value="Azoki Studios"><input type="hidden" name="_template" value="table">
+    <label for="email">Your email</label>
+    <div class="signup-row">
+      <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+      <button class="btn" type="submit">Tell me</button>
+    </div>
+    <p class="signup-say" role="status">One short email per release. Nothing else.</p>
+  </form>
+</section>
 </div>
 
-<!-- ============ WORK ============ -->
-<section class="work" id="work">
-  <div class="sec-head reveal">
-    <p class="label">[ work ]</p>
-    <h2>Eight things that live on, in and behind your screen.</h2>
-  </div>
-
-  <!-- Code Realm and Code Sea: the wallpaper gallery, running the real wallpapers (live/gallery.js) -->
-  <span id="coderealm"></span><span id="codesea"></span>
-  <article class="gal" id="duo" data-kind="realm" aria-label="Code Realm and Code Sea, live wallpapers">
-    <div class="gal-top">
-      <div class="gal-names" role="group" aria-label="Which wallpaper">
-        <button type="button" data-kind="realm" aria-pressed="true">Code Realm</button>
-        <button type="button" data-kind="sea" aria-pressed="false">Code Sea</button>
-      </div>
-      <div class="gal-get" data-for="realm">
-        <p>Ten paintings that move, drawn live in coloured letters behind your desktop icons.</p>
-        <div class="gal-dl" data-app="Code-Realm" data-page="coderealm/" data-mb="5"><a class="go" href="download/Code-Realm-Mac.zip" download>Download for Mac</a> <a class="go two" href="download/Code-Realm-Windows.zip" download>Download for Windows</a></div>
-      </div>
-      <div class="gal-get" data-for="sea" hidden>
-        <p>A living ocean drawn entirely in text. It swims behind your desktop icons and around them.</p>
-        <div class="gal-dl" data-app="Code-Sea" data-page="codesea/" data-mb="2"><a class="go" href="download/Code-Sea-Mac.zip" download>Download for Mac</a> <a class="go two" href="download/Code-Sea-Windows.zip" download>Download for Windows</a></div>
-      </div>
-    </div>
-
-    <div class="gal-stage" id="galStage">
-      <img id="galStill" src="assets/coderealm-high-pass.jpg" alt="" width="1600" height="900">
-      <div class="gal-cap" aria-live="polite"><h3 id="galTitle">The High Pass</h3><p id="galLine">A dragon wakes above the snow. One rider keeps going.</p></div>
-      <p class="gal-tip" id="galTip" hidden></p>
-      <button type="button" class="gal-back" id="galBack" hidden>Back to the page</button>
-    </div>
-
-    <div class="gal-play" id="galPlay">
-      <label class="gal-hour"><span>Time of day</span><input type="range" id="galHour" min="0" max="24" step="0.1" value="23.6"><output id="galClock" for="galHour">23:36</output></label>
-      <div class="gal-acts" data-for="realm" role="group" aria-label="Weather"><button type="button" data-sky="clear" aria-pressed="true">Clear</button><button type="button" data-sky="rain" aria-pressed="false">Rain</button><button type="button" data-sky="storm" aria-pressed="false">Storm</button></div>
-      <div class="gal-acts" data-for="sea" role="group" aria-label="Call an animal" hidden><button type="button" data-call="feed">Feed the fish</button><button type="button" data-call="shark">Send in the shark</button><button type="button" data-call="dolphins">Call the dolphins</button></div>
-      <div class="gal-acts end"><button type="button" id="galDesk" aria-pressed="false">Show desktop icons</button><button type="button" id="galFull">Fill my screen</button></div>
-    </div>
-
-    <ul class="gal-strip" data-for="realm" aria-label="The ten paintings">
-        <li><button type="button" class="gal-pic" data-scene="high-pass" data-line="A dragon wakes above the snow. One rider keeps going." data-still="assets/coderealm-high-pass.jpg" data-hour="23.6" data-weather="clear" aria-pressed="true"><img src="assets/thumbs/coderealm-high-pass.jpg" alt="" loading="lazy" width="400" height="225"><span>The High Pass</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="white-stag" data-line="Something bright steps out of the dark forest." data-still="assets/coderealm-white-stag.jpg" data-hour="1.5" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-white-stag.jpg" alt="" loading="lazy" width="400" height="225"><span>The White Stag</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="broadside" data-line="Cannon smoke, torn sails and a captain who is winning." data-still="assets/coderealm-broadside.jpg" data-hour="17" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-broadside.jpg" alt="" loading="lazy" width="400" height="225"><span>The Broadside</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="vigil" data-line="A knight kneels in a field of flowers and waits." data-still="assets/coderealm-vigil.jpg" data-hour="16.9" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-vigil.jpg" alt="" loading="lazy" width="400" height="225"><span>The Vigil</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="wanderer" data-line="Wind in the long grass, a red tree, the road ahead." data-still="assets/coderealm-wanderer.jpg" data-hour="18.9" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-wanderer.jpg" alt="" loading="lazy" width="400" height="225"><span>The Wanderer</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="caravan-road" data-line="The sun goes down behind the river city." data-still="assets/coderealm-caravan-road.jpg" data-hour="18" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-caravan-road.jpg" alt="" loading="lazy" width="400" height="225"><span>The Caravan Road</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="lantern-road" data-line="Rain on the cobbles and a light in every window." data-still="assets/coderealm-lantern-road.jpg" data-hour="19.7" data-weather="rain" aria-pressed="false"><img src="assets/thumbs/coderealm-lantern-road.jpg" alt="" loading="lazy" width="400" height="225"><span>The Lantern Road</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="last-watch" data-line="An archer, a fire and a whole valley to guard." data-still="assets/coderealm-last-watch.jpg" data-hour="20.9" data-weather="cloudy" aria-pressed="false"><img src="assets/thumbs/coderealm-last-watch.jpg" alt="" loading="lazy" width="400" height="225"><span>The Last Watch</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="landfall" data-line="Red sails come up the fjord." data-still="assets/coderealm-landfall.jpg" data-hour="10" data-weather="clear" aria-pressed="false"><img src="assets/thumbs/coderealm-landfall.jpg" alt="" loading="lazy" width="400" height="225"><span>The Landfall</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="last-stand" data-line="Morning after the battle. One flag is still up." data-still="assets/coderealm-last-stand.jpg" data-hour="6.9" data-weather="cloudy" aria-pressed="false"><img src="assets/thumbs/coderealm-last-stand.jpg" alt="" loading="lazy" width="400" height="225"><span>The Last Stand</span></button></li>
-    </ul>
-    <ul class="gal-strip five" data-for="sea" aria-label="The five waves of the sea" hidden>
-        <li><button type="button" class="gal-pic" data-scene="school" data-line="A great white shark cuts through a whole school of fish." data-still="assets/sea-school.jpg" data-hour="12" data-weather="" aria-pressed="true"><img src="assets/thumbs/sea-school.jpg" alt="" loading="lazy" width="400" height="225"><span>The school</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="whale" data-line="A humpback rises past your icons." data-still="assets/sea-whale.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-whale.jpg" alt="" loading="lazy" width="400" height="225"><span>The whale</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="bloom" data-line="Jellyfish drift up and light the water." data-still="assets/sea-bloom.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-bloom.jpg" alt="" loading="lazy" width="400" height="225"><span>Jelly bloom</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="deep" data-line="No sunlight, a giant squid, small lights far off." data-still="assets/sea-deep.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-deep.jpg" alt="" loading="lazy" width="400" height="225"><span>The deep</span></button></li>
-        <li><button type="button" class="gal-pic" data-scene="open" data-line="Reef fish, a turtle, a manta ray going past." data-still="assets/sea-open.jpg" data-hour="12" data-weather="" aria-pressed="false"><img src="assets/thumbs/sea-open.jpg" alt="" loading="lazy" width="400" height="225"><span>Open water</span></button></li>
-    </ul>
-
-    <p class="gal-need"><span>Free, no account. Unzip it and open it. Windows 10 or 11, or a Mac with Apple silicon (M1 or newer).</span> <a data-for="realm" href="coderealm/">More about Code Realm</a><a data-for="sea" href="codesea/" hidden>More about Code Sea</a></p>
-  </article>
-
-  <!-- Hearthside -->
-  <article class="piece reveal" style="--accent:#ffa24d" id="hearthside">
-    <div class="piece-info">
-      <p class="piece-no">03 <span>live wallpaper</span></p>
-      <h3>Hearthside</h3>
-      <p class="piece-tag">A hand-painted village that rearranges itself around your icons.</p>
-      <p class="piece-body">Icons get open plazas under them, houses and trees step aside, paths link groups of icons, and villagers, a cat and a dog stroll the lanes. Drag an icon and the ground ripples out from where you dropped it.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot demo"></span>Playable in the browser</dd></div>
-        <div><dt>Runs on</dt><dd>Windows 10 &amp; 11</dd></div>
-        <div><dt>Cost</dt><dd>5 to 9% of one CPU core</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" href="https://braydon2622.github.io/hearthside/" target="_blank" rel="noopener">Try the demo</a>
-        <a class="btn text" href="hearthside/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen" id="daylight">
-        <img class="on" src="assets/hearthside-noon.jpg" alt="Hearthside at noon: a painted village seen from above, with plazas under the desktop icons" loading="lazy" width="1600" height="900">
-        <img src="assets/hearthside-sunset.jpg" alt="Hearthside at sunset" loading="lazy" width="1600" height="900">
-        <img src="assets/hearthside-night.jpg" alt="Hearthside at night" loading="lazy" width="1600" height="900">
-      </div>
-      <label class="dial">
-        <span class="dial-time" id="dialTime">12:00</span>
-        <input type="range" id="dial" min="12" max="24" step="0.05" value="12" aria-label="Time of day in the village">
-        <span class="dial-ends"><i>noon</i><i>sunset</i><i>night</i></span>
-      </label>
-    </div>
-  </article>
-
-  <!-- Desktop Reef: the real wallpaper, running live (live/) -->
-  <article class="duo reefshow" id="desktop-reef" aria-label="Desktop Reef, running live">
-    <div class="duo-stage" data-azoki="reef" data-scene="day" data-with="#desktop-reef" data-icons="10" data-words="#reefWords"><img src="assets/reef-wide.jpg" alt="Desktop Reef at midday: desktop icons on an island of sand in a turquoise lagoon full of coral, fish and boats" loading="lazy" width="1920" height="1080"></div>
-    <div class="duo-say">
-      <div class="reef-words" id="reefWords">
-        <p class="piece-no">04 <span>Desktop Reef</span></p>
-        <h3>A lagoon that grows around your icons.</h3>
-        <p>This is the real wallpaper, running on this page. Drag an icon and the beach moves with it. Drop one in the whirlpool and it is gone.</p>
-        <div class="duo-tabs" role="tablist" aria-label="Time and weather in the lagoon"><button type="button" role="tab" data-to="day" aria-selected="true">Midday</button><button type="button" role="tab" data-to="gold" aria-selected="false">Golden hour</button><button type="button" role="tab" data-to="night" aria-selected="false">Night</button><button type="button" role="tab" data-to="storm" aria-selected="false">Storm</button></div>
-        <div class="duo-cta"><a class="btn solid" href="desktop-reef/">Wade in</a><div data-get="Desktop-Reef" data-small><a class="go" href="desktop-reef/#get">Download</a></div><span>Free for Mac and Windows</span></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- Coded Lens -->
-  <article class="piece reveal" style="--accent:#9db8ff" id="codedlens">
-    <div class="piece-info">
-      <p class="piece-no">05 <span>web tool</span></p>
-      <h3>Coded Lens</h3>
-      <p class="piece-tag">Turn any video into ASCII art.</p>
-      <p class="piece-body">Drop in a clip or a photo and every frame gets rebuilt from glowing colored letters, ready to download for TikTok, Reels or Shorts. It runs in your browser, so nothing is uploaded.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Live at codedlens.com</dd></div>
-        <div><dt>Runs on</dt><dd>Any browser</dd></div>
-        <div><dt>Price</dt><dd>Free, with Pro</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" href="https://codedlens.com" target="_blank" rel="noopener">Open Coded Lens</a>
-        <a class="btn text" href="codedlens/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen live" data-embed="https://codedlens.com/" data-w="1180" data-h="664" data-title="Coded Lens, running live">
-        <pre class="live-wait" aria-hidden="true">  .-~~~-.
- (  o o  )
-  `)|||('
-   )|||(      loading codedlens.com</pre>
-        <button class="live-go" type="button">click to use it here</button>
-      </div>
-      <p class="caption">this is the real tool, running live. click it to try your own clip.</p>
-    </div>
-  </article>
-
-  <!-- Gremlets -->
-  <article class="piece flip reveal" style="--accent:#8fe36b" id="gremlets">
-    <div class="piece-info">
-      <p class="piece-no">06 <span>desktop companions</span></p>
-      <h3>Gremlets</h3>
-      <p class="piece-tag">Tiny pixel creatures that live on your Mac desktop.</p>
-      <p class="piece-body">Sixty eight one-of-a-kind creatures that walk the Dock line, hop onto your windows, build staircases to the ones out of reach and nap in piles. They grow a bonsai for every project you work on, and hide when you are on a call.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot demo"></span>Playable in the browser</dd></div>
-        <div><dt>Runs on</dt><dd>macOS, plus a web habitat</dd></div>
-        <div><dt>Species</dt><dd>68</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" href="https://braydonhartai.com/gremlets/" target="_blank" rel="noopener">Play with them</a>
-        <a class="btn text" href="gremlets/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen live day" data-embed="https://braydonhartai.com/gremlets/web/" data-w="900" data-h="506" data-title="The Gremlets habitat, running live">
-        <img class="on pixel" src="assets/gremlets-lineup.png" alt="All 68 Gremlets: small pixel-art animals, spirits and mossy machines" loading="lazy" width="1680" height="1176">
-        <button class="live-go" type="button">click to play with them</button>
-      </div>
-      <p class="caption">tap to poke, hold to pet, drag to throw.</p>
-    </div>
-  </article>
-
-  <!-- Winterville -->
-  <article class="piece reveal" style="--accent:#ff8a70" id="winterville">
-    <div class="piece-info">
-      <p class="piece-no">07 <span>desktop game</span></p>
-      <h3>Winterville</h3>
-      <p class="piece-tag">A pixel village that spends the winter on your desktop.</p>
-      <p class="piece-body">A snowy town settles along the bottom of your screen. Snow piles up on your real windows, snow folk parachute in and ride your cursor, and one calendar door a day grows the town all the way to Christmas. Start a focus session and they build a snowman while you work.</p>
-      <p class="whale-clock" id="xmasClock" aria-live="off"></p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Out now, free</dd></div>
-        <div><dt>Runs on</dt><dd>macOS</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-        <div><dt>Calendar</dt><dd>30 doors</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" data-link="wintervilleBuy" data-live-label="Download free on itch.io" href="https://braydon262.itch.io/winterville" target="_blank" rel="noopener">Download free on itch.io</a>
-        <a class="btn text" href="winterville/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen strip">
-        <img class="on pixel" src="assets/winterville-town.png" alt="Winterville: a pixel-art town under snowy mountains at night, with a clock tower, a red-roofed calendar house, cottages, a snowman and snow folk" loading="lazy" width="1920" height="360">
-      </div>
-      <p class="caption">the whole town, end to end. hover to stop the walk.</p>
-    </div>
-  </article>
-
-  <!-- Hyaline -->
-  <article class="piece flip reveal" style="--accent:#ff3fa4" id="hyaline">
-    <div class="piece-info">
-      <p class="piece-no">08 <span>browser extension</span></p>
-      <h3>Hyaline</h3>
-      <p class="piece-tag">A glass creature that crawls across your web pages and eats words.</p>
-      <p class="piece-body">Turn it on and a small creature of clear glass walks whatever page you are reading. Its feet mark the words they land on, it lifts the odd word off the page and eats it, and when you switch tabs it follows you there. Six bodies, from a glass centipede to a koi.</p>
-      <dl class="meta">
-        <div><dt>Status</dt><dd><span class="dot live"></span>Out now, free</dd></div>
-        <div><dt>Runs on</dt><dd>Chrome and Edge</dd></div>
-        <div><dt>Price</dt><dd>Free</dd></div>
-        <div><dt>Bodies</dt><dd>6</dd></div>
-      </dl>
-      <div class="piece-cta">
-        <a class="btn solid" data-link="hyalineGet" href="https://braydon262.itch.io/hyaline" target="_blank" rel="noopener">Download free on itch.io</a>
-        <a class="btn text" href="hyaline/">Read more <span aria-hidden="true">-&gt;</span></a>
-      </div>
-    </div>
-    <div class="piece-show">
-      <div class="screen">
-        <video class="on" src="assets/hyaline-crawl.mp4" aria-label="Hyaline: a centipede of clear glass beads on thin legs walking across a page of text, marking words as it goes" autoplay muted loop playsinline preload="metadata" width="640" height="360"></video>
-      </div>
-      <p class="caption">every word a foot lands on gets marked. heal page puts them all back.</p>
-    </div>
-  </article>
-</section>
-
-<!-- ============ PRINCIPLES ============ -->
-<section class="rules" id="about">
-  <div class="sec-head reveal">
-    <p class="label">[ about ]</p>
-    <h2>A wallpaper should be the best-behaved thing on your computer.</h2>
-    <p class="sec-sub">Azoki Studios is one person making things for the desktop. Every one of them follows the same three rules.</p>
-  </div>
-  <div class="rule-grid">
-    <div class="rule reveal">
-      <pre aria-hidden="true">  [ ]   [ ]
-   \     /
- ~~~ &gt;&lt;&gt; ~~~</pre>
-      <h3>Know where the icons are</h3>
-      <p>The village opens a plaza under each one. The fish swim round them. Nothing is ever drawn brighter than a label.</p>
-    </div>
-    <div class="rule reveal">
-      <pre aria-hidden="true">  cpu
-  |_________
-  |__.-._____
-  0%      100%</pre>
-      <h3>Cost almost nothing</h3>
-      <p>Hearthside takes 5 to 9% of one core while it moves and under 1% when a window covers it. Code Sea pauses itself the moment you start working.</p>
-    </div>
-    <div class="rule reveal">
-      <pre aria-hidden="true">   \ | /
-  -- O --   12:00
-   / | \    -&gt; 18:36
-    (       -&gt; 23:00</pre>
-      <h3>Notice the world</h3>
-      <p>The light follows your real clock: warm at sunrise, moonlit at night. The whale comes at the top of every hour. Your mouse is part of it.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SCENES ============ -->
-<section class="scenes" id="scenes">
-  <div class="sec-head reveal">
-    <p class="label">[ scenes ]</p>
-    <h2>Stills from things that never sit still.</h2>
-  </div>
-  <div class="reel" id="reel" tabindex="0" aria-label="Gallery of scenes. Scroll sideways.">
-    <button class="shot" data-full="assets/codesea-cover-whale.jpg"><img src="assets/codesea-cover-whale.jpg" alt="The whale, close" loading="lazy"><span>Code Sea <b>the whale, close</b></span></button>
-    <button class="shot wide" data-full="assets/hearthside-sunset.jpg"><img src="assets/hearthside-sunset.jpg" alt="Hearthside at sunset" loading="lazy"><span>Hearthside <b>18:36</b></span></button>
-    <button class="shot" data-full="assets/codesea-cover-school.jpg"><img src="assets/codesea-cover-school.jpg" alt="A hammerhead over the reef" loading="lazy"><span>Code Sea <b>the hammerhead</b></span></button>
-    <button class="shot wide" data-full="assets/coderealm-high-pass.jpg"><img src="assets/coderealm-high-pass.jpg" alt="Code Realm: a knight facing a dragon in a blizzard" loading="lazy"><span>Code Realm <b>the high pass</b></span></button>
-    <button class="shot wide" data-full="assets/reef-night.jpg"><img src="assets/reef-night.jpg" alt="Desktop Reef at night: glowing coral around two islands, a lighthouse beam crossing the sand" loading="lazy"><span>Desktop Reef <b>23:00</b></span></button>
-    <button class="shot wide" data-full="assets/codesea-dolphins-night.jpg"><img src="assets/codesea-dolphins-night.jpg" alt="Dolphins at night" loading="lazy"><span>Code Sea <b>dolphins, 23:00</b></span></button>
-    <button class="shot wide" data-full="assets/winterville-eve.png"><img src="assets/winterville-eve.png" alt="Winterville on Christmas Eve, Santa's sleigh in the town square" loading="lazy" style="image-rendering:pixelated"><span>Winterville <b>christmas eve</b></span></button>
-    <button class="shot wide" data-full="assets/hyaline-spider.jpg"><img src="assets/hyaline-spider.jpg" alt="Hyaline's glass spider reading a page at night" loading="lazy"><span>Hyaline <b>the spider</b></span></button>
-    <button class="shot wide" data-full="assets/hearthside-night.jpg"><img src="assets/hearthside-night.jpg" alt="Hearthside at night" loading="lazy"><span>Hearthside <b>lamps lit</b></span></button>
-    <button class="shot wide" data-full="assets/codesea-glow-bloom-night.jpg"><img src="assets/codesea-glow-bloom-night.jpg" alt="A glowing plankton bloom" loading="lazy"><span>Code Sea <b>a glowing bloom</b></span></button>
-    <button class="shot wide" data-full="assets/hearthside-fill-noon.jpg"><img src="assets/hearthside-fill-noon.jpg" alt="Hearthside with a crowded desktop" loading="lazy"><span>Hearthside <b>a full desktop</b></span></button>
-  </div>
-</section>
-
-<!-- ============ MARKET ============ -->
-<section class="tomarket reveal">
-  <div class="tm-art" aria-hidden="true">
-    <div class="tm-frame"><img src="assets/codesea-cover-whale.jpg" alt="" loading="lazy"></div>
-  </div>
-  <div class="tm-copy">
-    <p class="label">[ azoki market ]</p>
-    <h2>Want one on the wall?</h2>
-    <p>The same worlds as prints, tapestries and glow boxes, plus the other physical things Azoki makes.</p>
-    <a class="btn ink" data-sibling="market" href="https://azokimarket.com">Visit Azoki Market <span aria-hidden="true">-&gt;</span></a>
-  </div>
-</section>
-
-<!-- ============ WORKBENCH ============ -->
-<section class="bench" id="bench">
-  <div class="sec-head reveal">
-    <p class="label">[ workbench ]</p>
-    <h2>What is out, and what is still on the bench.</h2>
-  </div>
-  <div class="bench-grid">
-    <div class="board reveal" role="table" aria-label="Project status">
-      <div class="row head" role="row"><span role="columnheader">project</span><span role="columnheader">kind</span><span role="columnheader">version</span><span role="columnheader">status</span></div>
-      <a class="row" role="row" href="codesea/"><span role="cell">Code Sea</span><span role="cell">wallpaper</span><span role="cell">2.3.0</span><span role="cell"><i class="dot live"></i>released</span></a>
-      <a class="row" role="row" href="coderealm/"><span role="cell">Code Realm</span><span role="cell">wallpaper</span><span role="cell">2.3.0</span><span role="cell"><i class="dot live"></i>released</span></a>
-      <a class="row" role="row" href="desktop-reef/"><span role="cell">Desktop Reef</span><span role="cell">wallpaper</span><span role="cell">2.0.1</span><span role="cell"><i class="dot live"></i>released</span></a>
-      <a class="row" role="row" href="hearthside/"><span role="cell">Hearthside</span><span role="cell">wallpaper</span><span role="cell">2</span><span role="cell"><i class="dot demo"></i>browser demo</span></a>
-      <a class="row" role="row" href="codedlens/"><span role="cell">Coded Lens</span><span role="cell">web tool</span><span role="cell">1</span><span role="cell"><i class="dot live"></i>live</span></a>
-      <a class="row" role="row" href="gremlets/"><span role="cell">Gremlets</span><span role="cell">companions</span><span role="cell">1</span><span role="cell"><i class="dot demo"></i>web habitat</span></a>
-      <a class="row" role="row" href="winterville/"><span role="cell">Winterville</span><span role="cell">game</span><span role="cell">1.1</span><span role="cell"><i class="dot live"></i>released, free</span></a>
-      <a class="row" role="row" href="hyaline/"><span role="cell">Hyaline</span><span role="cell">extension</span><span role="cell">4.4.0</span><span role="cell"><i class="dot live"></i>released, free</span></a>
-    </div>
-    <form class="signup reveal" name="studio-news">
-      <p hidden><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
-      <h3>Hear when something ships.</h3>
-      <p>One short email per release. Nothing else.</p>
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
-        <button class="btn solid" type="submit">Tell me</button>
-      </div>
-      <p class="form-msg" role="status"></p>
-    </form>
-  </div>
-</section>
 </main>
-
-<footer class="foot">
-  <p class="foot-mark" aria-hidden="true">AZOKI</p>
+<footer class="foot" id="bowl">
+  <div class="mark">
+    <img src="/assets/desk/foot.webp" alt="AZOKI in painted wooden blocks on a desk at night. The O is a fish bowl." width="1728" height="664" loading="lazy">
+    <button type="button" class="tank" aria-label="Feed the fish"></button>
+    <p class="tank-say" role="status">Tap the bowl to feed them.</p>
+  </div>
   <div class="foot-row">
-    <p>&copy; 2026 Azoki Studios. Made by Braydon.</p>
+    <p>Made by Braydon Hart in Metro Detroit. The desk is a 3D render, lit live by the wallpaper.</p>
     <nav aria-label="Footer">
-      <a href="#work">Work</a>
-      <a href="https://github.com/Braydon2622" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
-      <a data-sibling="market" href="https://azokimarket.com">Azoki Market</a>
-      <a href="#top">Back to the surface</a>
+      <a href="/#work">Work</a>
+      <a href="/hire/">Hire me</a>
+      <a href="mailto:hello@azokistudios.com">Email</a>
+      <a href="https://github.com/Braydon2622">GitHub</a>
+      <a href="https://azokimarket.com">Azoki Market</a>
     </nav>
   </div>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
-  <button class="lb-close" aria-label="Close">close [x]</button>
-  <img alt="">
-  <p></p>
-</dialog>
-<div class="toast" id="toast" role="status"></div>
-
-<script src="js/works.js"></script>
-<script src="js/sea.js"></script>
-<script src="js/studios.js"></script>
-<script type="module">import { frames, downloads } from "./live/stage.js?v=235"; downloads(); frames();</script>
-<script type="module" src="live/gallery.js?v=235"></script>
 </body>
 </html>

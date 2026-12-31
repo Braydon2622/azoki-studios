@@ -1,0 +1,65 @@
+/* Desktop Reef: late light, in strips */
+[data-figure="light-strips"] { container-type: inline-size; }   /* laid out by its own width, wherever it is put */
+[data-figure="light-strips"] .fig-stage { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px; background: #0d4f5a; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+[data-figure="light-strips"] .fig-stage.held { cursor: grabbing; }
+[data-figure="light-strips"] .fig-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; pointer-events: none; }
+.ls-sea { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.ls-on .ls-sea { opacity: 1; }
+.ls-sun { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .4s; }
+.ls-on .ls-sun { opacity: 1; }
+.ls-sun i { position: absolute; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff8d2, #ffd257 58%, #f6a62c); box-shadow: 0 0 0 3px #fff6df, 0 3px 10px rgba(0, 20, 30, .5); transition: background .4s; }
+.ls-sun.moon i { background: radial-gradient(circle at 36% 34%, #fff, #c6d3ea 72%); }
+.held .ls-sun i { transform: scale(1.12); }
+.ls-sun b { position: absolute; left: 34px; top: -17px; padding: 6px 12px 8px; white-space: nowrap; font: 600 16px/1.2 Rec, sans-serif; color: #fff3e6; background: rgba(9, 24, 30, .86); border-radius: 5px; }
+.ls-sun.flip b { left: auto; right: 34px; }
+.ls-touched .ls-sun b { opacity: 0; transition: opacity .3s; }
+.ls-gauge { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; display: grid; grid-template-rows: repeat(10, 1fr); gap: 2px; opacity: 0; }
+.ls-on .ls-gauge { opacity: 1; }
+.ls-gauge i { background: rgba(9, 24, 30, .5); }
+.ls-gauge .done { background: rgba(255, 214, 166, .75); }
+.ls-gauge .now { background: #ffb46b; }
+
+/* controls: shared by the three figures in this set, written out in each file so that each can load alone */
+.fx { padding: 14px 6px 0; display: grid; gap: 14px; font-size: 16px; line-height: 1.4; }
+.fx-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.fx-seg { display: inline-flex; background: #1d1614; border-radius: 8px; padding: 3px; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .16); }
+.fx-seg button { min-height: 44px; padding: 8px 15px 10px; border: 0; border-radius: 6px; background: none; color: var(--soft); font-weight: 500; line-height: 1.2; }
+.fx-seg button:hover { color: #fff; }
+.fx-seg button[aria-pressed="true"] { background: var(--lamp); color: var(--ink); font-weight: 600; }
+.fx-switch { min-height: 44px; padding: 8px 14px 10px 62px; position: relative; border: 0; border-radius: 8px; background: none; font-weight: 500; line-height: 1.2; text-align: left; }
+.fx-switch::before { content: ""; position: absolute; left: 6px; top: 50%; width: 46px; height: 26px; margin-top: -13px; border-radius: 13px; background: #2a201c; box-shadow: inset 0 0 0 1px rgba(255, 226, 196, .4); transition: background .2s; }
+.fx-switch::after { content: ""; position: absolute; left: 10px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--soft); transition: transform .2s, background .2s; }
+.fx-switch[aria-pressed="true"]::before { background: var(--lamp); }
+.fx-switch[aria-pressed="true"]::after { transform: translateX(20px); background: var(--ink); }
+[data-figure="light-strips"] .fx :focus-visible { outline-color: var(--lamp); }   /* the plate is dark, whatever page it lies on */
+.fx-note { font-size: 15px; line-height: 1.45; color: var(--soft); max-width: 76ch; text-wrap: pretty; }
+
+.ls-hour { display: grid; gap: 2px; }
+.ls-hour > span { display: flex; justify-content: space-between; font-weight: 500; }
+.ls-hour output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ls-hour input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; background: none; }
+.ls-hour input::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #14264a 2%, #f09a86 8%, #7fd9dc 23%, #7fd9dc 73%, #f5b75c 83%, #c9647e 89%, #14264a 97%); }
+.ls-hour input::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #14264a 2%, #f09a86 8%, #7fd9dc 23%, #7fd9dc 73%, #f5b75c 83%, #c9647e 89%, #14264a 97%); }
+.ls-hour input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -9px; border: 0; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff6c4, #fbc437 72%); box-shadow: 0 0 0 2px #fff; }
+.ls-hour input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #fff6c4, #fbc437 72%); box-shadow: 0 0 0 2px #fff; }
+.ls-chart { display: grid; gap: 8px; }
+.ls-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 2.1em; font-variant-numeric: tabular-nums; }
+.ls-read b { min-width: 3.3em; font: 700 30px/1.1 RecD, sans-serif; color: var(--lamp2); }
+.ls-read.over b { color: #ff8a6b; }
+.ls-plot { height: 96px; }
+.ls-key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; line-height: 1.35; color: var(--soft); }
+.ls-key span { position: relative; padding-left: 30px; }
+.ls-key span::before { content: ""; position: absolute; left: 0; top: .62em; width: 21px; border-top: 2px dashed rgba(255, 243, 230, .8); }
+.ls-key .ghost::before { top: .1em; left: 5px; width: 11px; height: 1.1em; border: 1px dashed rgba(255, 214, 166, .9); border-bottom: 0; border-radius: 3px 3px 0 0; }
+.ls-plot canvas { display: block; width: 100%; height: 100%; }
+@container (max-width: 599.9px) {
+  [data-figure="light-strips"] .fig-stage { aspect-ratio: 4 / 5; }
+  [data-figure="light-strips"] .fig-stage > img { object-position: 19% 50%; }
+  .fx-seg { width: 100%; } .fx-seg button { flex: 1; padding-inline: 8px; }
+  .ls-read { min-height: 4.6em; align-content: start; }
+}
+@container (min-width: 860px) {
+  [data-figure="light-strips"] .fx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 40px; align-items: start; }
+  [data-figure="light-strips"] .ls-chart { grid-column: 2; grid-row: 1 / span 2; }
+  [data-figure="light-strips"] .fx-note { grid-column: 1 / -1; max-width: none; }
+}

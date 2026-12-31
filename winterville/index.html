@@ -68,6 +68,8 @@ p { margin: 0; }
 .studio { color: rgba(255,255,255,.75); text-decoration: none; font-weight: 700; font-size: 15px; letter-spacing: .02em; }
 .studio b { color: #fff; font-weight: 800; }
 .studio:hover { color: #fff; }
+.bar nav { display: flex; gap: 26px; margin: 0 26px 0 auto; } .bar nav a { color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 12px 0; } .bar nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+@media (max-width: 700px) { .bar nav { display: none; } }
 .bar .btn { min-height: 40px; padding: 0 16px; font-size: 15px; border-radius: 11px; }
 
 /* ---------- hero: the sky above the town ---------- */
@@ -177,6 +179,7 @@ footer a:hover { color: #fff; }
 <header class="bar">
   <div class="wrap">
     <a class="studio" href="../" aria-label="Azoki Studios home"><b>Azoki</b> <span>Studios</span></a>
+    <nav aria-label="Main"><a href="making/">How I made it</a><a href="../#work">Work</a><a href="../hire/">Hire me</a></nav>
     <a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">Download free</a>
   </div>
 </header>
@@ -239,7 +242,7 @@ footer a:hover { color: #fff; }
           <p class="say">Snow is the town's money. Spend it and watch the place fill in.</p>
           <ul>
             <li><b>30 advent doors.</b> Open one a day for a gift: a building, a carol, a hat, the northern lights.</li>
-            <li><b>Over 40 hand-pixeled buildings.</b> A church, a windmill that turns, a toy shop, a carousel, a skating pond.</li>
+            <li><b>Over 40 pixel buildings.</b> A church, a windmill that turns, a toy shop, a carousel, a skating pond.</li>
             <li><b>Town projects.</b> Pay for a snow castle or a giant tree and the residents build it, ornament by ornament.</li>
           </ul>
         </div>
@@ -340,7 +343,7 @@ footer a:hover { color: #fff; }
         </details>
         <details>
           <summary>Is it safe to open?</summary>
-          <p>Yes. Winterville is signed with our Apple Developer ID and notarized by Apple, so macOS checks it before it runs. The first time, macOS only asks if you want to open an app you downloaded. Click Open.</p>
+          <p>Yes. Winterville is signed with my Apple Developer ID and notarized by Apple, so macOS checks it before it runs. The first time, macOS only asks if you want to open an app you downloaded. Click Open.</p>
         </details>
         <details>
           <summary>Will I lose my town if I quit?</summary>
@@ -357,7 +360,7 @@ footer a:hover { color: #fff; }
   <div class="last">
     <div class="wrap">
       <h2>Let it snow on your Mac</h2>
-      <p>The calendar is already counting down. Start your town today and open your first door.</p>
+      <p>There is a new door every day you visit. When all thirty are open the snow melts and a spring calendar begins.</p>
       <div class="ctas"><a class="btn btn-go dl" href="https://braydon262.itch.io/winterville">Download free for Mac</a></div>
     </div>
     <div class="town" role="img" aria-label="The Winterville town at night">
@@ -368,10 +371,12 @@ footer a:hover { color: #fff; }
 
 <footer>
   <div class="wrap">
-    <p>Winterville is made by Braydon at Azoki Studios.</p>
+    <p>I am Braydon Hart, and I made Winterville. <a href="making/">Here is how</a>.</p>
     <nav aria-label="Footer">
       <a href="https://www.instagram.com/wintervilleapp/">Instagram</a>
-      <a href="../#work">More from Azoki Studios</a>
+      <a href="../#work">Work</a>
+      <a href="../hire/">Hire me</a>
+      <a href="https://azokimarket.com/">Shop</a>
       <a href="mailto:hello@azokistudios.com">hello@azokistudios.com</a>
     </nav>
   </div>
